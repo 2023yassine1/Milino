@@ -49,7 +49,7 @@ input, select { outline: none; }
 /* Shared primitives */
 .eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--orange-dark); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .eyebrow.light { color: #ffc57e; }
-.primary-btn, .secondary-btn, .ghost-btn, .whatsapp-btn { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 9px; padding: 0 16px; font-weight: 800; font-size: 13px; transition: .18s ease; }
+.primary-btn, .secondary-btn, .ghost-btn, .whatsapp-btn, .danger-btn { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 9px; padding: 0 16px; font-weight: 800; font-size: 13px; transition: .18s ease; }
 .primary-btn { background: var(--orange); color: #fff; box-shadow: 0 6px 16px rgba(242, 140, 40, .19); }
 .primary-btn:hover { background: var(--orange-dark); transform: translateY(-1px); }
 .primary-btn.wide { width: 100%; min-height: 48px; justify-content: space-between; padding: 0 17px; }
@@ -57,6 +57,8 @@ input, select { outline: none; }
 .secondary-btn:hover { background: #244358; }
 .ghost-btn { background: transparent; color: var(--muted); border: 1px solid var(--line); }
 .ghost-btn:hover { border-color: var(--navy); color: var(--navy); }
+.danger-btn { background: #fff0ef; color: var(--red); border: 1px solid #f4d5d0; }
+.danger-btn:hover { background: var(--red); color: #fff; }
 .whatsapp-btn { background: #14986e; color: #fff; }
 .icon-btn { position: relative; width: 34px; height: 34px; border-radius: 8px; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; transition: .18s ease; }
 .icon-btn:hover { background: #eef3f2; color: var(--navy); }
@@ -86,25 +88,48 @@ input, select { outline: none; }
 .visual-ruler span { position: relative; padding-right: 13px; }.visual-ruler span:after { content: ""; position: absolute; right: -4px; top: 5px; width: 8px; border-top: 1px solid #8fa1aa; }.visual-ruler i { position: absolute; right: -2px; bottom: 26%; width: 7px; height: 7px; border: 2px solid var(--orange); border-radius: 50%; box-shadow: 0 0 0 5px rgba(242,140,40,.16); }
 .auth-metric { position: absolute; bottom: 54px; left: 64px; display: flex; flex-direction: column; }.auth-metric span, .auth-metric small { color: #8da0aa; font-size: 10px; }.auth-metric strong { color: var(--orange); font-size: 33px; letter-spacing: -.04em; margin: 3px 0; }
 .auth-panel { position: relative; display: flex; align-items: center; justify-content: center; padding: 35px; }
-.auth-form-wrap { width: min(100%, 390px); animation: rise .4s ease both; }.auth-form-wrap h2 { margin: 15px 0 7px; color: var(--navy); letter-spacing: -.045em; font-size: 32px; }.auth-subtitle { color: var(--muted); margin: 0 0 28px; font-size: 13px; }.auth-tabs { border-bottom: 1px solid var(--line); display: flex; gap: 24px; margin-bottom: 24px; }.auth-tabs button { background: transparent; color: #9aa6ac; font-size: 13px; font-weight: 800; padding: 0 0 12px; border-bottom: 2px solid transparent; }.auth-tabs button.active { color: var(--navy); border-color: var(--orange); }.auth-form { display: flex; flex-direction: column; gap: 16px; }.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }.field-label { color: var(--ink); font-size: 12px; font-weight: 800; }.field-hint { color: #91a0a7; font-size: 10px; line-height: 1.4; }.field input, .search-box input, .add-silo input, .invite-strip input, .invite-strip select, .inline-number input, .role-select { height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfb; color: var(--ink); font-size: 13px; transition: .18s ease; }.field input:focus, .search-box input:focus, .add-silo input:focus, .invite-strip input:focus, .invite-strip select:focus, .inline-number input:focus, .role-select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,140,40,.11); background: #fff; }.form-error { display: flex; align-items: center; gap: 8px; color: var(--red); background: #fff1ef; border: 1px solid #f4d5d0; padding: 10px 12px; border-radius: 8px; font-size: 12px; }.auth-note { border-top: 1px solid var(--line); display: flex; gap: 9px; margin-top: 25px; padding-top: 17px; color: #8a999f; font-size: 10px; line-height: 1.65; }.auth-note svg { flex: 0 0 auto; color: var(--teal); }.auth-mobile-logo { display: none; position: absolute; top: 27px; right: 25px; color: var(--navy); }.auth-footer { position: absolute; bottom: 25px; color: #b0babd; font-size: 9px; letter-spacing: .1em; direction: ltr; }
+.auth-form-wrap { width: min(100%, 390px); animation: rise .4s ease both; }.auth-form-wrap h2 { margin: 15px 0 7px; color: var(--navy); letter-spacing: -.045em; font-size: 30px; }.auth-subtitle { color: var(--muted); margin: 0 0 22px; font-size: 13px; line-height: 1.6; }.auth-tabs { border-bottom: 1px solid var(--line); display: flex; gap: 24px; margin-bottom: 22px; }.auth-tabs button { background: transparent; color: #9aa6ac; font-size: 13px; font-weight: 800; padding: 0 0 12px; border-bottom: 2px solid transparent; transition: .18s ease; }.auth-tabs button.active { color: var(--navy); border-color: var(--orange); }.auth-form { display: flex; flex-direction: column; gap: 15px; }.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }.field-label { color: var(--ink); font-size: 12px; font-weight: 800; }.field-hint { color: #91a0a7; font-size: 10px; line-height: 1.4; }.field input, .field select, .search-box input, .add-silo input, .invite-strip input, .invite-strip select, .inline-number input, .role-select { height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfb; color: var(--ink); font-size: 13px; transition: .18s ease; }.field input:focus, .field select:focus, .search-box input:focus, .add-silo input:focus, .invite-strip input:focus, .invite-strip select:focus, .inline-number input:focus, .role-select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,140,40,.11); background: #fff; }.form-error { display: flex; align-items: center; gap: 8px; color: var(--red); background: #fff1ef; border: 1px solid #f4d5d0; padding: 10px 12px; border-radius: 8px; font-size: 12px; }.form-success { display: flex; align-items: flex-start; gap: 8px; color: #11695b; background: #e8f6f3; border: 1px solid #bee3db; padding: 11px 13px; border-radius: 8px; font-size: 12px; line-height: 1.6; }.auth-note { border-top: 1px solid var(--line); display: flex; gap: 9px; margin-top: 22px; padding-top: 15px; color: #8a999f; font-size: 10px; line-height: 1.65; }.auth-note svg { flex: 0 0 auto; color: var(--teal); }.auth-mobile-logo { display: none; position: absolute; top: 27px; right: 25px; color: var(--navy); }.auth-footer { position: absolute; bottom: 20px; color: #b0babd; font-size: 9px; letter-spacing: .1em; direction: ltr; }
 
 /* App frame */
-.app-shell { min-height: 100vh; display: flex; background: var(--paper); }.sidebar { width: 236px; flex: 0 0 236px; background: #fff; border-left: 1px solid var(--line); padding: 25px 15px 16px; display: flex; flex-direction: column; min-height: 100vh; }.sidebar-top { padding: 0 10px 34px; color: var(--navy); }.sidebar-top .brand-mark small { color: var(--muted); }.mobile-close { display: none; }.side-section-label { color: #9eaaae; font-size: 10px; font-weight: 800; padding: 0 14px 10px; letter-spacing: .06em; }nav { display: flex; flex-direction: column; gap: 4px; }nav button { display: flex; align-items: center; gap: 11px; color: #71808b; background: transparent; min-height: 44px; border-radius: 9px; padding: 0 13px; text-align: right; font-size: 12px; font-weight: 700; transition: .18s ease; }nav button:hover { color: var(--navy); background: #f6f8f6; }nav button.active { background: #fdf0e3; color: var(--orange-dark); }nav button b { margin-right: auto; min-width: 21px; height: 20px; border-radius: 99px; background: #edf1ef; color: #849096; font-size: 10px; display: flex; align-items: center; justify-content: center; }.side-bottom { margin-top: auto; }.side-tip { background: var(--navy); border-radius: 12px; padding: 14px; color: #fff; margin: 0 2px 17px; }.side-tip svg { color: var(--orange); margin-bottom: 9px; }.side-tip strong { font-size: 11px; display: block; }.side-tip p { color: #9db0b8; font-size: 10px; line-height: 1.7; margin: 5px 0 0; }.profile-mini { border-top: 1px solid var(--line); padding: 16px 2px 0; display: flex; align-items: center; gap: 9px; }.profile-mini > div:nth-child(2) { min-width: 0; flex: 1; }.profile-mini strong, .profile-mini small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.profile-mini strong { color: var(--navy); font-size: 11px; }.profile-mini small { color: #9ca7aa; font-size: 9px; margin-top: 3px; }.avatar { width: 32px; height: 32px; background: #fbe8d1; color: var(--orange-dark); display: inline-flex; justify-content: center; align-items: center; border-radius: 9px; font-weight: 900; font-size: 13px; flex: 0 0 auto; }.avatar.tiny { width: 25px; height: 25px; border-radius: 50%; font-size: 10px; }.main-area { flex: 1; min-width: 0; }.topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; border-bottom: 1px solid rgba(216,224,223,.7); background: rgba(246,248,246,.72); }.breadcrumb { display: flex; align-items: center; gap: 8px; color: #9aa6a9; font-size: 11px; }.breadcrumb strong { color: var(--navy); font-size: 12px; }.top-actions { display: flex; align-items: center; gap: 12px; }.live-status { display: flex; align-items: center; gap: 7px; color: #7b8b8f; font-size: 10px; }.live-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); animation: pulse 2s infinite; }.notification-dot { position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; background: var(--orange); border-radius: 50%; }.mobile-menu { display: none; }.content { max-width: 1360px; padding: 38px 42px 24px; margin: 0 auto; }.content h1, .content h2, .content h3, .content p { margin-top: 0; }.welcome-bar, .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 27px; }.welcome-bar h1, .page-heading h1 { font-size: clamp(25px, 3vw, 34px); color: var(--navy); letter-spacing: -.06em; margin: 9px 0 5px; }.welcome-bar p, .page-heading p { margin: 0; color: var(--muted); font-size: 12px; }.wave { color: var(--orange); font-size: 25px; vertical-align: 3px; }.heading-mark { width: 49px; height: 49px; border-radius: 13px; background: #e8f3f1; color: var(--teal); display: flex; align-items: center; justify-content: center; }.page-wrap { animation: rise .35s ease both; }
+.app-shell { min-height: 100vh; display: flex; background: var(--paper); }.sidebar { width: 236px; flex: 0 0 236px; background: #fff; border-left: 1px solid var(--line); padding: 25px 15px 16px; display: flex; flex-direction: column; min-height: 100vh; }.sidebar-top { padding: 0 10px 34px; color: var(--navy); }.sidebar-top .brand-mark small { color: var(--muted); }.mobile-close { display: none; }.side-section-label { color: #9eaaae; font-size: 10px; font-weight: 800; padding: 0 14px 10px; letter-spacing: .06em; }nav { display: flex; flex-direction: column; gap: 4px; }nav button { display: flex; align-items: center; gap: 11px; color: #71808b; background: transparent; min-height: 44px; border-radius: 9px; padding: 0 13px; text-align: right; font-size: 12px; font-weight: 700; transition: .18s ease; }nav button:hover { color: var(--navy); background: #f6f8f6; }nav button.active { background: #fdf0e3; color: var(--orange-dark); }nav button b { margin-right: auto; min-width: 21px; height: 20px; border-radius: 99px; background: #edf1ef; color: #849096; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 6px; }nav button b.alert-badge { background: var(--orange); color: #fff; }.side-bottom { margin-top: auto; }.side-tip { background: var(--navy); border-radius: 12px; padding: 14px; color: #fff; margin: 0 2px 17px; }.side-tip svg { color: var(--orange); margin-bottom: 9px; }.side-tip strong { font-size: 11px; display: block; }.side-tip p { color: #9db0b8; font-size: 10px; line-height: 1.7; margin: 5px 0 0; }.profile-mini { border-top: 1px solid var(--line); padding: 16px 2px 0; display: flex; align-items: center; gap: 9px; }.profile-mini > div:nth-child(2) { min-width: 0; flex: 1; }.profile-mini strong, .profile-mini small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.profile-mini strong { color: var(--navy); font-size: 11px; }.profile-mini small { color: #9ca7aa; font-size: 9px; margin-top: 3px; }.avatar { width: 32px; height: 32px; background: #fbe8d1; color: var(--orange-dark); display: inline-flex; justify-content: center; align-items: center; border-radius: 9px; font-weight: 900; font-size: 13px; flex: 0 0 auto; }.avatar.tiny { width: 25px; height: 25px; border-radius: 50%; font-size: 10px; }.main-area { flex: 1; min-width: 0; }.topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; border-bottom: 1px solid rgba(216,224,223,.7); background: rgba(246,248,246,.72); }.breadcrumb { display: flex; align-items: center; gap: 8px; color: #9aa6a9; font-size: 11px; }.breadcrumb strong { color: var(--navy); font-size: 12px; }.top-actions { display: flex; align-items: center; gap: 12px; }.live-status { display: flex; align-items: center; gap: 7px; color: #7b8b8f; font-size: 10px; }.live-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); animation: pulse 2s infinite; }.notification-dot { position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; background: var(--orange); border-radius: 50%; }.mobile-menu { display: none; }.content { max-width: 1360px; padding: 38px 42px 24px; margin: 0 auto; }.content h1, .content h2, .content h3, .content p { margin-top: 0; }.welcome-bar, .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 27px; }.welcome-bar h1, .page-heading h1 { font-size: clamp(25px, 3vw, 34px); color: var(--navy); letter-spacing: -.06em; margin: 9px 0 5px; }.welcome-bar p, .page-heading p { margin: 0; color: var(--muted); font-size: 12px; }.wave { color: var(--orange); font-size: 25px; vertical-align: 3px; }.heading-mark { width: 49px; height: 49px; border-radius: 13px; background: #e8f3f1; color: var(--teal); display: flex; align-items: center; justify-content: center; }.page-wrap { animation: rise .35s ease both; }
 
 /* Dashboard */
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 17px; }.stat-card { min-height: 154px; border-radius: 14px; padding: 19px 18px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }.stat-card:after { content: ""; position: absolute; width: 98px; height: 98px; border-radius: 50%; left: -35px; bottom: -47px; border: 1px solid currentColor; opacity: .1; box-shadow: 0 0 0 14px currentColor; }.stat-card.orange { color: #fff; background: var(--orange); }.stat-card.navy { color: #fff; background: var(--navy); }.stat-card.teal { color: #fff; background: var(--teal); }.stat-card.cream { color: var(--navy); background: var(--cream); }.stat-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }.stat-top > span { font-size: 12px; opacity: .88; font-weight: 700; }.stat-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }.cream .stat-icon { background: rgba(255,255,255,.65); color: var(--orange-dark); }.stat-value { position: relative; z-index: 1; direction: ltr; text-align: right; font-weight: 800; font-size: 32px; letter-spacing: -.055em; margin-top: 16px; }.stat-value small { font-size: 12px; letter-spacing: 0; font-weight: 700; }.stat-trend { position: relative; z-index: 1; font-size: 11px; opacity: .88; margin-top: 8px; font-weight: 700; }.dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, .78fr); gap: 17px; }.recent-panel, .insight-panel { min-height: 340px; padding: 22px; }.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; }.panel-head.compact { padding-bottom: 15px; }.panel-head h2 { color: var(--navy); font-size: 19px; letter-spacing: -.045em; margin: 6px 0 3px; }.panel-head p { color: var(--muted); font-size: 11px; margin: 0; }.archive-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid #edf1ef; min-width: 0; }.row-date { width: 40px; height: 44px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--orange-dark); flex: 0 0 auto; }.row-date span { font-size: 17px; font-weight: 800; line-height: 1; }.row-date small { font-size: 9px; margin-top: 3px; color: var(--muted); }.row-main { min-width: 0; flex: 1; }.row-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }.row-title strong { color: var(--navy); font-size: 16px; direction: ltr; }.row-title strong small { font-size: 9px; color: var(--muted); font-weight: 500; }.status-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--teal); background: var(--teal-soft); border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 700; }.diff-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--orange-dark); background: #fff1e3; border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 800; direction: ltr; }.row-meta { display: flex; gap: 13px; color: #9aa5a8; font-size: 10px; margin-top: 7px; flex-wrap: wrap; }.row-meta span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }.row-metric { width: 135px; flex: 0 0 auto; border-right: 1px solid var(--line); padding-right: 15px; }.row-metric span, .row-metric small, .row-views small { display: block; color: #9aa5a8; font-size: 9px; }.row-metric strong { display: block; color: var(--orange-dark); font-size: 13px; margin: 3px 0; direction: ltr; text-align: right; }.row-views { width: 47px; text-align: center; flex: 0 0 auto; color: #9ba9ac; }.row-views svg { vertical-align: -3px; }.row-views strong { font-size: 12px; display: inline-block; color: var(--navy); margin-right: 4px; }.row-actions { display: flex; gap: 1px; margin-right: auto; }.insight-panel { background: var(--navy); color: #fff; position: relative; overflow: hidden; }.insight-panel:after { content: ""; position: absolute; width: 270px; height: 270px; border: 1px solid rgba(255,255,255,.08); bottom: -168px; left: -90px; box-shadow: 0 0 0 24px rgba(255,255,255,.025); }.insight-header { color: var(--orange); display: flex; align-items: center; justify-content: space-between; }.insight-panel .eyebrow { color: #8da4ad; }.insight-panel h3 { margin: 37px 0 8px; font-size: 20px; letter-spacing: -.04em; }.insight-panel p { color: #a7bac0; font-size: 11px; line-height: 1.8; max-width: 250px; margin-bottom: 27px; }.mini-chart { height: 105px; display: flex; align-items: flex-end; gap: 10px; position: relative; padding: 0 8px 0 0; border-bottom: 1px solid rgba(255,255,255,.14); }.mini-chart .chart-grid { position: absolute; inset: 0 0 0 0; display: flex; flex-direction: column; justify-content: space-between; }.chart-grid i { border-top: 1px dashed rgba(255,255,255,.1); }.mini-chart > span { display: block; flex: 1; min-width: 8px; background: rgba(242,140,40,.43); border-radius: 4px 4px 0 0; position: relative; z-index: 1; }.mini-chart > span.current { background: var(--orange); }.chart-footer { display: flex; justify-content: space-between; margin-top: 12px; font-size: 9px; color: #879da5; position: relative; z-index: 1; }.chart-footer strong { color: var(--orange); font-size: 10px; direction: ltr; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }.stat-card { min-height: 158px; border-radius: 14px; padding: 21px 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }.stat-card:after { content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%; left: -35px; bottom: -47px; border: 1px solid currentColor; opacity: .1; box-shadow: 0 0 0 14px currentColor; }.stat-card.orange { color: #fff; background: var(--orange); }.stat-card.navy { color: #fff; background: var(--navy); }.stat-card.teal { color: #fff; background: var(--teal); }.stat-card.cream { color: var(--navy); background: var(--cream); }.stat-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }.stat-top > span { font-size: 13px; opacity: .92; font-weight: 800; }.stat-icon { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }.cream .stat-icon { background: rgba(255,255,255,.65); color: var(--orange-dark); }.stat-value { position: relative; z-index: 1; direction: ltr; text-align: right; font-weight: 800; font-size: 34px; letter-spacing: -.055em; margin-top: 16px; }.stat-value small { font-size: 13px; letter-spacing: 0; font-weight: 700; }.stat-trend { position: relative; z-index: 1; font-size: 12px; opacity: .9; margin-top: 8px; font-weight: 700; }.dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, .78fr); gap: 17px; }.recent-panel, .insight-panel { min-height: 340px; padding: 22px; }.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; }.panel-head.compact { padding-bottom: 15px; }.panel-head h2 { color: var(--navy); font-size: 19px; letter-spacing: -.045em; margin: 6px 0 3px; }.panel-head p { color: var(--muted); font-size: 11px; margin: 0; }.archive-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid #edf1ef; min-width: 0; }.row-date { width: 40px; height: 44px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--orange-dark); flex: 0 0 auto; }.row-date span { font-size: 17px; font-weight: 800; line-height: 1; }.row-date small { font-size: 9px; margin-top: 3px; color: var(--muted); }.row-main { min-width: 0; flex: 1; }.row-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }.row-title strong { color: var(--navy); font-size: 16px; direction: ltr; }.row-title strong small { font-size: 9px; color: var(--muted); font-weight: 500; }.status-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--teal); background: var(--teal-soft); border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 700; }.diff-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--orange-dark); background: #fff1e3; border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 800; direction: ltr; }.row-meta { display: flex; gap: 13px; color: #9aa5a8; font-size: 10px; margin-top: 7px; flex-wrap: wrap; }.row-meta span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }.row-metric { width: 135px; flex: 0 0 auto; border-right: 1px solid var(--line); padding-right: 15px; }.row-metric span, .row-metric small, .row-views small { display: block; color: #9aa5a8; font-size: 9px; }.row-metric strong { display: block; color: var(--orange-dark); font-size: 13px; margin: 3px 0; direction: ltr; text-align: right; }.row-views { width: 47px; text-align: center; flex: 0 0 auto; color: #9ba9ac; }.row-views svg { vertical-align: -3px; }.row-views strong { font-size: 12px; display: inline-block; color: var(--navy); margin-right: 4px; }.row-actions { display: flex; gap: 1px; margin-right: auto; }.insight-panel { background: var(--navy); color: #fff; position: relative; overflow: hidden; }.insight-panel:after { content: ""; position: absolute; width: 270px; height: 270px; border: 1px solid rgba(255,255,255,.08); bottom: -168px; left: -90px; box-shadow: 0 0 0 24px rgba(255,255,255,.025); }.insight-header { color: var(--orange); display: flex; align-items: center; justify-content: space-between; }.insight-panel .eyebrow { color: #8da4ad; }.insight-panel h3 { margin: 37px 0 8px; font-size: 20px; letter-spacing: -.04em; }.insight-panel p { color: #a7bac0; font-size: 11px; line-height: 1.8; max-width: 250px; margin-bottom: 27px; }.mini-chart { height: 105px; display: flex; align-items: flex-end; gap: 10px; position: relative; padding: 0 8px 0 0; border-bottom: 1px solid rgba(255,255,255,.14); }.mini-chart .chart-grid { position: absolute; inset: 0 0 0 0; display: flex; flex-direction: column; justify-content: space-between; }.chart-grid i { border-top: 1px dashed rgba(255,255,255,.1); }.mini-chart > span { display: block; flex: 1; min-width: 8px; background: rgba(242,140,40,.43); border-radius: 4px 4px 0 0; position: relative; z-index: 1; }.mini-chart > span.current { background: var(--orange); }.chart-footer { display: flex; justify-content: space-between; margin-top: 12px; font-size: 9px; color: #879da5; position: relative; z-index: 1; }.chart-footer strong { color: var(--orange); font-size: 10px; direction: ltr; }
 
 /* Form */
 .form-panel { padding: 28px; }.measurement-form { max-width: 940px; margin: 0 auto; }.form-section-heading { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 13px; margin-bottom: 18px; color: var(--orange-dark); }.form-section-heading > div:first-child { display: flex; align-items: flex-start; gap: 11px; }.form-section-heading h3 { color: var(--navy); font-size: 15px; margin: 0 0 4px; }.form-section-heading p { color: var(--muted); font-size: 10px; margin: 0; }.step-no { width: 27px; height: 27px; border-radius: 7px; background: #fff1e3; color: var(--orange-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; direction: ltr; }.form-grid { display: grid; gap: 17px; }.form-grid.two { grid-template-columns: repeat(2, 1fr); }.silos-heading { margin-top: 29px; }.silo-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }.input-with-unit { position: relative; display: flex; align-items: center; }.input-with-unit input { width: 100%; padding-left: 48px !important; }.input-with-unit > span:last-child { position: absolute; left: 11px; color: #97a3a6; font-size: 10px; pointer-events: none; }.silo-input { position: relative; }.silo-input input { padding-right: 39px !important; padding-left: 36px !important; direction: ltr; text-align: right; }.silo-input > span:last-child { right: 11px; left: auto; }.silo-index { position: absolute; left: 11px; color: var(--orange); font-size: 10px; font-weight: 900; direction: ltr; }.hours-row { align-items: end; }.duration-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.formula-note { min-height: 44px; background: #f5f8f6; border: 1px dashed #cfdbd8; display: flex; align-items: center; gap: 9px; padding: 10px 13px; color: #7d9291; border-radius: 8px; font-size: 10px; line-height: 1.5; }.formula-note svg { color: var(--teal); flex: 0 0 auto; }.live-result { background: var(--navy); color: #fff; border-radius: 13px; padding: 17px 20px 18px; margin-top: 27px; }.live-result-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }.live-result-title span { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 11px; }.live-result-title span svg { color: #67d5c0; }.live-result-title small { color: #8199a1; font-size: 9px; }.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }.result-grid > div { position: relative; border-left: 1px solid rgba(255,255,255,.13); padding-left: 15px; }.result-grid > div:last-child { border: 0; }.result-grid span { display: block; color: #93a8ae; font-size: 10px; margin-bottom: 7px; }.result-grid strong { direction: ltr; display: block; font-size: 23px; letter-spacing: -.04em; }.result-grid strong small { color: #9caeb3; font-size: 9px; font-weight: 600; letter-spacing: 0; }.result-grid .positive strong { color: #68d7bd; }.result-grid .negative strong { color: #ff827c; }.result-grid > div > svg { position: absolute; left: 15px; top: 28px; color: #66d3bd; }.form-actions { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 23px; }
 
 /* Archive and admin */
-.archive-panel { padding: 22px; }.search-box { width: min(280px, 45%); height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: #9aa7aa; background: #fbfcfb; }.search-box input { height: 36px; padding: 0; border: 0; background: transparent; width: 100%; }.search-box input:focus { box-shadow: none; }.archive-list .archive-row:first-child { border-top: 0; }.archive-list .archive-row { padding: 15px 0; }.empty-state { text-align: center; padding: 48px 15px; }.empty-icon { width: 49px; height: 49px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: auto; background: #edf5f2; color: var(--teal); }.empty-state h3 { color: var(--navy); font-size: 16px; margin: 15px 0 5px; }.empty-state p { color: var(--muted); font-size: 11px; margin: 0 auto 17px; }.admin-panel { padding: 24px; }.admin-badge { display: inline-flex; align-items: center; gap: 6px; background: #e8f6f3; color: var(--teal); border-radius: 99px; padding: 8px 11px; font-size: 11px; font-weight: 800; }.invite-strip { display: flex; align-items: center; gap: 10px; background: #f7f9f8; padding: 12px; border-radius: 10px; margin-bottom: 17px; flex-wrap: wrap; }.invite-strip > svg { color: var(--orange); }.invite-strip div { display: flex; flex-direction: column; flex: 1; min-width: 170px; }.invite-strip strong { color: var(--navy); font-size: 11px; }.invite-strip small { color: var(--muted); font-size: 9px; margin-top: 2px; }.invite-strip input { width: 145px; height: 37px; background: #fff; font-size: 12px; }.invite-strip select { height: 37px; background: #fff; font-size: 11px; padding: 0 10px; }.invite-strip .secondary-btn { min-height: 37px; padding: 0 13px; font-size: 11px; }.success-note { display: flex; align-items: center; gap: 7px; color: var(--teal); font-size: 11px; margin: -5px 0 15px; }.users-table { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }.table-head, .user-row { display: grid; grid-template-columns: 1.4fr 1.1fr 1fr .9fr 50px; align-items: center; gap: 12px; padding: 12px 15px; }.table-head { background: #f6f8f7; color: #94a0a3; font-size: 10px; font-weight: 800; }.user-row { border-top: 1px solid var(--line); min-height: 65px; }.user-row.inactive { opacity: .62; background: #fafbfb; }.user-cell { display: flex; align-items: center; gap: 9px; }.user-cell strong, .user-cell small { display: block; }.user-cell strong { color: var(--navy); font-size: 11px; }.user-cell small { color: #9aa7a9; font-size: 9px; direction: ltr; text-align: right; margin-top: 3px; }.role-pill { display: inline-flex; border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; }.role-pill.admin { background: #fff0df; color: var(--orange-dark); }.role-pill.editor { background: #eff5f3; color: var(--teal); }.role-pill.viewer { background: #eef2f6; color: #5b6f82; }.role-select { height: 32px; padding: 0 8px; font-size: 11px; background: #fff; }.table-muted { color: #8c9b9f; font-size: 10px; }.toggle { width: 30px; height: 18px; background: #dbe3e3; border-radius: 99px; padding: 2px; vertical-align: middle; }.toggle i { display: block; width: 14px; height: 14px; background: #fff; border-radius: 50%; transition: .18s ease; }.toggle.on { background: var(--teal); }.toggle.on i { transform: translateX(-12px); }.toggle-label { color: #8f9da0; font-size: 9px; margin-right: 5px; }.user-actions { text-align: left; display: flex; justify-content: flex-end; gap: 4px; }.settings-stack { display: flex; flex-direction: column; gap: 16px; }.silos-settings { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }.setting-row { min-height: 69px; display: flex; align-items: center; gap: 11px; padding: 10px 15px; border-top: 1px solid var(--line); }.setting-row:first-child { border-top: 0; }.silo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px #fff2e5; margin: 0 3px 0 6px; }.setting-name { flex: 1; }.setting-name strong, .setting-name small { display: block; }.setting-name strong { font-size: 12px; color: var(--navy); }.setting-name small { color: var(--muted); font-size: 9px; margin-top: 3px; }.inline-number { display: flex; align-items: center; gap: 7px; color: #94a0a3; font-size: 10px; }.inline-number input { height: 34px; width: 90px; text-align: right; direction: ltr; }.inline-number em { font-size: 9px; color: #8c9a9e; font-style: normal; }.add-silo { display: flex; align-items: center; gap: 9px; background: #f7f9f8; padding: 13px; margin-top: 13px; border-radius: 9px; }.add-silo > input { flex: 1; height: 38px; background: #fff; }.add-silo .input-with-unit { width: 140px; }.add-silo .input-with-unit input { height: 38px; background: #fff; }.add-silo .secondary-btn { min-height: 38px; padding: 0 12px; font-size: 11px; white-space: nowrap; }.settings-info { padding: 19px 21px; display: flex; align-items: flex-start; gap: 13px; }.info-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--teal); background: var(--teal-soft); flex: 0 0 auto; }.settings-info h3 { color: var(--navy); font-size: 13px; margin: 1px 0 6px; }.settings-info p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 0; }
+.archive-panel { padding: 22px; }.search-box { width: min(280px, 45%); height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: #9aa7aa; background: #fbfcfb; }.search-box input { height: 36px; padding: 0; border: 0; background: transparent; width: 100%; }.search-box input:focus { box-shadow: none; }.archive-list .archive-row:first-child { border-top: 0; }.archive-list .archive-row { padding: 15px 0; }.empty-state { text-align: center; padding: 48px 15px; }.empty-icon { width: 49px; height: 49px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: auto; background: #edf5f2; color: var(--teal); }.empty-state h3 { color: var(--navy); font-size: 16px; margin: 15px 0 5px; }.empty-state p { color: var(--muted); font-size: 11px; margin: 0 auto 17px; }.admin-panel { padding: 24px; }.admin-badge { display: inline-flex; align-items: center; gap: 6px; background: #e8f6f3; color: var(--teal); border-radius: 99px; padding: 8px 11px; font-size: 11px; font-weight: 800; }.invite-strip { display: flex; align-items: center; gap: 10px; background: #f7f9f8; padding: 12px; border-radius: 10px; margin-bottom: 17px; flex-wrap: wrap; }.invite-strip > svg { color: var(--orange); }.invite-strip div { display: flex; flex-direction: column; flex: 1; min-width: 170px; }.invite-strip strong { color: var(--navy); font-size: 11px; }.invite-strip small { color: var(--muted); font-size: 9px; margin-top: 2px; }.invite-strip input { width: 145px; height: 37px; background: #fff; font-size: 12px; }.invite-strip select { height: 37px; background: #fff; font-size: 11px; padding: 0 10px; }.invite-strip .secondary-btn { min-height: 37px; padding: 0 13px; font-size: 11px; }.success-note { display: flex; align-items: center; gap: 7px; color: var(--teal); font-size: 11px; margin: -5px 0 15px; }
+
+/* Pending requests box */
+.requests-box { background: #fffaf3; border: 1px solid #f7dec0; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.requests-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+.requests-head-title { display: flex; align-items: center; gap: 8px; color: var(--orange-dark); font-weight: 800; font-size: 13px; }
+.requests-count { background: var(--orange); color: #fff; border-radius: 99px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
+.request-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid #f2e4d3; border-radius: 10px; padding: 11px 14px; margin-top: 8px; flex-wrap: wrap; }
+.request-user { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+.request-user strong { display: block; color: var(--navy); font-size: 12px; }
+.request-user small { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+.request-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.request-actions select { height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 0 9px; font-size: 11px; background: #fbfcfb; color: var(--ink); }
+.btn-approve { height: 34px; padding: 0 12px; border-radius: 8px; background: var(--teal); color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+.btn-approve:hover { background: #19897a; }
+.btn-reject { height: 34px; padding: 0 11px; border-radius: 8px; background: #fff0ef; color: var(--red); border: 1px solid #f4d5d0; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+.btn-reject:hover { background: var(--red); color: #fff; }
+
+.users-table { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }.table-head, .user-row { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr .85fr 50px; align-items: center; gap: 12px; padding: 12px 15px; }.table-head { background: #f6f8f7; color: #94a0a3; font-size: 10px; font-weight: 800; }.user-row { border-top: 1px solid var(--line); min-height: 68px; }.user-row.inactive { opacity: .62; background: #fafbfb; }.user-cell { display: flex; align-items: center; gap: 9px; }.user-cell strong, .user-cell small { display: block; }.user-cell strong { color: var(--navy); font-size: 12px; }.user-cell small { color: #9aa7a9; font-size: 10px; direction: ltr; text-align: right; margin-top: 3px; }.role-pill { display: inline-flex; border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; }.role-pill.admin { background: #fff0df; color: var(--orange-dark); }.role-pill.editor { background: #eff5f3; color: var(--teal); }.role-pill.viewer { background: #eef2f6; color: #5b6f82; }.role-select { height: 32px; padding: 0 8px; font-size: 11px; background: #fff; }
+.activity-cell { display: flex; flex-direction: column; gap: 3px; }
+.activity-action { color: var(--navy); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+.activity-action i { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex: 0 0 auto; }
+.activity-time { color: #8c9b9f; font-size: 10px; }
+.table-muted { color: #8c9b9f; font-size: 10px; }.toggle { width: 30px; height: 18px; background: #dbe3e3; border-radius: 99px; padding: 2px; vertical-align: middle; }.toggle i { display: block; width: 14px; height: 14px; background: #fff; border-radius: 50%; transition: .18s ease; }.toggle.on { background: var(--teal); }.toggle.on i { transform: translateX(-12px); }.toggle-label { color: #8f9da0; font-size: 9px; margin-right: 5px; }.user-actions { text-align: left; display: flex; justify-content: flex-end; gap: 4px; }.settings-stack { display: flex; flex-direction: column; gap: 16px; }.silos-settings { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }.setting-row { min-height: 69px; display: flex; align-items: center; gap: 11px; padding: 10px 15px; border-top: 1px solid var(--line); }.setting-row:first-child { border-top: 0; }.silo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px #fff2e5; margin: 0 3px 0 6px; }.setting-name { flex: 1; }.setting-name strong, .setting-name small { display: block; }.setting-name strong { font-size: 12px; color: var(--navy); }.setting-name small { color: var(--muted); font-size: 9px; margin-top: 3px; }.inline-number { display: flex; align-items: center; gap: 7px; color: #94a0a3; font-size: 10px; }.inline-number input { height: 34px; width: 90px; text-align: right; direction: ltr; }.inline-number em { font-size: 9px; color: #8c9a9e; font-style: normal; }.add-silo { display: flex; align-items: center; gap: 9px; background: #f7f9f8; padding: 13px; margin-top: 13px; border-radius: 9px; }.add-silo > input { flex: 1; height: 38px; background: #fff; }.add-silo .input-with-unit { width: 140px; }.add-silo .input-with-unit input { height: 38px; background: #fff; }.add-silo .secondary-btn { min-height: 38px; padding: 0 12px; font-size: 11px; white-space: nowrap; }.settings-info { padding: 19px 21px; display: flex; align-items: flex-start; gap: 13px; }.info-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--teal); background: var(--teal-soft); flex: 0 0 auto; }.settings-info h3 { color: var(--navy); font-size: 13px; margin: 1px 0 6px; }.settings-info p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 0; }
 
 /* Modal/footer */
 .modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(18,35,50,.53); display: flex; align-items: center; justify-content: center; padding: 20px; }.detail-modal { width: min(100%, 620px); max-height: min(90vh, 780px); overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 22px 70px rgba(11,25,35,.24); padding: 25px; animation: rise .22s ease both; }.modal-head { display: flex; align-items: flex-start; justify-content: space-between; }.modal-head h2 { color: var(--navy); font-size: 19px; margin: 7px 0 0; letter-spacing: -.04em; }.viewer-note { display: flex; align-items: center; gap: 7px; padding: 10px 12px; margin: 17px 0; border-radius: 8px; color: #66827e; background: #edf8f4; font-size: 10px; }.viewer-note svg { color: var(--teal); }.viewer-note strong { color: var(--navy); }.viewer-note small { margin-right: auto; color: #91a3a3; }.detail-summary { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 11px; background: var(--navy); color: #fff; padding: 18px 15px; gap: 7px; }.detail-summary > div { border-left: 1px solid rgba(255,255,255,.13); padding-left: 11px; }.detail-summary > div:last-child { border: 0; }.detail-summary span { display: block; color: #95a9ae; font-size: 9px; margin-bottom: 6px; }.detail-summary strong { font-size: 21px; direction: ltr; display: block; letter-spacing: -.04em; }.detail-summary small { color: #9cb0b2; font-size: 9px; letter-spacing: 0; }.orange-text { color: var(--orange); }.detail-section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }.detail-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }.detail-title span { color: var(--navy); font-size: 12px; font-weight: 800; }.detail-title small { color: #9aa6a9; font-size: 9px; }.detail-line { display: grid; grid-template-columns: 105px 88px 1fr; align-items: center; gap: 10px; min-height: 34px; font-size: 10px; }.detail-line > span { color: #7d8d91; }.detail-line strong { color: var(--navy); direction: ltr; }.detail-line.muted { border-top: 1px dashed #e6ebea; margin-top: 2px; padding-top: 5px; }.detail-line.muted strong { color: #75858a; font-weight: 600; }.line-bar { height: 5px; background: #edf2f1; border-radius: 99px; overflow: hidden; direction: ltr; }.line-bar i { height: 100%; display: block; background: var(--orange); border-radius: inherit; }.viewer-line { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #edf1ef; font-size: 10px; }.viewer-line > span { color: var(--navy); font-weight: 700; }.viewer-line small { color: #9aa6a9; margin-right: auto; font-size: 9px; }.muted-copy { color: #9aa6a9; font-size: 10px; }.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }.modal-actions button { min-height: 38px; font-size: 11px; }.app-footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 42px 22px; color: #a5afb1; font-size: 9px; direction: ltr; }.app-footer span:first-child { direction: ltr; }
 
-@media (max-width: 1050px) { .content, .topbar { padding-right: 25px; padding-left: 25px; }.silo-inputs { grid-template-columns: repeat(2, 1fr); }.stats-grid { grid-template-columns: repeat(2, 1fr); }.dashboard-columns { grid-template-columns: 1fr; }.insight-panel { min-height: 280px; } }
-@media (max-width: 760px) { .auth-shell { display: block; }.auth-visual { display: none; }.auth-panel { min-height: 100vh; padding: 82px 23px 50px; align-items: flex-start; }.auth-mobile-logo { display: block; }.auth-footer { bottom: 17px; }.sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 30; transform: translateX(110%); transition: .24s ease; box-shadow: -12px 0 35px rgba(18,35,50,.12); }.sidebar.open { transform: translateX(0); }.mobile-close { display: inline-flex; float: left; }.mobile-menu { display: inline-flex; }.topbar { padding: 0 17px; gap: 10px; }.breadcrumb { flex: 1; }.live-status { display: none; }.content { padding: 26px 16px 14px; }.welcome-bar, .page-heading { align-items: flex-start; flex-direction: column; }.welcome-bar .primary-btn, .page-heading .primary-btn { align-self: stretch; }.stats-grid { gap: 9px; grid-template-columns: 1fr; }.stat-card { min-height: 126px; padding: 15px; }.stat-value { font-size: 26px; margin-top: 12px; }.recent-panel, .insight-panel, .archive-panel, .form-panel, .admin-panel { padding: 16px; }.row-meta { display: block; }.row-meta span { margin-top: 4px; }.row-metric { display: none; }.row-views { display: none; }.panel-head { flex-direction: column; }.search-box { width: 100%; }.form-grid.two, .result-grid { grid-template-columns: 1fr; }.result-grid > div { border-left: 0; border-bottom: 1px solid rgba(255,255,255,.13); padding: 10px 0; }.result-grid > div:last-child { padding-bottom: 0; }.result-grid > div > svg { left: 0; top: 19px; }.formula-note { margin-top: -3px; }.invite-strip input, .invite-strip select { flex: 1; width: auto; }.table-head { display: none; }.user-row { grid-template-columns: 1fr auto; gap: 9px; padding: 13px 10px; }.user-row > div:nth-child(3) { display: none; }.user-row > div:nth-child(4) { text-align: left; }.add-silo { flex-wrap: wrap; }.add-silo > input { min-width: 100%; }.add-silo .input-with-unit { flex: 1; width: auto; }.add-silo .secondary-btn { flex: 1; }.detail-summary strong { font-size: 17px; }.detail-line { grid-template-columns: 78px 75px 1fr; }.app-footer { padding: 17px; } }
+@media (max-width: 1050px) { .content, .topbar { padding-right: 25px; padding-left: 25px; }.silo-inputs { grid-template-columns: repeat(2, 1fr); }.dashboard-columns { grid-template-columns: 1fr; }.insight-panel { min-height: 280px; } }
+@media (max-width: 760px) { .auth-shell { display: block; }.auth-visual { display: none; }.auth-panel { min-height: 100vh; padding: 82px 23px 50px; align-items: flex-start; }.auth-mobile-logo { display: block; }.auth-footer { bottom: 17px; }.sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 30; transform: translateX(110%); transition: .24s ease; box-shadow: -12px 0 35px rgba(18,35,50,.12); }.sidebar.open { transform: translateX(0); }.mobile-close { display: inline-flex; float: left; }.mobile-menu { display: inline-flex; }.topbar { padding: 0 17px; gap: 10px; }.breadcrumb { flex: 1; }.live-status { display: none; }.content { padding: 26px 16px 14px; }.welcome-bar, .page-heading { align-items: flex-start; flex-direction: column; }.welcome-bar .primary-btn, .page-heading .primary-btn { align-self: stretch; }.stats-grid { gap: 10px; grid-template-columns: 1fr; }.stat-card { min-height: 132px; padding: 16px; }.stat-value { font-size: 28px; margin-top: 12px; }.recent-panel, .insight-panel, .archive-panel, .form-panel, .admin-panel { padding: 16px; }.row-meta { display: block; }.row-meta span { margin-top: 4px; }.row-metric { display: none; }.row-views { display: none; }.panel-head { flex-direction: column; }.search-box { width: 100%; }.form-grid.two, .result-grid { grid-template-columns: 1fr; }.result-grid > div { border-left: 0; border-bottom: 1px solid rgba(255,255,255,.13); padding: 10px 0; }.result-grid > div:last-child { padding-bottom: 0; }.result-grid > div > svg { left: 0; top: 19px; }.formula-note { margin-top: -3px; }.invite-strip input, .invite-strip select { flex: 1; width: auto; }.table-head { display: none; }.user-row { grid-template-columns: 1fr auto; gap: 9px; padding: 13px 10px; }.user-row > div:nth-child(3) { grid-column: 1 / -1; }.user-row > div:nth-child(4) { text-align: left; }.add-silo { flex-wrap: wrap; }.add-silo > input { min-width: 100%; }.add-silo .input-with-unit { flex: 1; width: auto; }.add-silo .secondary-btn { flex: 1; }.detail-summary strong { font-size: 17px; }.detail-line { grid-template-columns: 78px 75px 1fr; }.app-footer { padding: 17px; } }
 @media (max-width: 420px) { .silo-inputs { grid-template-columns: 1fr; }.modal-actions { flex-direction: column; }.modal-actions button { width: 100%; } }
   </style>
 </head>
@@ -176,6 +201,7 @@ input, select { outline: none; }
     const Eye = (p) => <Icon name="Eye" {...p} />;
     const Gauge = (p) => <Icon name="Gauge" {...p} />;
     const History = (p) => <Icon name="History" {...p} />;
+    const Layers = (p) => <Icon name="Layers" {...p} />;
     const LayoutDashboard = (p) => <Icon name="LayoutDashboard" {...p} />;
     const Lock = (p) => <Icon name="Lock" {...p} />;
     const LogOut = (p) => <Icon name="LogOut" {...p} />;
@@ -190,8 +216,10 @@ input, select { outline: none; }
     const SlidersHorizontal = (p) => <Icon name="SlidersHorizontal" {...p} />;
     const Sparkles = (p) => <Icon name="Sparkles" {...p} />;
     const Trash2 = (p) => <Icon name="Trash2" {...p} />;
+    const UserCheck = (p) => <Icon name="UserCheck" {...p} />;
     const UserPlus = (p) => <Icon name="UserPlus" {...p} />;
     const UsersRound = (p) => <Icon name="UsersRound" {...p} />;
+    const UserX = (p) => <Icon name="UserX" {...p} />;
     const Weight = (p) => <Icon name="Weight" {...p} />;
     const X = (p) => <Icon name="X" {...p} />;
 
@@ -289,6 +317,7 @@ input, select { outline: none; }
     function initialStore() {
       return {
         users: [],
+        pendingRequests: [],
         silos: starterSilos,
         measurements: starterMeasurements,
         currentUserId: null,
@@ -301,6 +330,12 @@ input, select { outline: none; }
         ? safe.users
         : safe.users && typeof safe.users === "object"
           ? Object.values(safe.users)
+          : [];
+
+      const rawPending = Array.isArray(safe.pendingRequests)
+        ? safe.pendingRequests
+        : safe.pendingRequests && typeof safe.pendingRequests === "object"
+          ? Object.values(safe.pendingRequests)
           : [];
 
       const rawSilos = Array.isArray(safe.silos)
@@ -320,7 +355,10 @@ input, select { outline: none; }
           ...u,
           role: u.role === "user" ? "editor" : u.role,
           active: u.active !== false,
+          lastActiveAt: u.lastActiveAt || u.lastLogin || u.createdAt || null,
+          lastAction: u.lastAction || (u.lastLogin ? "تسجيل الدخول" : "تم إنشاء الحساب"),
         })),
+        pendingRequests: rawPending,
         silos: rawSilos.length ? rawSilos : starterSilos,
         measurements: rawMeasurements.map(m => ({
           ...m,
@@ -382,6 +420,7 @@ input, select { outline: none; }
       if (options.syncCloud && dbRef) {
         const cloudPayload = {
           users: normalized.users,
+          pendingRequests: normalized.pendingRequests,
           silos: normalized.silos,
           measurements: normalized.measurements,
           updatedAt: new Date().toISOString(),
@@ -405,7 +444,7 @@ input, select { outline: none; }
 
       dbRef.once("value").then((snapshot) => {
         const val = snapshot.val();
-        if (val && (val.users || val.measurements || val.silos)) {
+        if (val && (val.users || val.measurements || val.silos || val.pendingRequests)) {
           const localSessionId = loadLocalSessionUserId();
           const merged = {
             ...normalizeStoreData(val),
@@ -417,7 +456,7 @@ input, select { outline: none; }
           if (onRemoteUpdate) onRemoteUpdate(merged);
         } else {
           const current = loadStore();
-          if (current.users.length || current.measurements.length) {
+          if (current.users.length || current.measurements.length || current.pendingRequests.length) {
             saveStore(current, { syncCloud: true });
           } else {
             cloudSyncStatus = "متصل بـ Firebase";
@@ -449,27 +488,35 @@ input, select { outline: none; }
       };
     }
 
-    function getSession() {
-      const store = loadStore();
-      const user = store.users.find(u => u.id === store.currentUserId && u.active) ?? null;
-      return { store, user };
+    function recordUserActivity(store, userId, actionLabel) {
+      if (!userId) return;
+      const now = new Date().toISOString();
+      store.users = store.users.map(u =>
+        u.id === userId
+          ? { ...u, lastActiveAt: now, lastAction: actionLabel }
+          : u
+      );
     }
 
     function createFirstAdmin(store, username, displayName, password) {
       if (store.users.length > 0) {
-        throw new Error("التسجيل المفتوح مغلق. اطلب من المدير إنشاء حساب لك.");
+        throw new Error("التسجيل المفتوح مغلق. يمكنك إرسال طلب تسجيل دخول ليراجعه المدير.");
       }
       const normalized = username.trim().toLowerCase();
       if (normalized.length < 3 || password.length < 4) {
         throw new Error("اسم المستخدم (3 أحرف على الأقل) أو كلمة المرور (4 أحرف على الأقل) قصيرة جداً");
       }
+      const now = new Date().toISOString();
       const user = {
         id: `u-${Date.now()}`,
         username: normalized,
         displayName: displayName.trim() || normalized,
         role: "admin",
         active: true,
-        createdAt: new Date().toISOString(),
+        createdAt: now,
+        lastLogin: now,
+        lastActiveAt: now,
+        lastAction: "تأسيس حساب المدير والدخول",
         password,
       };
       store.users = [user];
@@ -478,21 +525,82 @@ input, select { outline: none; }
       return user;
     }
 
+    function submitAccessRequest(store, { displayName, username, password, requestedRole }) {
+      const normalized = username.trim().toLowerCase();
+      const cleanName = displayName.trim();
+      if (cleanName.length < 2) throw new Error("يرجى إدخال الاسم الكامل");
+      if (normalized.length < 3) throw new Error("اسم المستخدم يجب أن يكون 3 أحرف على الأقل");
+      if (password.length < 4) throw new Error("كلمة المرور يجب أن تكون 4 أحرف على الأقل");
+
+      if (store.users.some(u => u.username === normalized)) {
+        throw new Error("اسم المستخدم هذا مسجل بالفعل. جرّب تسجيل الدخول أو اختر اسماً آخر.");
+      }
+      if ((store.pendingRequests || []).some(r => r.username === normalized)) {
+        throw new Error("يوجد طلب قيد المراجعة بنفس اسم المستخدم حالياً. انتظر موافقة المدير.");
+      }
+
+      const req = {
+        id: `req-${Date.now()}`,
+        displayName: cleanName,
+        username: normalized,
+        password,
+        requestedRole: ["editor", "viewer"].includes(requestedRole) ? requestedRole : "editor",
+        requestedAt: new Date().toISOString(),
+      };
+      store.pendingRequests = [req, ...(store.pendingRequests || [])];
+      saveStore(store);
+      return req;
+    }
+
+    function approveAccessRequest(store, requestId, assignedRole) {
+      const req = (store.pendingRequests || []).find(r => r.id === requestId);
+      if (!req) return;
+      if (store.users.some(u => u.username === req.username)) {
+        store.pendingRequests = store.pendingRequests.filter(r => r.id !== requestId);
+        saveStore(store);
+        throw new Error("اسم المستخدم موجود مسبقاً في قائمة المستخدمين.");
+      }
+      const now = new Date().toISOString();
+      const newUser = {
+        id: `u-${Date.now()}`,
+        username: req.username,
+        displayName: req.displayName,
+        role: ["admin", "editor", "viewer"].includes(assignedRole) ? assignedRole : req.requestedRole,
+        active: true,
+        createdAt: now,
+        lastActiveAt: now,
+        lastAction: "تم قبول طلب الانضمام من طرف المدير",
+        password: req.password,
+      };
+      store.users = [...store.users, newUser];
+      store.pendingRequests = store.pendingRequests.filter(r => r.id !== requestId);
+      saveStore(store);
+    }
+
+    function rejectOrDeleteRequest(store, requestId) {
+      store.pendingRequests = (store.pendingRequests || []).filter(r => r.id !== requestId);
+      saveStore(store);
+    }
+
     function adminCreateUser(store, { username, displayName, password, role }) {
       const normalized = username.trim().toLowerCase();
       if (normalized.length < 3) throw new Error("اسم المستخدم يجب أن يكون 3 أحرف على الأقل");
       if (password.length < 4) throw new Error("كلمة المرور يجب أن تكون 4 أحرف على الأقل");
       if (store.users.some(u => u.username === normalized)) throw new Error("اسم المستخدم موجود بالفعل");
+      const now = new Date().toISOString();
       const user = {
         id: `u-${Date.now()}`,
         username: normalized,
         displayName: displayName.trim() || normalized,
         role: ["admin", "editor", "viewer"].includes(role) ? role : "editor",
         active: true,
-        createdAt: new Date().toISOString(),
+        createdAt: now,
+        lastActiveAt: now,
+        lastAction: "أُضيف مباشرة من طرف المدير",
         password,
       };
       store.users = [...store.users, user];
+      store.pendingRequests = (store.pendingRequests || []).filter(r => r.username !== normalized);
       saveStore(store);
       return user;
     }
@@ -503,16 +611,27 @@ input, select { outline: none; }
     }
 
     function login(store, username, password) {
-      const user = store.users.find(item => item.username === username.trim().toLowerCase());
+      const normalized = username.trim().toLowerCase();
+      const pending = (store.pendingRequests || []).find(r => r.username === normalized);
+      if (pending) {
+        throw new Error("طلبك لا يزال قيد المراجعة. يرجى انتظار موافقة المدير للدخول.");
+      }
+      const user = store.users.find(item => item.username === normalized);
       if (!user || user.password !== password) throw new Error("اسم المستخدم أو كلمة المرور غير صحيحة");
       if (!user.active) throw new Error("هذا الحساب موقوف حالياً من طرف المدير");
-      user.lastLogin = new Date().toISOString();
+      const now = new Date().toISOString();
+      user.lastLogin = now;
+      user.lastActiveAt = now;
+      user.lastAction = "تسجيل الدخول إلى النظام";
       store.currentUserId = user.id;
       saveStore(store);
       return user;
     }
 
     function logout(store) {
+      if (store.currentUserId) {
+        recordUserActivity(store, store.currentUserId, "تسجيل الخروج");
+      }
       store.currentUserId = null;
       saveStore(store);
     }
@@ -538,10 +657,23 @@ input, select { outline: none; }
     }
 
     function formatDate(value, withTime = true) {
+      if (!value) return "—";
       return new Intl.DateTimeFormat("ar-MA", {
         dateStyle: "medium",
         ...(withTime ? { timeStyle: "short" } : {}),
       }).format(new Date(value));
+    }
+
+    function formatRelativeTime(value) {
+      if (!value) return "";
+      const diffMs = Date.now() - new Date(value).getTime();
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 1) return "الآن";
+      if (mins < 60) return `منذ ${mins} دقيقة`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `منذ ${hrs} ساعة`;
+      const days = Math.floor(hrs / 24);
+      return `منذ ${days} يوم`;
     }
 
     function formatIsoStamp(value) {
@@ -599,22 +731,26 @@ input, select { outline: none; }
       return lines.join("\n");
     }
 
-    function addMeasurement(store, measurement) {
+    function addMeasurement(store, measurement, userId) {
       const next = { ...measurement, id: `m-${Date.now()}`, viewers: [] };
       store.measurements = getSortedMeasurements([next, ...store.measurements]);
+      recordUserActivity(store, userId, `تسجيل جمع جديد (${formatTon(measurement.total)} طن)`);
       saveStore(store);
       return next;
     }
 
-    function updateMeasurement(store, measurement) {
+    function updateMeasurement(store, measurement, userId) {
       store.measurements = getSortedMeasurements(
         store.measurements.map(item => item.id === measurement.id ? measurement : item)
       );
+      recordUserActivity(store, userId, `تعديل قراءة (${formatTon(measurement.total)} طن)`);
       saveStore(store);
     }
 
-    function deleteMeasurement(store, id) {
+    function deleteMeasurement(store, id, userId) {
+      const target = store.measurements.find(item => item.id === id);
       store.measurements = store.measurements.filter(item => item.id !== id);
+      recordUserActivity(store, userId, target ? `حذف قراءة (${formatTon(target.total)} طن)` : "حذف قراءة من الأرشيف");
       saveStore(store);
     }
 
@@ -624,8 +760,9 @@ input, select { outline: none; }
       if (!Array.isArray(measurement.viewers)) measurement.viewers = [];
       if (!measurement.viewers.some(viewer => viewer.userId === user.id)) {
         measurement.viewers.push({ userId: user.id, userName: user.displayName, viewedAt: new Date().toISOString() });
-        saveStore(store);
       }
+      recordUserActivity(store, user.id, `معاينة تقرير (${formatTon(measurement.total)} طن)`);
+      saveStore(store);
     }
 
     function updateUser(store, id, patch) {
@@ -633,15 +770,17 @@ input, select { outline: none; }
       saveStore(store);
     }
 
-    function addSilo(store, name, maxWeight) {
+    function addSilo(store, name, maxWeight, userId) {
       const silo = { id: `s-${Date.now()}`, name: name.trim(), maxWeight, active: true };
       store.silos = [...store.silos, silo];
+      recordUserActivity(store, userId, `إضافة سيلون (${silo.name})`);
       saveStore(store);
       return silo;
     }
 
-    function updateSilo(store, id, patch) {
+    function updateSilo(store, id, patch, userId) {
       store.silos = store.silos.map(silo => silo.id === id ? { ...silo, ...patch } : silo);
+      recordUserActivity(store, userId, "تحديث إعدادات السيلونات");
       saveStore(store);
     }
 
@@ -675,24 +814,55 @@ input, select { outline: none; }
 
     function LoginScreen({ store, onAuthenticated }) {
       const hasUsers = store.users.length > 0;
-      const [mode, setMode] = useState(hasUsers ? "login" : "register");
+      const [mode, setMode] = useState(hasUsers ? "login" : "setup");
       const [username, setUsername] = useState("");
       const [displayName, setDisplayName] = useState("");
       const [password, setPassword] = useState("");
+      const [requestedRole, setRequestedRole] = useState("editor");
       const [error, setError] = useState("");
+      const [successMsg, setSuccessMsg] = useState("");
 
       useEffect(() => {
-        setMode(store.users.length > 0 ? "login" : "register");
+        if (!store.users.length) {
+          setMode("setup");
+        } else if (mode === "setup") {
+          setMode("login");
+        }
       }, [store.users.length]);
+
+      const switchMode = (nextMode) => {
+        setMode(nextMode);
+        setError("");
+        setSuccessMsg("");
+      };
 
       const submit = (event) => {
         event.preventDefault();
         setError("");
+        setSuccessMsg("");
         try {
           const freshStore = loadStore();
-          const user = freshStore.users.length === 0 && mode === "register"
-            ? createFirstAdmin(freshStore, username, displayName, password)
-            : login(freshStore, username, password);
+          if (freshStore.users.length === 0) {
+            const adminUser = createFirstAdmin(freshStore, username, displayName, password);
+            onAuthenticated(adminUser);
+            return;
+          }
+
+          if (mode === "request") {
+            submitAccessRequest(freshStore, {
+              displayName,
+              username,
+              password,
+              requestedRole,
+            });
+            setDisplayName("");
+            setUsername("");
+            setPassword("");
+            setSuccessMsg("تم إرسال طلب تسجيل الدخول بنجاح! سيظهر طلبك للمدير للموافقة عليه وتفعيل حسابك.");
+            return;
+          }
+
+          const user = login(freshStore, username, password);
           onAuthenticated(user);
         } catch (err) {
           setError(err instanceof Error ? err.message : "تعذر إكمال العملية");
@@ -718,41 +888,97 @@ input, select { outline: none; }
             <div className="auth-mobile-logo"><Logo /></div>
             <div className="auth-form-wrap">
               <span className="eyebrow">لوحة التشغيل / 01</span>
-              <h2>{!hasUsers ? "إعداد حساب المدير الأول" : "تسجيل الدخول"}</h2>
+              <h2>
+                {!hasUsers
+                  ? "إعداد حساب المدير الأول"
+                  : mode === "request"
+                    ? "طلب تسجيل الدخول"
+                    : "تسجيل الدخول"}
+              </h2>
               <p className="auth-subtitle">
                 {!hasUsers
-                  ? "أنشئ حساب المدير الرئيسي للتحكم في النظام وإضافة المستخدمين."
-                  : "أدخل بيانات الدخول الخاصة بك. إضافة الحسابات تتم حصرياً من طرف المدير."}
+                  ? "أنشئ حساب المدير الرئيسي للتحكم في النظام ومراجعة طلبات المستخدمين."
+                  : mode === "request"
+                    ? "أدخل بياناتك لإرسال طلب انضمام؛ سيتمكن المدير من قبول طلبك أو رفضه."
+                    : "أدخل بيانات الدخول الخاصة بك، أو أرسل طلب تسجيل جديد للمدير."}
               </p>
 
-              {!hasUsers && (
+              {hasUsers ? (
+                <div className="auth-tabs">
+                  <button
+                    type="button"
+                    className={mode === "login" ? "active" : ""}
+                    onClick={() => switchMode("login")}
+                  >
+                    تسجيل الدخول
+                  </button>
+                  <button
+                    type="button"
+                    className={mode === "request" ? "active" : ""}
+                    onClick={() => switchMode("request")}
+                  >
+                    طلب إنشاء حساب
+                  </button>
+                </div>
+              ) : (
                 <div className="auth-tabs">
                   <button type="button" className="active">تأسيس حساب المدير</button>
                 </div>
               )}
 
               <form className="auth-form" onSubmit={submit}>
-                {!hasUsers && (
-                  <Field label="الاسم الظاهر للمدير">
-                    <input value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder="مثال: ياسين" autoComplete="name" />
+                {(!hasUsers || mode === "request") && (
+                  <Field label={hasUsers ? "الاسم الكامل" : "الاسم الظاهر للمدير"}>
+                    <input
+                      value={displayName}
+                      onChange={e => setDisplayName(e.target.value)}
+                      placeholder="مثال: محمد العبدلاوي"
+                      autoComplete="name"
+                    />
                   </Field>
                 )}
                 <Field label="اسم المستخدم">
-                  <input value={username} onChange={e => setUsername(e.target.value)} placeholder="مثال: admin" autoComplete="username" />
+                  <input
+                    value={username}
+                    onChange={e => setUsername(e.target.value)}
+                    placeholder="مثال: mohamed"
+                    autoComplete="username"
+                  />
                 </Field>
                 <Field label="كلمة المرور">
-                  <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" autoComplete={!hasUsers ? "new-password" : "current-password"} />
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    autoComplete={!hasUsers || mode === "request" ? "new-password" : "current-password"}
+                  />
                 </Field>
+                {hasUsers && mode === "request" && (
+                  <Field label="نوع الصلاحية المطلوبة">
+                    <select value={requestedRole} onChange={e => setRequestedRole(e.target.value)}>
+                      <option value="editor">مدخل بيانات (تسجيل قراءات السيلونات)</option>
+                      <option value="viewer">شاهد فقط (الاطلاع على الأرشيف والتقارير)</option>
+                    </select>
+                  </Field>
+                )}
+
                 {error && <div className="form-error"><X size={16} />{error}</div>}
+                {successMsg && <div className="form-success"><CheckCircle2 size={17} style={{ flexShrink: 0, marginTop: 2 }} /><span>{successMsg}</span></div>}
+
                 <button className="primary-btn wide" type="submit">
-                  {!hasUsers ? "إنشاء حساب المدير والدخول" : "دخول إلى لوحة التشغيل"}
+                  {!hasUsers
+                    ? "إنشاء حساب المدير والدخول"
+                    : mode === "request"
+                      ? "إرسال طلب تسجيل الدخول للمدير"
+                      : "دخول إلى لوحة التشغيل"}
                   <ChevronLeft size={18} />
                 </button>
               </form>
 
               <div className="auth-note">
                 <Lock size={16} />
-                <span>الدخول محمي بصلاحيات المدير: يمكن للمدير منح صلاحية (مدخل بيانات) أو (شاهد فقط) أو إيقاف/حذف أي مستخدم.</span>
+                <span>الدخول محمي بموافقة المدير: أي طلب تسجيل جديد يظهر في لوحة المدير للقبول أو الرفض.</span>
               </div>
             </div>
             <span className="auth-footer">SILOUN METER · 2026</span>
@@ -864,8 +1090,8 @@ input, select { outline: none; }
           authorId: user.id,
           authorName: user.displayName,
         };
-        if (editItem) updateMeasurement(store, { ...editItem, ...payload });
-        else addMeasurement(store, payload);
+        if (editItem) updateMeasurement(store, { ...editItem, ...payload }, user.id);
+        else addMeasurement(store, payload, user.id);
         onSaved();
       };
 
@@ -1208,17 +1434,15 @@ input, select { outline: none; }
     function Dashboard({ store, user, go, onView }) {
       const canCreate = user.role === "admin" || user.role === "editor";
       const sorted = getSortedMeasurements(store.measurements);
-      const latestWithRate = sorted.find(m => m.perHour > 0) || sorted[0];
+      const latestReading = sorted[0] || null;
+      const latestWithRate = sorted.find(m => m.perHour > 0) || latestReading;
 
       const tonPerHour = latestWithRate?.perHour ? Number(latestWithRate.perHour) : 0;
       const kgPerMinute = tonPerHour > 0 ? (tonPerHour * 1000) / 60 : 0;
 
-      const activeUsersCount = store.users.filter(u => u.active).length;
-      const totalUsersCount = store.users.length;
-      const archiveCount = store.measurements.length;
-      const todayCount = store.measurements.filter(
-        item => new Date(item.measuredAt).toDateString() === new Date().toDateString()
-      ).length;
+      const lastTotalTons = latestReading ? Number(latestReading.total || 0) : 0;
+      const lastDiffTons = latestReading ? Number(latestReading.milled || 0) : 0;
+      const lastReadingTime = latestReading ? formatDate(latestReading.measuredAt) : "لا توجد قراءات مسجلة";
 
       const recent = sorted.slice(0, 4);
 
@@ -1235,7 +1459,7 @@ input, select { outline: none; }
                 {new Date().toLocaleDateString("ar-MA", { weekday: "long", day: "numeric", month: "long" })}
               </span>
               <h1>مرحباً، {user.displayName.split(" ")[0]} <span className="wave">✦</span></h1>
-              <p>مراقبة سرعة الطحن الحالية، سجل الأرشيف، وفريق التشغيل.</p>
+              <p>مراقبة سرعة الطحن في الساعة ومجموع الطن الحالي لآخر قراءة.</p>
             </div>
             {canCreate && (
               <button className="primary-btn" onClick={() => go("new")}>
@@ -1246,7 +1470,7 @@ input, select { outline: none; }
 
           <div className="stats-grid">
             <StatCard
-              label="سرعة الطحن الحالية"
+              label="سرعة الطحن في الساعة"
               value={formatTon(tonPerHour)}
               unit="T / h"
               subValue={`${formatKg(kgPerMinute)} كجم / دقيقة`}
@@ -1254,20 +1478,12 @@ input, select { outline: none; }
               tone="orange"
             />
             <StatCard
-              label="عدد المستخدمين"
-              value={String(totalUsersCount).padStart(2, "0")}
-              unit="مستخدم"
-              subValue={`${activeUsersCount} نشط حالياً`}
-              icon={<UsersRound size={20} />}
+              label="مجموع الطن الحالي لآخر قراءة"
+              value={formatTon(lastTotalTons)}
+              unit="طن"
+              subValue={latestReading ? `الفرق: ${formatTon(lastDiffTons)} طن · ${lastReadingTime}` : lastReadingTime}
+              icon={<Layers size={20} />}
               tone="navy"
-            />
-            <StatCard
-              label="عدد الأرشيف"
-              value={String(archiveCount).padStart(2, "0")}
-              unit="سجل محفوظ"
-              subValue={`${todayCount} مسجل اليوم`}
-              icon={<Archive size={20} />}
-              tone="teal"
             />
           </div>
 
@@ -1335,8 +1551,11 @@ input, select { outline: none; }
       const [username, setUsername] = useState("");
       const [password, setPassword] = useState("1234");
       const [role, setRole] = useState("editor");
+      const [requestRoles, setRequestRoles] = useState({});
       const [message, setMessage] = useState("");
       const [error, setError] = useState("");
+
+      const pendingRequests = store.pendingRequests || [];
 
       const handleAddUser = (e) => {
         e.preventDefault();
@@ -1360,6 +1579,28 @@ input, select { outline: none; }
         }
       };
 
+      const handleApproveRequest = (req) => {
+        setError("");
+        setMessage("");
+        try {
+          const chosenRole = requestRoles[req.id] || req.requestedRole || "editor";
+          approveAccessRequest(store, req.id, chosenRole);
+          setMessage(`تم قبول طلب "${req.displayName}" وتفعيل حسابه بصلاحية ${roleLabel(chosenRole)}.`);
+          refresh();
+        } catch (err) {
+          setError(err instanceof Error ? err.message : "تعذر قبول الطلب");
+        }
+      };
+
+      const handleRejectRequest = (req, actionType) => {
+        const label = actionType === "reject" ? "رفض" : "حذف";
+        if (window.confirm(`هل تريد ${label} طلب المستخدم "${req.displayName}"؟`)) {
+          rejectOrDeleteRequest(store, req.id);
+          setMessage(`تم ${label} الطلب بنجاح.`);
+          refresh();
+        }
+      };
+
       const handleDeleteUser = (target) => {
         if (target.id === user.id) return;
         if (window.confirm(`هل أنت متأكد من حذف المستخدم "${target.displayName}" نهائياً؟`)) {
@@ -1373,17 +1614,79 @@ input, select { outline: none; }
           <div className="panel-head">
             <div>
               <span className="eyebrow">إدارة الوصول والصلاحيات</span>
-              <h2>التحكم في المستخدمين</h2>
-              <p>المدير فقط يملك حق إضافة المستخدمين، إيقافهم أو إرجاعهم، حذفهم، وتحديد صلاحياتهم.</p>
+              <h2>التحكم في المستخدمين والنشاط</h2>
+              <p>مراجعة طلبات تسجيل الدخول (قبول / رفض / حذف)، متابعة آخر نشاط لكل مستخدم، والتحكم في الصلاحيات.</p>
             </div>
             <div className="admin-badge"><ShieldCheck size={16} /> صلاحية المدير</div>
           </div>
 
+          {pendingRequests.length > 0 && (
+            <div className="requests-box">
+              <div className="requests-head">
+                <div className="requests-head-title">
+                  <UserPlus size={18} />
+                  <span>طلبات تسجيل الدخول بانتظار الموافقة</span>
+                  <span className="requests-count">{pendingRequests.length}</span>
+                </div>
+                <small style={{ color: "var(--muted)", fontSize: 11 }}>
+                  اختر الصلاحية ثم اضغط قبول لتفعيل الحساب
+                </small>
+              </div>
+
+              {pendingRequests.map(req => {
+                const selectedRole = requestRoles[req.id] || req.requestedRole || "editor";
+                return (
+                  <div className="request-item" key={req.id}>
+                    <div className="request-user">
+                      <div className="avatar">{req.displayName.slice(0, 1)}</div>
+                      <div>
+                        <strong>{req.displayName} <span style={{ color: "var(--muted)", fontWeight: 500, direction: "ltr", display: "inline-block" }}>(@{req.username})</span></strong>
+                        <small>تاريخ الطلب: {formatDate(req.requestedAt)} · {formatRelativeTime(req.requestedAt)}</small>
+                      </div>
+                    </div>
+                    <div className="request-actions">
+                      <select
+                        value={selectedRole}
+                        onChange={e => setRequestRoles(prev => ({ ...prev, [req.id]: e.target.value }))}
+                      >
+                        <option value="editor">مدخل بيانات</option>
+                        <option value="viewer">شاهد فقط</option>
+                        <option value="admin">مدير</option>
+                      </select>
+                      <button
+                        type="button"
+                        className="btn-approve"
+                        onClick={() => handleApproveRequest(req)}
+                      >
+                        <UserCheck size={15} /> قبول
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-reject"
+                        onClick={() => handleRejectRequest(req, "reject")}
+                      >
+                        <UserX size={15} /> رفض
+                      </button>
+                      <button
+                        type="button"
+                        className="icon-btn danger"
+                        title="حذف الطلب"
+                        onClick={() => handleRejectRequest(req, "delete")}
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
           <form className="invite-strip" onSubmit={handleAddUser}>
             <UserPlus size={20} />
             <div>
-              <strong>إضافة مستخدم جديد</strong>
-              <small>حدد الاسم، كلمة المرور، ونوع الصلاحية</small>
+              <strong>إضافة مستخدم مباشرة</strong>
+              <small>إنشاء حساب مفعل فوراً دون انتظار طلب</small>
             </div>
             <input
               value={displayName}
@@ -1419,77 +1722,164 @@ input, select { outline: none; }
             <div className="table-head">
               <span>المستخدم</span>
               <span>الصلاحية</span>
-              <span>آخر دخول</span>
+              <span>آخر نشاط للمستخدم</span>
               <span>الحالة (إيقاف / إرجاع)</span>
               <span>حذف</span>
             </div>
-            {store.users.map(item => (
-              <div className={`user-row ${!item.active ? "inactive" : ""}`} key={item.id}>
-                <div className="user-cell">
-                  <div className="avatar">{item.displayName.slice(0, 1)}</div>
-                  <div>
-                    <strong>{item.displayName}</strong>
-                    <small>@{item.username}</small>
+            {store.users.map(item => {
+              const activityTimestamp = item.lastActiveAt || item.lastLogin;
+              return (
+                <div className={`user-row ${!item.active ? "inactive" : ""}`} key={item.id}>
+                  <div className="user-cell">
+                    <div className="avatar">{item.displayName.slice(0, 1)}</div>
+                    <div>
+                      <strong>{item.displayName}</strong>
+                      <small>@{item.username}</small>
+                    </div>
                   </div>
-                </div>
-                <div>
-                  {item.id === user.id ? (
-                    <span className={`role-pill ${item.role}`}>{roleLabel(item.role)}</span>
-                  ) : (
-                    <select
-                      className="role-select"
-                      value={item.role}
-                      onChange={e => {
-                        updateUser(store, item.id, { role: e.target.value });
+                  <div>
+                    {item.id === user.id ? (
+                      <span className={`role-pill ${item.role}`}>{roleLabel(item.role)}</span>
+                    ) : (
+                      <select
+                        className="role-select"
+                        value={item.role}
+                        onChange={e => {
+                          updateUser(store, item.id, { role: e.target.value });
+                          refresh();
+                        }}
+                      >
+                        <option value="editor">مدخل بيانات</option>
+                        <option value="viewer">شاهد فقط</option>
+                        <option value="admin">مدير</option>
+                      </select>
+                    )}
+                  </div>
+                  <div className="activity-cell">
+                    {activityTimestamp ? (
+                      <>
+                        <span className="activity-action">
+                          <i />
+                          {item.lastAction || "تسجيل الدخول"}
+                        </span>
+                        <span className="activity-time">
+                          {formatDate(activityTimestamp)} ({formatRelativeTime(activityTimestamp)})
+                        </span>
+                      </>
+                    ) : (
+                      <span className="table-muted">لا يوجد نشاط مسجل بعد</span>
+                    )}
+                  </div>
+                  <div>
+                    <button
+                      className={`toggle ${item.active ? "on" : ""}`}
+                      disabled={item.id === user.id}
+                      title={item.active ? "إيقاف المستخدم" : "إرجاع تفعيل المستخدم"}
+                      onClick={() => {
+                        updateUser(store, item.id, { active: !item.active });
                         refresh();
                       }}
                     >
-                      <option value="editor">مدخل بيانات</option>
-                      <option value="viewer">شاهد فقط</option>
-                      <option value="admin">مدير</option>
-                    </select>
-                  )}
-                </div>
-                <div className="table-muted">
-                  {item.lastLogin ? formatDate(item.lastLogin) : "لم يدخل بعد"}
-                </div>
-                <div>
-                  <button
-                    className={`toggle ${item.active ? "on" : ""}`}
-                    disabled={item.id === user.id}
-                    title={item.active ? "إيقاف المستخدم" : "إرجاع تفعيل المستخدم"}
-                    onClick={() => {
-                      updateUser(store, item.id, { active: !item.active });
-                      refresh();
-                    }}
-                  >
-                    <i />
-                  </button>
-                  <small className="toggle-label">{item.active ? "مفعّل" : "موقوف"}</small>
-                </div>
-                <div className="user-actions">
-                  {item.id !== user.id && (
-                    <button
-                      className="icon-btn danger"
-                      title="حذف المستخدم"
-                      onClick={() => handleDeleteUser(item)}
-                    >
-                      <Trash2 size={16} />
+                      <i />
                     </button>
-                  )}
+                    <small className="toggle-label">{item.active ? "مفعّل" : "موقوف"}</small>
+                  </div>
+                  <div className="user-actions">
+                    {item.id !== user.id && (
+                      <button
+                        className="icon-btn danger"
+                        title="حذف المستخدم"
+                        onClick={() => handleDeleteUser(item)}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       );
     }
 
-    function SettingsPanel({ store, refresh }) {
+    function SettingsPanel({ store, user, refresh }) {
       const [newSilo, setNewSilo] = useState("");
       const [maxWeight, setMaxWeight] = useState("100");
-      const add = () => { if (!newSilo.trim() || Number(maxWeight) <= 0) return; addSilo(store, newSilo, Number(maxWeight)); setNewSilo(""); setMaxWeight("100"); refresh(); };
-      return <div className="settings-stack"><div className="panel admin-panel"><div className="panel-head"><div><span className="eyebrow">تهيئة القياس</span><h2>السيلونات وحدود الوزن</h2><p>عدّل السيلونات التي تظهر في نموذج الجمع.</p></div><SlidersHorizontal size={20} /></div><div className="silos-settings">{store.silos.map(silo => <div className="setting-row" key={silo.id}><div className="silo-dot" /><div className="setting-name"><strong>{silo.name}</strong><small>يظهر في نموذج الجمع</small></div><label className="inline-number"><span>الحد الأقصى</span><input type="number" min="1" step="0.001" value={silo.maxWeight} onChange={e => { updateSilo(store, silo.id, { maxWeight: Number(e.target.value) }); refresh(); }} /><em>طن</em></label><button className={`toggle ${silo.active ? "on" : ""}`} onClick={() => { updateSilo(store, silo.id, { active: !silo.active }); refresh(); }}><i /></button></div>)}</div><div className="add-silo"><input value={newSilo} onChange={e => setNewSilo(e.target.value)} placeholder="اسم السيلون الجديد" /><div className="input-with-unit"><input type="number" min="1" value={maxWeight} onChange={e => setMaxWeight(e.target.value)} /><span>طن</span></div><button className="secondary-btn" onClick={add}><PackagePlus size={16} /> إضافة سيلون</button></div></div><div className="panel settings-info"><div className="info-icon"><ShieldCheck size={20} /></div><div><h3>نموذج الصلاحيات</h3><p><strong>المدير:</strong> يتحكم في إضافة وحذف وإيقاف وإرجاع المستخدمين وتعديل السيلونات وجميع السجلات.<br/><strong>مدخل بيانات:</strong> يستطيع تسجيل جمع جديد وتعديل أو حذف القراءات التي أدخلها.<br/><strong>شاهد فقط:</strong> يطلع على لوحة التحكم والأرشيف والتفاصيل ومشاركة التقارير دون القدرة على الإضافة أو التعديل.</p></div></div></div>;
+      const add = () => {
+        if (!newSilo.trim() || Number(maxWeight) <= 0) return;
+        addSilo(store, newSilo, Number(maxWeight), user.id);
+        setNewSilo("");
+        setMaxWeight("100");
+        refresh();
+      };
+      return (
+        <div className="settings-stack">
+          <div className="panel admin-panel">
+            <div className="panel-head">
+              <div>
+                <span className="eyebrow">تهيئة القياس</span>
+                <h2>السيلونات وحدود الوزن</h2>
+                <p>عدّل السيلونات التي تظهر في نموذج الجمع.</p>
+              </div>
+              <SlidersHorizontal size={20} />
+            </div>
+            <div className="silos-settings">
+              {store.silos.map(silo => (
+                <div className="setting-row" key={silo.id}>
+                  <div className="silo-dot" />
+                  <div className="setting-name">
+                    <strong>{silo.name}</strong>
+                    <small>يظهر في نموذج الجمع</small>
+                  </div>
+                  <label className="inline-number">
+                    <span>الحد الأقصى</span>
+                    <input
+                      type="number"
+                      min="1"
+                      step="0.001"
+                      value={silo.maxWeight}
+                      onChange={e => {
+                        updateSilo(store, silo.id, { maxWeight: Number(e.target.value) }, user.id);
+                        refresh();
+                      }}
+                    />
+                    <em>طن</em>
+                  </label>
+                  <button
+                    className={`toggle ${silo.active ? "on" : ""}`}
+                    onClick={() => {
+                      updateSilo(store, silo.id, { active: !silo.active }, user.id);
+                      refresh();
+                    }}
+                  >
+                    <i />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="add-silo">
+              <input value={newSilo} onChange={e => setNewSilo(e.target.value)} placeholder="اسم السيلون الجديد" />
+              <div className="input-with-unit">
+                <input type="number" min="1" value={maxWeight} onChange={e => setMaxWeight(e.target.value)} />
+                <span>طن</span>
+              </div>
+              <button className="secondary-btn" onClick={add}><PackagePlus size={16} /> إضافة سيلون</button>
+            </div>
+          </div>
+          <div className="panel settings-info">
+            <div className="info-icon"><ShieldCheck size={20} /></div>
+            <div>
+              <h3>نموذج الصلاحيات</h3>
+              <p>
+                <strong>المدير:</strong> يراجع طلبات تسجيل الدخول (قبول/رفض/حذف)، يتابع آخر نشاط للمستخدمين، ويتحكم في السيلونات والسجلات.<br />
+                <strong>مدخل بيانات:</strong> يستطيع تسجيل جمع جديد وتعديل أو حذف القراءات التي أدخلها.<br />
+                <strong>شاهد فقط:</strong> يطلع على لوحة التحكم والأرشيف والتفاصيل ومشاركة التقارير دون القدرة على الإضافة أو التعديل.
+              </p>
+            </div>
+          </div>
+        </div>
+      );
     }
 
     function AppShell({ store, user, syncStatus, onRefresh, onLogout }) {
@@ -1499,6 +1889,7 @@ input, select { outline: none; }
       const [editing, setEditing] = useState(null);
 
       const canCreate = user.role === "admin" || user.role === "editor";
+      const pendingCount = (store.pendingRequests || []).length;
       const refresh = () => onRefresh(loadStore());
       const go = (next) => {
         if (next === "new" && !canCreate) return;
@@ -1525,7 +1916,7 @@ input, select { outline: none; }
       const currentLabel = navItems.find(item => item.id === screen)?.label ?? "لوحة التحكم";
       const onDelete = (item) => {
         if (window.confirm("هل تريد حذف هذه النتيجة؟ لا يمكن التراجع عن الحذف.")) {
-          deleteMeasurement(store, item.id);
+          deleteMeasurement(store, item.id, user.id);
           refresh();
         }
       };
@@ -1550,7 +1941,11 @@ input, select { outline: none; }
                   {item.icon}
                   <span>{item.label}</span>
                   {item.id === "archive" && <b>{store.measurements.length}</b>}
-                  {item.id === "users" && <b>{store.users.length}</b>}
+                  {item.id === "users" && (
+                    <b className={pendingCount > 0 ? "alert-badge" : ""} title={pendingCount > 0 ? `${pendingCount} طلب انضمام جديد` : ""}>
+                      {pendingCount > 0 ? `+${pendingCount}` : store.users.length}
+                    </b>
+                  )}
                 </button>
               ))}
             </nav>
@@ -1581,7 +1976,16 @@ input, select { outline: none; }
               </div>
               <div className="top-actions">
                 <div className="live-status"><i /> {syncStatus} · {roleLabel(user.role)}</div>
-                <button className="icon-btn"><span className="notification-dot" /><Activity size={18} /></button>
+                {user.role === "admin" && pendingCount > 0 && (
+                  <button
+                    className="icon-btn"
+                    title={`${pendingCount} طلب تسجيل جديد`}
+                    onClick={() => go("users")}
+                  >
+                    <span className="notification-dot" />
+                    <UserPlus size={18} />
+                  </button>
+                )}
               </div>
             </header>
 
@@ -1640,9 +2044,9 @@ input, select { outline: none; }
                 <div className="page-wrap">
                   <div className="page-heading">
                     <div>
-                      <span className="eyebrow">إدارة الوصول</span>
-                      <h1>فريق التشغيل</h1>
-                      <p>إضافة المستخدمين، إيقافهم أو إرجاعهم، حذفهم، وتعيين صلاحيات الإدخال أو المشاهدة.</p>
+                      <span className="eyebrow">إدارة الوصول والنشاط</span>
+                      <h1>فريق التشغيل والطلبات</h1>
+                      <p>مراجعة طلبات تسجيل الدخول، متابعة آخر نشاط للمستخدمين، وتعيين الصلاحيات.</p>
                     </div>
                     <div className="heading-mark"><UsersRound size={24} /></div>
                   </div>
@@ -1660,7 +2064,7 @@ input, select { outline: none; }
                     </div>
                     <div className="heading-mark"><Settings2 size={24} /></div>
                   </div>
-                  <SettingsPanel store={store} refresh={refresh} />
+                  <SettingsPanel store={store} user={user} refresh={refresh} />
                 </div>
               )}
             </main>
