@@ -1,678 +1,1731 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Molino AI Cloud - النظام الذكي</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="theme-color" content="#122332" />
+  <meta name="description" content="Siloun Meter — سجل الطحن الذكي وإدارة قياسات السيلونات." />
+  <title>Siloun Meter — سجل الطحن</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+:root {
+  --navy: #122332;
+  --navy-2: #1d3445;
+  --ink: #1b2a35;
+  --muted: #71808b;
+  --line: #e2e8e8;
+  --paper: #f6f8f6;
+  --white: #ffffff;
+  --orange: #f28c28;
+  --orange-dark: #d97012;
+  --teal: #20a392;
+  --teal-soft: #e8f6f3;
+  --cream: #f5ecdd;
+  --red: #d85c57;
+  --radius: 16px;
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
 
-    <!-- Firebase SDK (Version 8 Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); }
+button, input, select { font: inherit; }
+button { border: 0; }
+button:not(:disabled) { cursor: pointer; }
+input, select { outline: none; }
 
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
-    <style>
-        body { font-family: 'Cairo', sans-serif; background-color: #f1f5f9; }
-        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-        
-        /* مؤشرات التحميل */
-        .loader { border: 3px solid #f3f3f3; border-top: 3px solid #3498db; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; display: inline-block; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        
-        /* شريط التمديد */
-        .gauge-bar { transition: width 1s ease-in-out; }
-        .blinking { animation: blink 1s infinite; }
-        @keyframes blink { 50% { opacity: 0.5; } }
-    </style>
+/* Shared primitives */
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--orange-dark); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.eyebrow.light { color: #ffc57e; }
+.primary-btn, .secondary-btn, .ghost-btn, .whatsapp-btn { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 9px; padding: 0 16px; font-weight: 800; font-size: 13px; transition: .18s ease; }
+.primary-btn { background: var(--orange); color: #fff; box-shadow: 0 6px 16px rgba(242, 140, 40, .19); }
+.primary-btn:hover { background: var(--orange-dark); transform: translateY(-1px); }
+.primary-btn.wide { width: 100%; min-height: 48px; justify-content: space-between; padding: 0 17px; }
+.secondary-btn { background: var(--navy); color: #fff; }
+.secondary-btn:hover { background: #244358; }
+.ghost-btn { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.ghost-btn:hover { border-color: var(--navy); color: var(--navy); }
+.whatsapp-btn { background: #14986e; color: #fff; }
+.icon-btn { position: relative; width: 34px; height: 34px; border-radius: 8px; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; transition: .18s ease; }
+.icon-btn:hover { background: #eef3f2; color: var(--navy); }
+.icon-btn.danger:hover { color: var(--red); background: #fff0ef; }
+.text-btn { color: var(--orange-dark); background: transparent; display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; }
+.panel { background: #fff; border: 1px solid rgba(213, 222, 222, .74); border-radius: var(--radius); box-shadow: 0 9px 28px rgba(31, 50, 59, .035); }
+
+/* Login */
+.auth-shell { min-height: 100vh; display: grid; grid-template-columns: minmax(320px, 42%) 1fr; background: #fff; }
+.auth-visual { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+.grain { position: absolute; inset: 0; opacity: .12; background-image: radial-gradient(rgba(255,255,255,.22) .7px, transparent .7px); background-size: 6px 6px; }
+.auth-visual:after { content: ""; position: absolute; width: 520px; height: 520px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; left: -270px; bottom: -180px; box-shadow: 0 0 0 34px rgba(255,255,255,.025), 0 0 0 74px rgba(255,255,255,.025); }
+.auth-visual-inner { position: relative; z-index: 1; padding: 50px clamp(28px, 6vw, 74px); height: 100%; display: flex; flex-direction: column; }
+.brand-mark { display: inline-flex; align-items: center; gap: 10px; color: inherit; }
+.brand-mark strong { display: block; letter-spacing: -.03em; font-size: 21px; line-height: 1; }
+.brand-mark small { display: block; font-size: 8px; letter-spacing: .12em; opacity: .56; margin-top: 4px; direction: ltr; }
+.brand-symbol { width: 37px; height: 37px; border: 2px solid currentColor; border-radius: 10px 10px 15px 15px; display: flex; justify-content: center; align-items: center; position: relative; color: var(--orange); }
+.brand-symbol span { color: #fff; font-weight: 900; font-size: 19px; font-style: italic; z-index: 1; }
+.brand-symbol i { position: absolute; bottom: 4px; width: 3px; background: currentColor; border-radius: 5px; opacity: .85; }
+.brand-symbol i:nth-of-type(1) { height: 8px; right: 6px; }.brand-symbol i:nth-of-type(2) { height: 13px; right: 11px; }.brand-symbol i:nth-of-type(3) { height: 17px; left: 11px; }.brand-symbol i:nth-of-type(4) { height: 10px; left: 6px; }
+.auth-hero-copy { margin: auto 0; max-width: 410px; }
+.auth-hero-copy h1 { font-size: clamp(38px, 4vw, 62px); letter-spacing: -.065em; line-height: 1.08; margin: 18px 0; }
+.auth-hero-copy h1 em { color: var(--orange); font-style: normal; }
+.auth-hero-copy p { font-size: 15px; line-height: 1.9; color: #b9c7ce; max-width: 360px; margin: 0; }
+.visual-ruler { position: absolute; bottom: 62px; right: 64px; top: 270px; width: 36px; display: flex; flex-direction: column; justify-content: space-between; color: #8297a2; font-size: 9px; }
+.visual-ruler:before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; border-right: 1px dashed rgba(255,255,255,.27); }
+.visual-ruler span { position: relative; padding-right: 13px; }.visual-ruler span:after { content: ""; position: absolute; right: -4px; top: 5px; width: 8px; border-top: 1px solid #8fa1aa; }.visual-ruler i { position: absolute; right: -2px; bottom: 26%; width: 7px; height: 7px; border: 2px solid var(--orange); border-radius: 50%; box-shadow: 0 0 0 5px rgba(242,140,40,.16); }
+.auth-metric { position: absolute; bottom: 54px; left: 64px; display: flex; flex-direction: column; }.auth-metric span, .auth-metric small { color: #8da0aa; font-size: 10px; }.auth-metric strong { color: var(--orange); font-size: 33px; letter-spacing: -.04em; margin: 3px 0; }
+.auth-panel { position: relative; display: flex; align-items: center; justify-content: center; padding: 35px; }
+.auth-form-wrap { width: min(100%, 390px); animation: rise .4s ease both; }.auth-form-wrap h2 { margin: 15px 0 7px; color: var(--navy); letter-spacing: -.045em; font-size: 32px; }.auth-subtitle { color: var(--muted); margin: 0 0 28px; font-size: 13px; }.auth-tabs { border-bottom: 1px solid var(--line); display: flex; gap: 24px; margin-bottom: 24px; }.auth-tabs button { background: transparent; color: #9aa6ac; font-size: 13px; font-weight: 800; padding: 0 0 12px; border-bottom: 2px solid transparent; }.auth-tabs button.active { color: var(--navy); border-color: var(--orange); }.auth-form { display: flex; flex-direction: column; gap: 16px; }.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }.field-label { color: var(--ink); font-size: 12px; font-weight: 800; }.field-hint { color: #91a0a7; font-size: 10px; line-height: 1.4; }.field input, .search-box input, .add-silo input, .invite-strip input, .invite-strip select, .inline-number input, .role-select { height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfb; color: var(--ink); font-size: 13px; transition: .18s ease; }.field input:focus, .search-box input:focus, .add-silo input:focus, .invite-strip input:focus, .invite-strip select:focus, .inline-number input:focus, .role-select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,140,40,.11); background: #fff; }.form-error { display: flex; align-items: center; gap: 8px; color: var(--red); background: #fff1ef; border: 1px solid #f4d5d0; padding: 10px 12px; border-radius: 8px; font-size: 12px; }.auth-note { border-top: 1px solid var(--line); display: flex; gap: 9px; margin-top: 25px; padding-top: 17px; color: #8a999f; font-size: 10px; line-height: 1.65; }.auth-note svg { flex: 0 0 auto; color: var(--teal); }.auth-mobile-logo { display: none; position: absolute; top: 27px; right: 25px; color: var(--navy); }.auth-footer { position: absolute; bottom: 25px; color: #b0babd; font-size: 9px; letter-spacing: .1em; direction: ltr; }
+
+/* App frame */
+.app-shell { min-height: 100vh; display: flex; background: var(--paper); }.sidebar { width: 236px; flex: 0 0 236px; background: #fff; border-left: 1px solid var(--line); padding: 25px 15px 16px; display: flex; flex-direction: column; min-height: 100vh; }.sidebar-top { padding: 0 10px 34px; color: var(--navy); }.sidebar-top .brand-mark small { color: var(--muted); }.mobile-close { display: none; }.side-section-label { color: #9eaaae; font-size: 10px; font-weight: 800; padding: 0 14px 10px; letter-spacing: .06em; }nav { display: flex; flex-direction: column; gap: 4px; }nav button { display: flex; align-items: center; gap: 11px; color: #71808b; background: transparent; min-height: 44px; border-radius: 9px; padding: 0 13px; text-align: right; font-size: 12px; font-weight: 700; transition: .18s ease; }nav button:hover { color: var(--navy); background: #f6f8f6; }nav button.active { background: #fdf0e3; color: var(--orange-dark); }nav button b { margin-right: auto; min-width: 21px; height: 20px; border-radius: 99px; background: #edf1ef; color: #849096; font-size: 10px; display: flex; align-items: center; justify-content: center; }.side-bottom { margin-top: auto; }.side-tip { background: var(--navy); border-radius: 12px; padding: 14px; color: #fff; margin: 0 2px 17px; }.side-tip svg { color: var(--orange); margin-bottom: 9px; }.side-tip strong { font-size: 11px; display: block; }.side-tip p { color: #9db0b8; font-size: 10px; line-height: 1.7; margin: 5px 0 0; }.profile-mini { border-top: 1px solid var(--line); padding: 16px 2px 0; display: flex; align-items: center; gap: 9px; }.profile-mini > div:nth-child(2) { min-width: 0; flex: 1; }.profile-mini strong, .profile-mini small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.profile-mini strong { color: var(--navy); font-size: 11px; }.profile-mini small { color: #9ca7aa; font-size: 9px; margin-top: 3px; }.avatar { width: 32px; height: 32px; background: #fbe8d1; color: var(--orange-dark); display: inline-flex; justify-content: center; align-items: center; border-radius: 9px; font-weight: 900; font-size: 13px; flex: 0 0 auto; }.avatar.tiny { width: 25px; height: 25px; border-radius: 50%; font-size: 10px; }.main-area { flex: 1; min-width: 0; }.topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; border-bottom: 1px solid rgba(216,224,223,.7); background: rgba(246,248,246,.72); }.breadcrumb { display: flex; align-items: center; gap: 8px; color: #9aa6a9; font-size: 11px; }.breadcrumb strong { color: var(--navy); font-size: 12px; }.top-actions { display: flex; align-items: center; gap: 12px; }.live-status { display: flex; align-items: center; gap: 7px; color: #7b8b8f; font-size: 10px; }.live-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); animation: pulse 2s infinite; }.notification-dot { position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; background: var(--orange); border-radius: 50%; }.mobile-menu { display: none; }.content { max-width: 1360px; padding: 38px 42px 24px; margin: 0 auto; }.content h1, .content h2, .content h3, .content p { margin-top: 0; }.welcome-bar, .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 27px; }.welcome-bar h1, .page-heading h1 { font-size: clamp(25px, 3vw, 34px); color: var(--navy); letter-spacing: -.06em; margin: 9px 0 5px; }.welcome-bar p, .page-heading p { margin: 0; color: var(--muted); font-size: 12px; }.wave { color: var(--orange); font-size: 25px; vertical-align: 3px; }.heading-mark { width: 49px; height: 49px; border-radius: 13px; background: #e8f3f1; color: var(--teal); display: flex; align-items: center; justify-content: center; }.page-wrap { animation: rise .35s ease both; }
+
+/* Dashboard */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 17px; }.stat-card { min-height: 154px; border-radius: 14px; padding: 19px 18px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }.stat-card:after { content: ""; position: absolute; width: 98px; height: 98px; border-radius: 50%; left: -35px; bottom: -47px; border: 1px solid currentColor; opacity: .1; box-shadow: 0 0 0 14px currentColor; }.stat-card.orange { color: #fff; background: var(--orange); }.stat-card.navy { color: #fff; background: var(--navy); }.stat-card.teal { color: #fff; background: var(--teal); }.stat-card.cream { color: var(--navy); background: var(--cream); }.stat-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }.stat-top > span { font-size: 12px; opacity: .88; font-weight: 700; }.stat-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }.cream .stat-icon { background: rgba(255,255,255,.65); color: var(--orange-dark); }.stat-value { position: relative; z-index: 1; direction: ltr; text-align: right; font-weight: 800; font-size: 32px; letter-spacing: -.055em; margin-top: 16px; }.stat-value small { font-size: 12px; letter-spacing: 0; font-weight: 700; }.stat-trend { position: relative; z-index: 1; font-size: 11px; opacity: .88; margin-top: 8px; font-weight: 700; }.dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, .78fr); gap: 17px; }.recent-panel, .insight-panel { min-height: 340px; padding: 22px; }.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; }.panel-head.compact { padding-bottom: 15px; }.panel-head h2 { color: var(--navy); font-size: 19px; letter-spacing: -.045em; margin: 6px 0 3px; }.panel-head p { color: var(--muted); font-size: 11px; margin: 0; }.archive-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid #edf1ef; min-width: 0; }.row-date { width: 40px; height: 44px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--orange-dark); flex: 0 0 auto; }.row-date span { font-size: 17px; font-weight: 800; line-height: 1; }.row-date small { font-size: 9px; margin-top: 3px; color: var(--muted); }.row-main { min-width: 0; flex: 1; }.row-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }.row-title strong { color: var(--navy); font-size: 16px; direction: ltr; }.row-title strong small { font-size: 9px; color: var(--muted); font-weight: 500; }.status-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--teal); background: var(--teal-soft); border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 700; }.diff-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--orange-dark); background: #fff1e3; border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 800; direction: ltr; }.row-meta { display: flex; gap: 13px; color: #9aa5a8; font-size: 10px; margin-top: 7px; flex-wrap: wrap; }.row-meta span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }.row-metric { width: 135px; flex: 0 0 auto; border-right: 1px solid var(--line); padding-right: 15px; }.row-metric span, .row-metric small, .row-views small { display: block; color: #9aa5a8; font-size: 9px; }.row-metric strong { display: block; color: var(--orange-dark); font-size: 13px; margin: 3px 0; direction: ltr; text-align: right; }.row-views { width: 47px; text-align: center; flex: 0 0 auto; color: #9ba9ac; }.row-views svg { vertical-align: -3px; }.row-views strong { font-size: 12px; display: inline-block; color: var(--navy); margin-right: 4px; }.row-actions { display: flex; gap: 1px; margin-right: auto; }.insight-panel { background: var(--navy); color: #fff; position: relative; overflow: hidden; }.insight-panel:after { content: ""; position: absolute; width: 270px; height: 270px; border: 1px solid rgba(255,255,255,.08); bottom: -168px; left: -90px; box-shadow: 0 0 0 24px rgba(255,255,255,.025); }.insight-header { color: var(--orange); display: flex; align-items: center; justify-content: space-between; }.insight-panel .eyebrow { color: #8da4ad; }.insight-panel h3 { margin: 37px 0 8px; font-size: 20px; letter-spacing: -.04em; }.insight-panel p { color: #a7bac0; font-size: 11px; line-height: 1.8; max-width: 250px; margin-bottom: 27px; }.mini-chart { height: 105px; display: flex; align-items: flex-end; gap: 10px; position: relative; padding: 0 8px 0 0; border-bottom: 1px solid rgba(255,255,255,.14); }.mini-chart .chart-grid { position: absolute; inset: 0 0 0 0; display: flex; flex-direction: column; justify-content: space-between; }.chart-grid i { border-top: 1px dashed rgba(255,255,255,.1); }.mini-chart > span { display: block; flex: 1; min-width: 8px; background: rgba(242,140,40,.43); border-radius: 4px 4px 0 0; position: relative; z-index: 1; }.mini-chart > span.current { background: var(--orange); }.chart-footer { display: flex; justify-content: space-between; margin-top: 12px; font-size: 9px; color: #879da5; position: relative; z-index: 1; }.chart-footer strong { color: var(--orange); font-size: 10px; direction: ltr; }
+
+/* Form */
+.form-panel { padding: 28px; }.measurement-form { max-width: 940px; margin: 0 auto; }.form-section-heading { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 13px; margin-bottom: 18px; color: var(--orange-dark); }.form-section-heading > div:first-child { display: flex; align-items: flex-start; gap: 11px; }.form-section-heading h3 { color: var(--navy); font-size: 15px; margin: 0 0 4px; }.form-section-heading p { color: var(--muted); font-size: 10px; margin: 0; }.step-no { width: 27px; height: 27px; border-radius: 7px; background: #fff1e3; color: var(--orange-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; direction: ltr; }.form-grid { display: grid; gap: 17px; }.form-grid.two { grid-template-columns: repeat(2, 1fr); }.silos-heading { margin-top: 29px; }.silo-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }.input-with-unit { position: relative; display: flex; align-items: center; }.input-with-unit input { width: 100%; padding-left: 48px !important; }.input-with-unit > span:last-child { position: absolute; left: 11px; color: #97a3a6; font-size: 10px; pointer-events: none; }.silo-input { position: relative; }.silo-input input { padding-right: 39px !important; padding-left: 36px !important; direction: ltr; text-align: right; }.silo-input > span:last-child { right: 11px; left: auto; }.silo-index { position: absolute; left: 11px; color: var(--orange); font-size: 10px; font-weight: 900; direction: ltr; }.hours-row { align-items: end; }.duration-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.formula-note { min-height: 44px; background: #f5f8f6; border: 1px dashed #cfdbd8; display: flex; align-items: center; gap: 9px; padding: 10px 13px; color: #7d9291; border-radius: 8px; font-size: 10px; line-height: 1.5; }.formula-note svg { color: var(--teal); flex: 0 0 auto; }.live-result { background: var(--navy); color: #fff; border-radius: 13px; padding: 17px 20px 18px; margin-top: 27px; }.live-result-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }.live-result-title span { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 11px; }.live-result-title span svg { color: #67d5c0; }.live-result-title small { color: #8199a1; font-size: 9px; }.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }.result-grid > div { position: relative; border-left: 1px solid rgba(255,255,255,.13); padding-left: 15px; }.result-grid > div:last-child { border: 0; }.result-grid span { display: block; color: #93a8ae; font-size: 10px; margin-bottom: 7px; }.result-grid strong { direction: ltr; display: block; font-size: 23px; letter-spacing: -.04em; }.result-grid strong small { color: #9caeb3; font-size: 9px; font-weight: 600; letter-spacing: 0; }.result-grid .positive strong { color: #68d7bd; }.result-grid .negative strong { color: #ff827c; }.result-grid > div > svg { position: absolute; left: 15px; top: 28px; color: #66d3bd; }.form-actions { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 23px; }
+
+/* Archive and admin */
+.archive-panel { padding: 22px; }.search-box { width: min(280px, 45%); height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: #9aa7aa; background: #fbfcfb; }.search-box input { height: 36px; padding: 0; border: 0; background: transparent; width: 100%; }.search-box input:focus { box-shadow: none; }.archive-list .archive-row:first-child { border-top: 0; }.archive-list .archive-row { padding: 15px 0; }.empty-state { text-align: center; padding: 48px 15px; }.empty-icon { width: 49px; height: 49px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: auto; background: #edf5f2; color: var(--teal); }.empty-state h3 { color: var(--navy); font-size: 16px; margin: 15px 0 5px; }.empty-state p { color: var(--muted); font-size: 11px; margin: 0 auto 17px; }.admin-panel { padding: 24px; }.admin-badge { display: inline-flex; align-items: center; gap: 6px; background: #e8f6f3; color: var(--teal); border-radius: 99px; padding: 8px 11px; font-size: 11px; font-weight: 800; }.invite-strip { display: flex; align-items: center; gap: 10px; background: #f7f9f8; padding: 12px; border-radius: 10px; margin-bottom: 17px; flex-wrap: wrap; }.invite-strip > svg { color: var(--orange); }.invite-strip div { display: flex; flex-direction: column; flex: 1; min-width: 170px; }.invite-strip strong { color: var(--navy); font-size: 11px; }.invite-strip small { color: var(--muted); font-size: 9px; margin-top: 2px; }.invite-strip input { width: 145px; height: 37px; background: #fff; font-size: 12px; }.invite-strip select { height: 37px; background: #fff; font-size: 11px; padding: 0 10px; }.invite-strip .secondary-btn { min-height: 37px; padding: 0 13px; font-size: 11px; }.success-note { display: flex; align-items: center; gap: 7px; color: var(--teal); font-size: 11px; margin: -5px 0 15px; }.users-table { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }.table-head, .user-row { display: grid; grid-template-columns: 1.4fr 1.1fr 1fr .9fr 50px; align-items: center; gap: 12px; padding: 12px 15px; }.table-head { background: #f6f8f7; color: #94a0a3; font-size: 10px; font-weight: 800; }.user-row { border-top: 1px solid var(--line); min-height: 65px; }.user-row.inactive { opacity: .62; background: #fafbfb; }.user-cell { display: flex; align-items: center; gap: 9px; }.user-cell strong, .user-cell small { display: block; }.user-cell strong { color: var(--navy); font-size: 11px; }.user-cell small { color: #9aa7a9; font-size: 9px; direction: ltr; text-align: right; margin-top: 3px; }.role-pill { display: inline-flex; border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; }.role-pill.admin { background: #fff0df; color: var(--orange-dark); }.role-pill.editor { background: #eff5f3; color: var(--teal); }.role-pill.viewer { background: #eef2f6; color: #5b6f82; }.role-select { height: 32px; padding: 0 8px; font-size: 11px; background: #fff; }.table-muted { color: #8c9b9f; font-size: 10px; }.toggle { width: 30px; height: 18px; background: #dbe3e3; border-radius: 99px; padding: 2px; vertical-align: middle; }.toggle i { display: block; width: 14px; height: 14px; background: #fff; border-radius: 50%; transition: .18s ease; }.toggle.on { background: var(--teal); }.toggle.on i { transform: translateX(-12px); }.toggle-label { color: #8f9da0; font-size: 9px; margin-right: 5px; }.user-actions { text-align: left; display: flex; justify-content: flex-end; gap: 4px; }.settings-stack { display: flex; flex-direction: column; gap: 16px; }.silos-settings { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }.setting-row { min-height: 69px; display: flex; align-items: center; gap: 11px; padding: 10px 15px; border-top: 1px solid var(--line); }.setting-row:first-child { border-top: 0; }.silo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px #fff2e5; margin: 0 3px 0 6px; }.setting-name { flex: 1; }.setting-name strong, .setting-name small { display: block; }.setting-name strong { font-size: 12px; color: var(--navy); }.setting-name small { color: var(--muted); font-size: 9px; margin-top: 3px; }.inline-number { display: flex; align-items: center; gap: 7px; color: #94a0a3; font-size: 10px; }.inline-number input { height: 34px; width: 90px; text-align: right; direction: ltr; }.inline-number em { font-size: 9px; color: #8c9a9e; font-style: normal; }.add-silo { display: flex; align-items: center; gap: 9px; background: #f7f9f8; padding: 13px; margin-top: 13px; border-radius: 9px; }.add-silo > input { flex: 1; height: 38px; background: #fff; }.add-silo .input-with-unit { width: 140px; }.add-silo .input-with-unit input { height: 38px; background: #fff; }.add-silo .secondary-btn { min-height: 38px; padding: 0 12px; font-size: 11px; white-space: nowrap; }.settings-info { padding: 19px 21px; display: flex; align-items: flex-start; gap: 13px; }.info-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--teal); background: var(--teal-soft); flex: 0 0 auto; }.settings-info h3 { color: var(--navy); font-size: 13px; margin: 1px 0 6px; }.settings-info p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 0; }
+
+/* Modal/footer */
+.modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(18,35,50,.53); display: flex; align-items: center; justify-content: center; padding: 20px; }.detail-modal { width: min(100%, 620px); max-height: min(90vh, 780px); overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 22px 70px rgba(11,25,35,.24); padding: 25px; animation: rise .22s ease both; }.modal-head { display: flex; align-items: flex-start; justify-content: space-between; }.modal-head h2 { color: var(--navy); font-size: 19px; margin: 7px 0 0; letter-spacing: -.04em; }.viewer-note { display: flex; align-items: center; gap: 7px; padding: 10px 12px; margin: 17px 0; border-radius: 8px; color: #66827e; background: #edf8f4; font-size: 10px; }.viewer-note svg { color: var(--teal); }.viewer-note strong { color: var(--navy); }.viewer-note small { margin-right: auto; color: #91a3a3; }.detail-summary { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 11px; background: var(--navy); color: #fff; padding: 18px 15px; gap: 7px; }.detail-summary > div { border-left: 1px solid rgba(255,255,255,.13); padding-left: 11px; }.detail-summary > div:last-child { border: 0; }.detail-summary span { display: block; color: #95a9ae; font-size: 9px; margin-bottom: 6px; }.detail-summary strong { font-size: 21px; direction: ltr; display: block; letter-spacing: -.04em; }.detail-summary small { color: #9cb0b2; font-size: 9px; letter-spacing: 0; }.orange-text { color: var(--orange); }.detail-section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }.detail-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }.detail-title span { color: var(--navy); font-size: 12px; font-weight: 800; }.detail-title small { color: #9aa6a9; font-size: 9px; }.detail-line { display: grid; grid-template-columns: 105px 88px 1fr; align-items: center; gap: 10px; min-height: 34px; font-size: 10px; }.detail-line > span { color: #7d8d91; }.detail-line strong { color: var(--navy); direction: ltr; }.detail-line.muted { border-top: 1px dashed #e6ebea; margin-top: 2px; padding-top: 5px; }.detail-line.muted strong { color: #75858a; font-weight: 600; }.line-bar { height: 5px; background: #edf2f1; border-radius: 99px; overflow: hidden; direction: ltr; }.line-bar i { height: 100%; display: block; background: var(--orange); border-radius: inherit; }.viewer-line { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #edf1ef; font-size: 10px; }.viewer-line > span { color: var(--navy); font-weight: 700; }.viewer-line small { color: #9aa6a9; margin-right: auto; font-size: 9px; }.muted-copy { color: #9aa6a9; font-size: 10px; }.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }.modal-actions button { min-height: 38px; font-size: 11px; }.app-footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 42px 22px; color: #a5afb1; font-size: 9px; direction: ltr; }.app-footer span:first-child { direction: ltr; }
+
+@media (max-width: 1050px) { .content, .topbar { padding-right: 25px; padding-left: 25px; }.silo-inputs { grid-template-columns: repeat(2, 1fr); }.stats-grid { grid-template-columns: repeat(2, 1fr); }.dashboard-columns { grid-template-columns: 1fr; }.insight-panel { min-height: 280px; } }
+@media (max-width: 760px) { .auth-shell { display: block; }.auth-visual { display: none; }.auth-panel { min-height: 100vh; padding: 82px 23px 50px; align-items: flex-start; }.auth-mobile-logo { display: block; }.auth-footer { bottom: 17px; }.sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 30; transform: translateX(110%); transition: .24s ease; box-shadow: -12px 0 35px rgba(18,35,50,.12); }.sidebar.open { transform: translateX(0); }.mobile-close { display: inline-flex; float: left; }.mobile-menu { display: inline-flex; }.topbar { padding: 0 17px; gap: 10px; }.breadcrumb { flex: 1; }.live-status { display: none; }.content { padding: 26px 16px 14px; }.welcome-bar, .page-heading { align-items: flex-start; flex-direction: column; }.welcome-bar .primary-btn, .page-heading .primary-btn { align-self: stretch; }.stats-grid { gap: 9px; grid-template-columns: 1fr; }.stat-card { min-height: 126px; padding: 15px; }.stat-value { font-size: 26px; margin-top: 12px; }.recent-panel, .insight-panel, .archive-panel, .form-panel, .admin-panel { padding: 16px; }.row-meta { display: block; }.row-meta span { margin-top: 4px; }.row-metric { display: none; }.row-views { display: none; }.panel-head { flex-direction: column; }.search-box { width: 100%; }.form-grid.two, .result-grid { grid-template-columns: 1fr; }.result-grid > div { border-left: 0; border-bottom: 1px solid rgba(255,255,255,.13); padding: 10px 0; }.result-grid > div:last-child { padding-bottom: 0; }.result-grid > div > svg { left: 0; top: 19px; }.formula-note { margin-top: -3px; }.invite-strip input, .invite-strip select { flex: 1; width: auto; }.table-head { display: none; }.user-row { grid-template-columns: 1fr auto; gap: 9px; padding: 13px 10px; }.user-row > div:nth-child(3) { display: none; }.user-row > div:nth-child(4) { text-align: left; }.add-silo { flex-wrap: wrap; }.add-silo > input { min-width: 100%; }.add-silo .input-with-unit { flex: 1; width: auto; }.add-silo .secondary-btn { flex: 1; }.detail-summary strong { font-size: 17px; }.detail-line { grid-template-columns: 78px 75px 1fr; }.app-footer { padding: 17px; } }
+@media (max-width: 420px) { .silo-inputs { grid-template-columns: 1fr; }.modal-actions { flex-direction: column; }.modal-actions button { width: 100%; } }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
+<body>
+  <div id="root"></div>
 
-    <!-- شاشة المصادقة -->
-    <div id="auth-view" class="fixed inset-0 bg-slate-900 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md text-center">
-            <h1 class="text-3xl font-bold text-blue-600 mb-2">Molino Cloud <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">AI V6</span></h1>
-            <p class="text-gray-500 mb-6">تسجيل الدخول للنظام المركزي</p>
-            
-            <form id="authForm" class="space-y-4">
-                <input type="email" id="emailInput" placeholder="البريد الإلكتروني" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-right">
-                <input type="password" id="passwordInput" placeholder="كلمة المرور" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-right">
-                <div id="authMessage" class="hidden p-2 rounded text-sm font-bold"></div>
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition">دخول آمن</button>
-            </form>
-            <p class="mt-4 text-sm text-gray-500 cursor-pointer hover:text-blue-600" onclick="toggleAuthMode()">ليس لديك حساب؟ إنشاء حساب جديد</p>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    function Icon({ name, size = 18, className = "" }) {
+      const iconsMap = window.lucide && window.lucide.icons ? window.lucide.icons : null;
+      const iconNode = iconsMap ? iconsMap[name] : null;
+
+      const baseAttrs = {
+        xmlns: "http://www.w3.org/2000/svg",
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 2,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className: `lucide lucide-${name} ${className}`.trim(),
+      };
+
+      if (!iconNode) {
+        return React.createElement("span", {
+          style: { display: "inline-block", width: size, height: size },
+          className,
+        });
+      }
+
+      if (Array.isArray(iconNode) && Array.isArray(iconNode[0])) {
+        return React.createElement(
+          "svg",
+          baseAttrs,
+          iconNode.map(([childTag, childAttrs], idx) =>
+            React.createElement(childTag, { ...childAttrs, key: idx })
+          )
+        );
+      }
+
+      if (Array.isArray(iconNode) && typeof iconNode[0] === "string") {
+        const [, attrs = {}, children = []] = iconNode;
+        return React.createElement(
+          "svg",
+          { ...baseAttrs, ...attrs, width: size, height: size },
+          (children || []).map(([childTag, childAttrs], idx) =>
+            React.createElement(childTag, { ...childAttrs, key: idx })
+          )
+        );
+      }
+
+      return null;
+    }
+
+    const Activity = (p) => <Icon name="Activity" {...p} />;
+    const Archive = (p) => <Icon name="Archive" {...p} />;
+    const ArrowUpRight = (p) => <Icon name="ArrowUpRight" {...p} />;
+    const BarChart3 = (p) => <Icon name="BarChart3" {...p} />;
+    const Check = (p) => <Icon name="Check" {...p} />;
+    const CheckCircle2 = (p) => <Icon name="CheckCircle2" {...p} />;
+    const ChevronLeft = (p) => <Icon name="ChevronLeft" {...p} />;
+    const ClipboardCopy = (p) => <Icon name="ClipboardCopy" {...p} />;
+    const ClipboardPlus = (p) => <Icon name="ClipboardPlus" {...p} />;
+    const Clock3 = (p) => <Icon name="Clock3" {...p} />;
+    const Copy = (p) => <Icon name="Copy" {...p} />;
+    const Eye = (p) => <Icon name="Eye" {...p} />;
+    const Gauge = (p) => <Icon name="Gauge" {...p} />;
+    const History = (p) => <Icon name="History" {...p} />;
+    const LayoutDashboard = (p) => <Icon name="LayoutDashboard" {...p} />;
+    const Lock = (p) => <Icon name="Lock" {...p} />;
+    const LogOut = (p) => <Icon name="LogOut" {...p} />;
+    const Menu = (p) => <Icon name="Menu" {...p} />;
+    const PackagePlus = (p) => <Icon name="PackagePlus" {...p} />;
+    const Pencil = (p) => <Icon name="Pencil" {...p} />;
+    const Plus = (p) => <Icon name="Plus" {...p} />;
+    const Search = (p) => <Icon name="Search" {...p} />;
+    const Settings2 = (p) => <Icon name="Settings2" {...p} />;
+    const Share2 = (p) => <Icon name="Share2" {...p} />;
+    const ShieldCheck = (p) => <Icon name="ShieldCheck" {...p} />;
+    const SlidersHorizontal = (p) => <Icon name="SlidersHorizontal" {...p} />;
+    const Sparkles = (p) => <Icon name="Sparkles" {...p} />;
+    const Trash2 = (p) => <Icon name="Trash2" {...p} />;
+    const UserPlus = (p) => <Icon name="UserPlus" {...p} />;
+    const UsersRound = (p) => <Icon name="UsersRound" {...p} />;
+    const Weight = (p) => <Icon name="Weight" {...p} />;
+    const X = (p) => <Icon name="X" {...p} />;
+
+    /* ================= FIREBASE & STORAGE ================= */
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3YGVOdFhjBwIjQ2Gq-PCuwNkbDHCWrjE",
+      authDomain: "silontop.firebaseapp.com",
+      databaseURL: "https://silontop-default-rtdb.firebaseio.com",
+      projectId: "silontop",
+      storageBucket: "silontop.firebasestorage.app",
+      messagingSenderId: "815401062893",
+      appId: "1:815401062893:web:f8ca9b9569531553e717e4",
+      measurementId: "G-XCC4Y6FDV3"
+    };
+
+    let dbRef = null;
+    let cloudSyncStatus = "محلي";
+    const syncListeners = new Set();
+
+    function notifySyncListeners() {
+      syncListeners.forEach(fn => {
+        try { fn(cloudSyncStatus); } catch {}
+      });
+    }
+
+    function subscribeSyncStatus(fn) {
+      syncListeners.add(fn);
+      fn(cloudSyncStatus);
+      return () => syncListeners.delete(fn);
+    }
+
+    try {
+      if (window.firebase) {
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+        if (firebase.database) {
+          dbRef = firebase.database().ref("silounMeterStoreV2");
+          cloudSyncStatus = "متصل بـ Firebase";
+        }
+      }
+    } catch {
+      cloudSyncStatus = "وضع محلي احتياطي";
+    }
+
+    const KEY = "siloun-meter-store-v2";
+    const SESSION_KEY = "siloun-meter-session-user-v2";
+    let memoryStore = null;
+
+    const starterSilos = [
+      { id: "s1", name: "Siloun 1", maxWeight: 100, active: true },
+      { id: "s2", name: "Siloun 2", maxWeight: 100, active: true },
+      { id: "s3", name: "Siloun 3", maxWeight: 100, active: true },
+      { id: "s4", name: "Siloun 4", maxWeight: 100, active: true },
+    ];
+
+    function isoAt(daysAgo, hour, minute) {
+      const date = new Date();
+      date.setDate(date.getDate() - daysAgo);
+      date.setHours(hour, minute, 0, 0);
+      return date.toISOString();
+    }
+
+    const starterMeasurements = [
+      {
+        id: "seed-2",
+        measuredAt: isoAt(1, 6, 35),
+        previousTotal: 264.42,
+        hours: 7.63,
+        durationHours: 7,
+        durationMinutes: 38,
+        values: { s1: 48.12, s2: 76.45, s3: 78.1, s4: 75.84 },
+        total: 278.51,
+        milled: 14.09,
+        perHour: 1.847,
+        authorId: "system",
+        authorName: "وردية التشغيل",
+        viewers: [],
+      },
+      {
+        id: "seed-1",
+        measuredAt: isoAt(2, 22, 57),
+        previousTotal: 0,
+        hours: 5,
+        durationHours: 5,
+        durationMinutes: 0,
+        values: { s1: 42.88, s2: 73.2, s3: 74.36, s4: 73.98 },
+        total: 264.42,
+        milled: 264.42,
+        perHour: 52.884,
+        authorId: "system",
+        authorName: "وردية التشغيل",
+        viewers: [],
+      },
+    ];
+
+    function initialStore() {
+      return {
+        users: [],
+        silos: starterSilos,
+        measurements: starterMeasurements,
+        currentUserId: null,
+      };
+    }
+
+    function normalizeStoreData(parsed) {
+      const safe = parsed && typeof parsed === "object" ? parsed : {};
+      const rawUsers = Array.isArray(safe.users)
+        ? safe.users
+        : safe.users && typeof safe.users === "object"
+          ? Object.values(safe.users)
+          : [];
+
+      const rawSilos = Array.isArray(safe.silos)
+        ? safe.silos
+        : safe.silos && typeof safe.silos === "object"
+          ? Object.values(safe.silos)
+          : starterSilos;
+
+      const rawMeasurements = Array.isArray(safe.measurements)
+        ? safe.measurements
+        : safe.measurements && typeof safe.measurements === "object"
+          ? Object.values(safe.measurements)
+          : starterMeasurements;
+
+      return {
+        users: rawUsers.map(u => ({
+          ...u,
+          role: u.role === "user" ? "editor" : u.role,
+          active: u.active !== false,
+        })),
+        silos: rawSilos.length ? rawSilos : starterSilos,
+        measurements: rawMeasurements.map(m => ({
+          ...m,
+          viewers: Array.isArray(m.viewers)
+            ? m.viewers
+            : m.viewers && typeof m.viewers === "object"
+              ? Object.values(m.viewers)
+              : [],
+        })),
+        currentUserId: safe.currentUserId ?? null,
+      };
+    }
+
+    function loadLocalSessionUserId() {
+      try {
+        return localStorage.getItem(SESSION_KEY) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveLocalSessionUserId(userId) {
+      try {
+        if (userId) localStorage.setItem(SESSION_KEY, userId);
+        else localStorage.removeItem(SESSION_KEY);
+      } catch {}
+    }
+
+    function loadStore() {
+      const localSessionId = loadLocalSessionUserId();
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (!saved) {
+          const base = memoryStore || initialStore();
+          return { ...base, currentUserId: localSessionId ?? base.currentUserId };
+        }
+        const parsed = JSON.parse(saved);
+        const normalized = {
+          ...normalizeStoreData(parsed),
+          currentUserId: localSessionId ?? parsed.currentUserId ?? null,
+        };
+        memoryStore = normalized;
+        return normalized;
+      } catch {
+        const base = memoryStore || initialStore();
+        return { ...base, currentUserId: localSessionId ?? base.currentUserId };
+      }
+    }
+
+    function saveStore(store, options = { syncCloud: true }) {
+      const normalized = normalizeStoreData(store);
+      saveLocalSessionUserId(normalized.currentUserId);
+      memoryStore = normalized;
+
+      try {
+        localStorage.setItem(KEY, JSON.stringify(normalized));
+      } catch {}
+
+      if (options.syncCloud && dbRef) {
+        const cloudPayload = {
+          users: normalized.users,
+          silos: normalized.silos,
+          measurements: normalized.measurements,
+          updatedAt: new Date().toISOString(),
+        };
+        cloudSyncStatus = "جاري الحفظ...";
+        notifySyncListeners();
+        dbRef.set(cloudPayload)
+          .then(() => {
+            cloudSyncStatus = "محفوظ في السحابة";
+            notifySyncListeners();
+          })
+          .catch(() => {
+            cloudSyncStatus = "محفوظ محلياً (تعذر الاتصال)";
+            notifySyncListeners();
+          });
+      }
+    }
+
+    function startCloudRealtimeSync(onRemoteUpdate) {
+      if (!dbRef) return () => {};
+
+      dbRef.once("value").then((snapshot) => {
+        const val = snapshot.val();
+        if (val && (val.users || val.measurements || val.silos)) {
+          const localSessionId = loadLocalSessionUserId();
+          const merged = {
+            ...normalizeStoreData(val),
+            currentUserId: localSessionId,
+          };
+          saveStore(merged, { syncCloud: false });
+          cloudSyncStatus = "متصل ومزامن";
+          notifySyncListeners();
+          if (onRemoteUpdate) onRemoteUpdate(merged);
+        } else {
+          const current = loadStore();
+          if (current.users.length || current.measurements.length) {
+            saveStore(current, { syncCloud: true });
+          } else {
+            cloudSyncStatus = "متصل بـ Firebase";
+            notifySyncListeners();
+          }
+        }
+      }).catch(() => {
+        cloudSyncStatus = "وضع محلي احتياطي";
+        notifySyncListeners();
+      });
+
+      const handleValue = (snapshot) => {
+        const val = snapshot.val();
+        if (!val) return;
+        const localSessionId = loadLocalSessionUserId();
+        const merged = {
+          ...normalizeStoreData(val),
+          currentUserId: localSessionId,
+        };
+        saveStore(merged, { syncCloud: false });
+        cloudSyncStatus = "متصل ومزامن";
+        notifySyncListeners();
+        if (onRemoteUpdate) onRemoteUpdate(merged);
+      };
+
+      dbRef.on("value", handleValue);
+      return () => {
+        try { dbRef.off("value", handleValue); } catch {}
+      };
+    }
+
+    function getSession() {
+      const store = loadStore();
+      const user = store.users.find(u => u.id === store.currentUserId && u.active) ?? null;
+      return { store, user };
+    }
+
+    function createFirstAdmin(store, username, displayName, password) {
+      if (store.users.length > 0) {
+        throw new Error("التسجيل المفتوح مغلق. اطلب من المدير إنشاء حساب لك.");
+      }
+      const normalized = username.trim().toLowerCase();
+      if (normalized.length < 3 || password.length < 4) {
+        throw new Error("اسم المستخدم (3 أحرف على الأقل) أو كلمة المرور (4 أحرف على الأقل) قصيرة جداً");
+      }
+      const user = {
+        id: `u-${Date.now()}`,
+        username: normalized,
+        displayName: displayName.trim() || normalized,
+        role: "admin",
+        active: true,
+        createdAt: new Date().toISOString(),
+        password,
+      };
+      store.users = [user];
+      store.currentUserId = user.id;
+      saveStore(store);
+      return user;
+    }
+
+    function adminCreateUser(store, { username, displayName, password, role }) {
+      const normalized = username.trim().toLowerCase();
+      if (normalized.length < 3) throw new Error("اسم المستخدم يجب أن يكون 3 أحرف على الأقل");
+      if (password.length < 4) throw new Error("كلمة المرور يجب أن تكون 4 أحرف على الأقل");
+      if (store.users.some(u => u.username === normalized)) throw new Error("اسم المستخدم موجود بالفعل");
+      const user = {
+        id: `u-${Date.now()}`,
+        username: normalized,
+        displayName: displayName.trim() || normalized,
+        role: ["admin", "editor", "viewer"].includes(role) ? role : "editor",
+        active: true,
+        createdAt: new Date().toISOString(),
+        password,
+      };
+      store.users = [...store.users, user];
+      saveStore(store);
+      return user;
+    }
+
+    function deleteUser(store, id) {
+      store.users = store.users.filter(u => u.id !== id);
+      saveStore(store);
+    }
+
+    function login(store, username, password) {
+      const user = store.users.find(item => item.username === username.trim().toLowerCase());
+      if (!user || user.password !== password) throw new Error("اسم المستخدم أو كلمة المرور غير صحيحة");
+      if (!user.active) throw new Error("هذا الحساب موقوف حالياً من طرف المدير");
+      user.lastLogin = new Date().toISOString();
+      store.currentUserId = user.id;
+      saveStore(store);
+      return user;
+    }
+
+    function logout(store) {
+      store.currentUserId = null;
+      saveStore(store);
+    }
+
+    function formatTon(value) {
+      return Number(value || 0).toFixed(3);
+    }
+
+    function formatKg(value) {
+      return Number(value || 0).toFixed(2);
+    }
+
+    function formatDurationLabel(measurement) {
+      if (typeof measurement.durationHours === "number" || typeof measurement.durationMinutes === "number") {
+        const h = Number(measurement.durationHours || 0);
+        const m = Number(measurement.durationMinutes || 0);
+        return `${h}س ${String(m).padStart(2, "0")}د`;
+      }
+      const totalHrs = Number(measurement.hours || 0);
+      const h = Math.floor(totalHrs);
+      const m = Math.round((totalHrs - h) * 60);
+      return `${h}س ${String(m).padStart(2, "0")}د`;
+    }
+
+    function formatDate(value, withTime = true) {
+      return new Intl.DateTimeFormat("ar-MA", {
+        dateStyle: "medium",
+        ...(withTime ? { timeStyle: "short" } : {}),
+      }).format(new Date(value));
+    }
+
+    function formatIsoStamp(value) {
+      const date = new Date(value);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+
+    function toInputDateTime(value) {
+      const date = new Date(value);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+
+    function getSortedMeasurements(measurements) {
+      return [...measurements].sort((a, b) => new Date(b.measuredAt) - new Date(a.measuredAt));
+    }
+
+    function latestTotal(store) {
+      const sorted = getSortedMeasurements(store.measurements);
+      return sorted.length ? Number(sorted[0].total) || 0 : 0;
+    }
+
+    function makeShareText(measurement, silos) {
+      const kgPerMin = measurement.perHour ? (measurement.perHour * 1000) / 60 : 0;
+      const lines = [
+        `تقرير جمع السيلونات — ${formatDate(measurement.measuredAt)}`,
+        "",
+        ...silos
+          .filter(silo => measurement.values && measurement.values[silo.id] !== undefined)
+          .map(silo => `${silo.name} = ${formatTon(measurement.values[silo.id])} طن`),
+        "",
+        `المجموع الجديد = ${formatTon(measurement.total)} طن`,
+        `مجموع الجمع السابق = ${formatTon(measurement.previousTotal)} طن`,
+        `الفرق = ${formatTon(measurement.milled)} طن`,
+        `مدة الطحن = ${formatDurationLabel(measurement)}`,
+        `سرعة الطحن = ${formatTon(measurement.perHour)} طن/ساعة (${formatKg(kgPerMin)} كجم/دقيقة)`,
+        "",
+        `أدخلها: ${measurement.authorName}`,
+      ];
+      return lines.join("\n");
+    }
+
+    function makeCompactText(measurement, silos) {
+      const activeList = silos.filter(silo => measurement.values && measurement.values[silo.id] !== undefined);
+      const lines = [
+        formatIsoStamp(measurement.measuredAt),
+        "",
+        ...activeList.map(silo => `${silo.name} = ${formatTon(measurement.values[silo.id])}`),
+        `Total = ${formatTon(measurement.total)} T`,
+        "",
+        `${formatTon(measurement.milled)} T`,
+        `${formatTon(measurement.perHour)} T/h`,
+      ];
+      return lines.join("\n");
+    }
+
+    function addMeasurement(store, measurement) {
+      const next = { ...measurement, id: `m-${Date.now()}`, viewers: [] };
+      store.measurements = getSortedMeasurements([next, ...store.measurements]);
+      saveStore(store);
+      return next;
+    }
+
+    function updateMeasurement(store, measurement) {
+      store.measurements = getSortedMeasurements(
+        store.measurements.map(item => item.id === measurement.id ? measurement : item)
+      );
+      saveStore(store);
+    }
+
+    function deleteMeasurement(store, id) {
+      store.measurements = store.measurements.filter(item => item.id !== id);
+      saveStore(store);
+    }
+
+    function markViewed(store, measurementId, user) {
+      const measurement = store.measurements.find(item => item.id === measurementId);
+      if (!measurement) return;
+      if (!Array.isArray(measurement.viewers)) measurement.viewers = [];
+      if (!measurement.viewers.some(viewer => viewer.userId === user.id)) {
+        measurement.viewers.push({ userId: user.id, userName: user.displayName, viewedAt: new Date().toISOString() });
+        saveStore(store);
+      }
+    }
+
+    function updateUser(store, id, patch) {
+      store.users = store.users.map(user => user.id === id ? { ...user, ...patch } : user);
+      saveStore(store);
+    }
+
+    function addSilo(store, name, maxWeight) {
+      const silo = { id: `s-${Date.now()}`, name: name.trim(), maxWeight, active: true };
+      store.silos = [...store.silos, silo];
+      saveStore(store);
+      return silo;
+    }
+
+    function updateSilo(store, id, patch) {
+      store.silos = store.silos.map(silo => silo.id === id ? { ...silo, ...patch } : silo);
+      saveStore(store);
+    }
+
+    function roleLabel(role) {
+      if (role === "admin") return "مدير (Admin)";
+      if (role === "viewer") return "شاهد فقط";
+      return "مدخل بيانات";
+    }
+
+    /* ================= UI COMPONENTS ================= */
+    const nowInput = () => toInputDateTime(new Date().toISOString());
+
+    function Field({ label, hint, children, className = "" }) {
+      return (
+        <label className={`field ${className}`}>
+          <span className="field-label">{label}</span>
+          {children}
+          {hint && <span className="field-hint">{hint}</span>}
+        </label>
+      );
+    }
+
+    function Logo() {
+      return (
+        <div className="brand-mark" aria-label="Siloun Meter">
+          <div className="brand-symbol"><span>S</span><i /><i /><i /><i /></div>
+          <div><strong>Siloun</strong><small>METER / سجل الطحن</small></div>
         </div>
-    </div>
+      );
+    }
 
-    <!-- التطبيق الرئيسي -->
-    <div id="app-view" class="hidden">
-        
-        <!-- الشريط العلوي -->
-        <header class="bg-white shadow-sm sticky top-0 z-40">
-            <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-industry text-blue-600 text-2xl"></i>
-                    <div>
-                        <h1 class="text-xl font-bold text-slate-800 leading-none">Molino AI</h1>
-                        <span class="text-xs text-gray-500" id="userEmailDisplay">جاري التحميل...</span>
-                    </div>
-                </div>
-                <button onclick="logout()" class="text-red-500 hover:bg-red-50 p-2 rounded-full transition"><i class="fa-solid fa-right-from-bracket"></i></button>
+    function LoginScreen({ store, onAuthenticated }) {
+      const hasUsers = store.users.length > 0;
+      const [mode, setMode] = useState(hasUsers ? "login" : "register");
+      const [username, setUsername] = useState("");
+      const [displayName, setDisplayName] = useState("");
+      const [password, setPassword] = useState("");
+      const [error, setError] = useState("");
+
+      useEffect(() => {
+        setMode(store.users.length > 0 ? "login" : "register");
+      }, [store.users.length]);
+
+      const submit = (event) => {
+        event.preventDefault();
+        setError("");
+        try {
+          const freshStore = loadStore();
+          const user = freshStore.users.length === 0 && mode === "register"
+            ? createFirstAdmin(freshStore, username, displayName, password)
+            : login(freshStore, username, password);
+          onAuthenticated(user);
+        } catch (err) {
+          setError(err instanceof Error ? err.message : "تعذر إكمال العملية");
+        }
+      };
+
+      return (
+        <main className="auth-shell">
+          <div className="auth-visual">
+            <div className="grain" />
+            <div className="auth-visual-inner">
+              <Logo />
+              <div className="auth-hero-copy">
+                <span className="eyebrow light"><Sparkles size={14} /> غرفة التحكم الرقمية</span>
+                <h1>كل طن محسوب.<br /><em>كل وردية موثقة.</em></h1>
+                <p>تابع أوزان السيلونات، اعرف الفرق عن الجمع السابق، واحفظ تقارير الطحن في مكان واحد.</p>
+              </div>
+              <div className="visual-ruler"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span><i /></div>
+              <div className="auth-metric"><span>سرعة الطحن</span><strong>TON / H</strong><small>KG / MIN</small></div>
             </div>
-            
-            <!-- شريط التنقل (Tabs) -->
-            <nav class="flex overflow-x-auto bg-white border-t border-slate-100 no-scrollbar">
-                <button onclick="switchTab('dashboard')" class="tab-btn active flex-1 py-3 px-4 text-sm font-bold text-blue-600 border-b-2 border-blue-600 transition" id="tab-dashboard">
-                    <i class="fa-solid fa-gauge ml-1"></i> التحكم
+          </div>
+          <div className="auth-panel">
+            <div className="auth-mobile-logo"><Logo /></div>
+            <div className="auth-form-wrap">
+              <span className="eyebrow">لوحة التشغيل / 01</span>
+              <h2>{!hasUsers ? "إعداد حساب المدير الأول" : "تسجيل الدخول"}</h2>
+              <p className="auth-subtitle">
+                {!hasUsers
+                  ? "أنشئ حساب المدير الرئيسي للتحكم في النظام وإضافة المستخدمين."
+                  : "أدخل بيانات الدخول الخاصة بك. إضافة الحسابات تتم حصرياً من طرف المدير."}
+              </p>
+
+              {!hasUsers && (
+                <div className="auth-tabs">
+                  <button type="button" className="active">تأسيس حساب المدير</button>
+                </div>
+              )}
+
+              <form className="auth-form" onSubmit={submit}>
+                {!hasUsers && (
+                  <Field label="الاسم الظاهر للمدير">
+                    <input value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder="مثال: ياسين" autoComplete="name" />
+                  </Field>
+                )}
+                <Field label="اسم المستخدم">
+                  <input value={username} onChange={e => setUsername(e.target.value)} placeholder="مثال: admin" autoComplete="username" />
+                </Field>
+                <Field label="كلمة المرور">
+                  <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" autoComplete={!hasUsers ? "new-password" : "current-password"} />
+                </Field>
+                {error && <div className="form-error"><X size={16} />{error}</div>}
+                <button className="primary-btn wide" type="submit">
+                  {!hasUsers ? "إنشاء حساب المدير والدخول" : "دخول إلى لوحة التشغيل"}
+                  <ChevronLeft size={18} />
                 </button>
-                <button onclick="switchTab('ai')" class="tab-btn flex-1 py-3 px-4 text-sm font-bold text-gray-500 hover:text-blue-500 transition" id="tab-ai">
-                    <i class="fa-solid fa-robot ml-1"></i> المساعد الذكي
-                </button>
-                <button onclick="switchTab('history')" class="tab-btn flex-1 py-3 px-4 text-sm font-bold text-gray-500 hover:text-blue-500 transition" id="tab-history">
-                    <i class="fa-solid fa-clock-rotate-left ml-1"></i> الأرشيف
-                </button>
-                <button onclick="switchTab('settings')" class="tab-btn flex-1 py-3 px-4 text-sm font-bold text-gray-500 hover:text-blue-500 transition" id="tab-settings">
-                    <i class="fa-solid fa-gear ml-1"></i> الإعدادات
-                </button>
-            </nav>
-        </header>
+              </form>
 
-        <main class="max-w-7xl mx-auto p-4 pb-20">
-
-            <!-- 1. تبويب لوحة التحكم (Dashboard) -->
-            <div id="view-dashboard" class="tab-content active space-y-6">
-                <!-- قسم الإدخال -->
-                <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-200">
-                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-blue-500"></i> تسجيل قراءة جديدة</h2>
-                    <form id="entryForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 mb-1">الخزان</label>
-                            <select id="silounSelect" class="w-full p-2 border rounded bg-slate-50"></select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 mb-1">الوزن الحالي (T)</label>
-                            <input type="number" id="weightInput" step="0.01" class="w-full p-2 border rounded bg-slate-50 text-left" placeholder="0.00">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 mb-1">التوقيت</label>
-                            <input type="datetime-local" id="dateTimeInput" class="w-full p-2 border rounded bg-slate-50">
-                        </div>
-                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition h-[42px]">
-                            <i class="fa-solid fa-check"></i> تسجيل
-                        </button>
-                    </form>
-                </div>
-
-                <!-- العدادات (Gauges) -->
-                <div id="gauges-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- سيتم توليدها بالكود -->
-                </div>
-
-                <!-- جدول السجلات الحالية -->
-                <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-200">
-                    <div class="p-4 border-b bg-slate-50 flex justify-between items-center">
-                        <h3 class="font-bold">سجل الجلسة الحالية</h3>
-                        <span id="session-counter" class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">0 قراءات</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-right">
-                            <thead class="bg-slate-100 text-slate-600">
-                                <tr>
-                                    <th class="p-3">الوقت</th>
-                                    <th class="p-3">الخزان</th>
-                                    <th class="p-3">الوزن</th>
-                                    <th class="p-3">الفرق</th>
-                                    <th class="p-3">إجراء</th>
-                                </tr>
-                            </thead>
-                            <tbody id="recordsBody" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- أزرار التحكم بالجلسة -->
-                <div class="grid grid-cols-2 gap-4">
-                    <button onclick="endWork()" class="bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold shadow-lg shadow-red-200 transition">
-                        <i class="fa-solid fa-stop"></i> إنهاء الجلسة والحفظ
-                    </button>
-                    <button onclick="showCharts()" class="bg-slate-700 hover:bg-slate-800 text-white py-3 rounded-xl font-bold shadow-lg transition">
-                        <i class="fa-solid fa-chart-line"></i> الرسوم البيانية
-                    </button>
-                </div>
+              <div className="auth-note">
+                <Lock size={16} />
+                <span>الدخول محمي بصلاحيات المدير: يمكن للمدير منح صلاحية (مدخل بيانات) أو (شاهد فقط) أو إيقاف/حذف أي مستخدم.</span>
+              </div>
             </div>
-
-            <!-- 2. تبويب المساعد الذكي (AI Gemini) -->
-            <div id="view-ai" class="tab-content space-y-6">
-                <!-- تحليل الجلسة الحالية -->
-                <div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-32 h-32 bg-white opacity-10 rounded-full -translate-x-10 -translate-y-10"></div>
-                    <h2 class="text-2xl font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-brain"></i> تحليل الإنتاج الذكي</h2>
-                    <p class="text-indigo-100 mb-6 text-sm">يقوم Gemini بتحليل بيانات الجلسة الحالية (السرعة، الاستهلاك، التوقعات) ويعطيك تقريراً فنياً.</p>
-                    
-                    <button onclick="analyzeCurrentSession()" id="analyzeBtn" class="bg-white text-indigo-700 hover:bg-indigo-50 font-bold py-2 px-6 rounded-full shadow-md transition flex items-center gap-2">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i> تحليل الجلسة الآن
-                    </button>
-
-                    <div id="ai-analysis-result" class="mt-6 bg-white/10 backdrop-blur-sm rounded-xl p-4 text-sm leading-relaxed hidden border border-white/20"></div>
-                </div>
-
-                <!-- المحادثة العامة -->
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 h-[500px] flex flex-col">
-                    <div class="p-4 border-b bg-slate-50 font-bold text-gray-700">
-                        <i class="fa-solid fa-comments text-blue-500"></i> محادثة مع المساعد التقني
-                    </div>
-                    
-                    <div id="chatHistory" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/50">
-                        <div class="flex justify-start">
-                            <div class="bg-white border border-slate-200 text-slate-600 p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] text-sm">
-                                مرحباً بك! أنا مساعدك الذكي في نظام Molino. يمكنك سؤالي عن صيانة الخزانات، حساب الكفاءة، أو تقييم أي جدول عمل.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-3 border-t bg-white">
-                        <!-- شريط تحميل المحادثة -->
-                        <div id="chat-loader" class="h-1 bg-blue-100 w-full mb-2 overflow-hidden rounded-full hidden">
-                            <div class="h-full bg-blue-500 animate-pulse w-1/2 mx-auto rounded-full"></div>
-                        </div>
-                        <div class="flex gap-2">
-                            <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." class="flex-1 p-3 border rounded-xl focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50" onkeypress="if(event.key === 'Enter') handleChat()">
-                            <button onclick="handleChat()" class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-xl transition w-12 flex items-center justify-center">
-                                <i class="fa-solid fa-paper-plane"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. تبويب الأرشيف (History) -->
-            <div id="view-history" class="tab-content">
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="p-4 border-b bg-slate-50 flex justify-between items-center">
-                        <h3 class="font-bold">سجل العمليات السابقة</h3>
-                        <button onclick="loadUserHistory()" class="text-blue-500 text-sm hover:underline">تحديث</button>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-right">
-                            <thead class="bg-slate-100 text-slate-600">
-                                <tr>
-                                    <th class="p-3">التاريخ</th>
-                                    <th class="p-3">الإجمالي (T)</th>
-                                    <th class="p-3">السرعة (T/h)</th>
-                                    <th class="p-3">تفاصيل</th>
-                                </tr>
-                            </thead>
-                            <tbody id="historyBody" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. تبويب الإعدادات (Settings) -->
-            <div id="view-settings" class="tab-content space-y-6">
-                <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-200">
-                    <h3 class="font-bold text-lg mb-4 text-slate-700">إعدادات الخزانات (المسؤول)</h3>
-                    <div id="admin-warning" class="bg-red-50 text-red-600 p-3 rounded mb-4 text-sm hidden">
-                        <i class="fa-solid fa-lock"></i> للقراءة فقط: أنت لست المسؤول.
-                    </div>
-                    <form id="settingsForm" class="space-y-4">
-                        <div id="siloSettingsContainer" class="space-y-3"></div>
-                        <button type="button" onclick="addSiloField()" class="text-blue-600 text-sm hover:underline">+ إضافة خزان</button>
-                        <hr>
-                        <button type="submit" id="saveSettingsBtn" class="bg-slate-800 text-white py-2 px-6 rounded-lg hover:bg-slate-900 transition">حفظ التغييرات</button>
-                    </form>
-                </div>
-                
-                <div class="bg-red-50 rounded-xl p-6 border border-red-100">
-                    <h3 class="font-bold text-red-700 mb-2">منطقة الخطر</h3>
-                    <p class="text-sm text-red-600 mb-4">حذف جميع البيانات من السحابة. لا يمكن التراجع عن هذا الإجراء.</p>
-                    <button onclick="factoryReset()" class="bg-white border border-red-300 text-red-600 hover:bg-red-600 hover:text-white py-2 px-4 rounded transition text-sm">إعادة ضبط المصنع</button>
-                </div>
-            </div>
-
+            <span className="auth-footer">SILOUN METER · 2026</span>
+          </div>
         </main>
-    </div>
+      );
+    }
 
-    <!-- نافذة منبثقة للرسوم البيانية -->
-    <div id="chartsModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6 relative">
-            <button onclick="document.getElementById('chartsModal').classList.add('hidden')" class="absolute top-4 left-4 text-gray-500 hover:text-gray-800"><i class="fa-solid fa-xmark text-xl"></i></button>
-            <h2 class="text-xl font-bold mb-6">التحليل البياني</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-slate-50 p-4 rounded-xl h-64"><canvas id="chartWeights"></canvas></div>
-                <div class="bg-slate-50 p-4 rounded-xl h-64"><canvas id="chartDiff"></canvas></div>
-            </div>
+    function StatCard({ label, value, unit, subValue, icon, tone = "orange" }) {
+      return (
+        <div className={`stat-card ${tone}`}>
+          <div className="stat-top">
+            <span>{label}</span>
+            <div className="stat-icon">{icon}</div>
+          </div>
+          <div className="stat-value">
+            {value} <small>{unit}</small>
+          </div>
+          {subValue && <div className="stat-trend">{subValue}</div>}
         </div>
-    </div>
+      );
+    }
 
-    <!-- كود JavaScript -->
-    <script>
-        // --- 1. إعدادات Firebase ---
-        const firebaseConfig = {
-            apiKey: "AIzaSyCXeIS89Cd0DKz7BTsIfQDr3Ckb544dR8k",
-            authDomain: "siloun.firebaseapp.com",
-            databaseURL: "https://siloun-default-rtdb.firebaseio.com",
-            projectId: "siloun",
-            storageBucket: "siloun.firebasestorage.app",
-            messagingSenderId: "111587591132",
-            appId: "1:111587591132:web:0b7e481138e8885076c519"
+    function EmptyState({ onNew, canCreate }) {
+      return (
+        <div className="empty-state">
+          <div className="empty-icon"><Archive size={25} /></div>
+          <h3>لا توجد نتائج بعد</h3>
+          <p>{canCreate ? "ابدأ أول جمع للسيلونات، وسيظهر هنا سجل التشغيل بالكامل." : "لم يتم تسجيل أي قراءات في الأرشيف بعد."}</p>
+          {canCreate && (
+            <button className="primary-btn" onClick={onNew}><Plus size={17} /> إضافة جمع جديد</button>
+          )}
+        </div>
+      );
+    }
+
+    function MeasurementForm({ store, user, editItem, onSaved, onCancel }) {
+      const activeSilos = store.silos.filter(silo => silo.active || (editItem && editItem.values && editItem.values[silo.id] !== undefined));
+      const firstValues = Object.fromEntries(activeSilos.map(silo => [silo.id, (editItem && editItem.values && editItem.values[silo.id]) ?? 0]));
+
+      const autoPrevious = editItem ? editItem.previousTotal : latestTotal(store);
+
+      const initialHrs = editItem
+        ? (typeof editItem.durationHours === "number" ? String(editItem.durationHours) : String(Math.floor(Number(editItem.hours || 0))))
+        : "";
+      const initialMins = editItem
+        ? (typeof editItem.durationMinutes === "number"
+            ? String(editItem.durationMinutes)
+            : String(Math.round((Number(editItem.hours || 0) - Math.floor(Number(editItem.hours || 0))) * 60)))
+        : "";
+
+      const [measuredAt, setMeasuredAt] = useState(editItem ? toInputDateTime(editItem.measuredAt) : nowInput());
+      const [previous, setPrevious] = useState(String(autoPrevious));
+      const [durHours, setDurHours] = useState(initialHrs);
+      const [durMinutes, setDurMinutes] = useState(initialMins);
+      const [values, setValues] = useState(Object.fromEntries(Object.entries(firstValues).map(([key, value]) => [key, String(value || "")])));
+      const [error, setError] = useState("");
+
+      const total = activeSilos.reduce((sum, silo) => sum + (Number(values[silo.id]) || 0), 0);
+      const previousNumber = Number(previous) || 0;
+      const rawDiff = total - previousNumber;
+
+      const isNegativeDiff = rawDiff < 0;
+      const milled = isNegativeDiff ? 0 : rawDiff;
+
+      const hasHoursInput = durHours.trim() !== "";
+      const hasMinutesInput = durMinutes.trim() !== "";
+      const hNum = Math.max(0, Math.floor(Number(durHours) || 0));
+      const mNum = Math.max(0, Math.min(59, Math.floor(Number(durMinutes) || 0)));
+      const totalHours = hNum + mNum / 60;
+
+      const perHour = !isNegativeDiff && totalHours > 0 ? milled / totalHours : 0;
+      const kgPerMin = perHour > 0 ? (perHour * 1000) / 60 : 0;
+
+      const submit = (event) => {
+        event.preventDefault();
+        if (total <= 0) {
+          setError("أدخل وزناً واحداً على الأقل قبل الحفظ");
+          return;
+        }
+        if (!hasHoursInput || !hasMinutesInput) {
+          setError("إدخال الساعات والدقائق معاً إجباري (مثلاً 0 ساعة و 30 دقيقة)");
+          return;
+        }
+        if (mNum < 0 || mNum > 59) {
+          setError("الدقائق يجب أن تكون بين 0 و 59");
+          return;
+        }
+        if (totalHours <= 0) {
+          setError("يجب أن تكون المدة (ساعات + دقائق) أكبر من 0");
+          return;
+        }
+        const overLimit = activeSilos.find(silo => (Number(values[silo.id]) || 0) > silo.maxWeight);
+        if (overLimit) {
+          setError(`${overLimit.name} تجاوز الحد الأقصى ${formatTon(overLimit.maxWeight)} طن`);
+          return;
+        }
+
+        const payload = {
+          measuredAt: new Date(measuredAt).toISOString(),
+          previousTotal: previousNumber,
+          hours: totalHours,
+          durationHours: hNum,
+          durationMinutes: mNum,
+          values: Object.fromEntries(activeSilos.map(silo => [silo.id, Number(values[silo.id]) || 0])),
+          total,
+          milled,
+          perHour,
+          authorId: user.id,
+          authorName: user.displayName,
         };
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
-        const db = firebase.database();
+        if (editItem) updateMeasurement(store, { ...editItem, ...payload });
+        else addMeasurement(store, payload);
+        onSaved();
+      };
 
-        // --- 2. إعدادات Gemini AI ---
-        // ملاحظة: المفتاح فارغ كما هو مطلوب في النظام، سيتم توفيره من البيئة أو يمكنك وضعه هنا للاختبار المحلي
-        const GEMINI_API_KEY = ""; 
-        const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${GEMINI_API_KEY}`;
-        
-        // --- 3. المتغيرات العامة ---
-        const ADMIN_EMAIL = 'koreanarabione@gmail.com';
-        let currentUser = null;
-        let appSettings = { 
-            SILOS: [
-                { id: 1, name: 'Siloun 1', rated: 63, max: 75 },
-                { id: 2, name: 'Siloun 2', rated: 63, max: 75 },
-                { id: 3, name: 'Siloun 3', rated: 63, max: 75 },
-                { id: 4, name: 'Siloun 4', rated: 63, max: 75 }
-            ],
-            colors: { high: '#f59e0b', ext: '#ef4444', normal: '#10b981' }
+      return (
+        <form className="measurement-form" onSubmit={submit}>
+          <div className="form-section-heading">
+            <div>
+              <span className="step-no">01</span>
+              <div>
+                <h3>بيانات الجمع والمرجع السابق</h3>
+                <p>يتم جلب آخر مجموع محفوظ تلقائياً. إذا كان المجموع الجديد أقل من السابق يُسجّل المجموع والفرق = 0.</p>
+              </div>
+            </div>
+            <History size={19} />
+          </div>
+          <div className="form-grid two">
+            <Field label="التاريخ والوقت">
+              <input type="datetime-local" value={measuredAt} onChange={e => setMeasuredAt(e.target.value)} />
+            </Field>
+            <Field label="مجموع الجمع السابق (آخر مجموع مسجّل)" hint="يُطرح تلقائياً من المجموع الجديد (وإذا كان أقل يصبح الفرق 0)">
+              <div className="input-with-unit">
+                <input type="number" min="0" step="0.001" value={previous} onChange={e => setPrevious(e.target.value)} />
+                <span>طن</span>
+              </div>
+            </Field>
+          </div>
+
+          <div className="form-section-heading silos-heading">
+            <div>
+              <span className="step-no">02</span>
+              <div>
+                <h3>أوزان السيلونات</h3>
+                <p>أدخل القراءة الحالية لكل سيلون بالأطنان.</p>
+              </div>
+            </div>
+            <Weight size={19} />
+          </div>
+          <div className="silo-inputs">
+            {activeSilos.map((silo, index) => (
+              <Field key={silo.id} label={silo.name} hint={`الحد ${formatTon(silo.maxWeight)} طن`}>
+                <div className="input-with-unit silo-input">
+                  <span className="silo-index">0{index + 1}</span>
+                  <input
+                    type="number"
+                    min="0"
+                    max={silo.maxWeight}
+                    step="0.001"
+                    value={values[silo.id] ?? ""}
+                    onChange={e => setValues(current => ({ ...current, [silo.id]: e.target.value }))}
+                    placeholder="0.000"
+                  />
+                  <span>طن</span>
+                </div>
+              </Field>
+            ))}
+          </div>
+
+          <div className="form-section-heading">
+            <div>
+              <span className="step-no">03</span>
+              <div>
+                <h3>زمن الطحن (إجباري: ساعات + دقائق)</h3>
+                <p>أدخل الساعات والدقائق معاً لحساب سرعة الطحن بالطن/ساعة والكيلوغرام/دقيقة.</p>
+              </div>
+            </div>
+            <Clock3 size={19} />
+          </div>
+          <div className="form-grid two hours-row">
+            <Field label="الساعات والدقائق (إجباري)" hint="مثال: 3 ساعات و 30 دقيقة">
+              <div className="duration-pair">
+                <div className="input-with-unit">
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    required
+                    value={durHours}
+                    onChange={e => setDurHours(e.target.value)}
+                    placeholder="ساعات"
+                  />
+                  <span>ساعة</span>
+                </div>
+                <div className="input-with-unit">
+                  <input
+                    type="number"
+                    min="0"
+                    max="59"
+                    step="1"
+                    required
+                    value={durMinutes}
+                    onChange={e => setDurMinutes(e.target.value)}
+                    placeholder="دقائق"
+                  />
+                  <span>دقيقة</span>
+                </div>
+              </div>
+            </Field>
+            <div className="formula-note">
+              <Activity size={18} />
+              <span>
+                {isNegativeDiff
+                  ? "المجموع الجديد أقل من السابق: سيتم تسجيل المجموع والفرق = 0 والسرعة = 0."
+                  : "الفرق = الجديد − السابق (أو 0 إذا كان سالباً) | السرعة = الفرق ÷ (الساعات + الدقائق/60)"}
+              </span>
+            </div>
+          </div>
+
+          <div className="live-result">
+            <div className="live-result-title">
+              <span><CheckCircle2 size={17} /> النتيجة المباشرة</span>
+              <small>تتحدث تلقائياً</small>
+            </div>
+            <div className="result-grid">
+              <div>
+                <span>المجموع الجديد</span>
+                <strong>{formatTon(total)} <small>طن</small></strong>
+              </div>
+              <div className="positive">
+                <span>الفرق (المطحون)</span>
+                <strong>{formatTon(milled)} <small>طن</small></strong>
+                <ArrowUpRight size={16} />
+              </div>
+              <div>
+                <span>سرعة الطحن</span>
+                <strong>{formatTon(perHour)} <small>T/h</small></strong>
+                <span style={{ marginTop: 4, fontSize: 10, color: "#67d5c0" }}>{formatKg(kgPerMin)} كجم/دقيقة</span>
+              </div>
+            </div>
+          </div>
+
+          {error && <div className="form-error"><X size={16} />{error}</div>}
+          <div className="form-actions">
+            <button className="primary-btn" type="submit"><Check size={18} /> {editItem ? "حفظ التعديلات" : "حفظ في الأرشيف"}</button>
+            {onCancel && <button className="ghost-btn" type="button" onClick={onCancel}>إلغاء</button>}
+          </div>
+        </form>
+      );
+    }
+
+    function ArchiveTable({ store, user, onView, onEdit, onDelete, onNew }) {
+      const [query, setQuery] = useState("");
+      const canCreate = user.role === "admin" || user.role === "editor";
+      const measurements = getSortedMeasurements(store.measurements).filter(item =>
+        `${item.authorName} ${formatDate(item.measuredAt)}`.toLowerCase().includes(query.toLowerCase())
+      );
+      return (
+        <div className="archive-panel panel">
+          <div className="panel-head">
+            <div>
+              <span className="eyebrow">السجل الكامل</span>
+              <h2>أرشيف القياسات</h2>
+              <p>{measurements.length} نتيجة محفوظة · يعرض المجموع والفرق وسرعة الطحن</p>
+            </div>
+            <div className="search-box">
+              <Search size={17} />
+              <input value={query} onChange={e => setQuery(e.target.value)} placeholder="بحث بالتاريخ أو الاسم..." />
+            </div>
+          </div>
+          <div className="archive-list">
+            {measurements.length === 0 ? (
+              <EmptyState onNew={onNew} canCreate={canCreate} />
+            ) : (
+              measurements.map(item => (
+                <ArchiveRow key={item.id} item={item} silos={store.silos} user={user} onView={onView} onEdit={onEdit} onDelete={onDelete} />
+              ))
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function ArchiveRow({ item, silos, user, onView, onEdit, onDelete }) {
+      const [quickCopied, setQuickCopied] = useState(false);
+      const canManage = user.role === "admin" || (user.role === "editor" && user.id === item.authorId);
+      const kgPerMin = item.perHour ? (item.perHour * 1000) / 60 : 0;
+      const viewersCount = Array.isArray(item.viewers) ? item.viewers.length : 0;
+
+      const handleQuickCopy = async (e) => {
+        e.stopPropagation();
+        await navigator.clipboard?.writeText(makeCompactText(item, silos));
+        setQuickCopied(true);
+        setTimeout(() => setQuickCopied(false), 1600);
+      };
+
+      return (
+        <div className="archive-row">
+          <div className="row-date">
+            <span>{new Date(item.measuredAt).toLocaleDateString("ar-MA", { day: "2-digit" })}</span>
+            <small>{new Date(item.measuredAt).toLocaleDateString("ar-MA", { month: "short" })}</small>
+          </div>
+          <div className="row-main">
+            <div className="row-title">
+              <strong>{formatTon(item.total)} <small>طن إجمالي</small></strong>
+              <span className="diff-chip" title="الفرق بين الجديد والسابق">
+                الفرق: {formatTon(item.milled)} طن
+              </span>
+            </div>
+            <div className="row-meta">
+              <span><Clock3 size={13} /> {formatDate(item.measuredAt)}</span>
+              <span>المدة: {formatDurationLabel(item)}</span>
+              <span>السابق: {formatTon(item.previousTotal)} طن</span>
+              <span><UsersRound size={13} /> {item.authorName}</span>
+            </div>
+          </div>
+          <div className="row-metric">
+            <span>الفرق / السرعة</span>
+            <strong>{formatTon(item.milled)} طن</strong>
+            <small>{formatTon(item.perHour)} T/h ({formatKg(kgPerMin)} كجم/د)</small>
+          </div>
+          <div className="row-views">
+            <Eye size={15} />
+            <strong>{viewersCount}</strong>
+            <small>مشاهدة</small>
+          </div>
+          <div className="row-actions">
+            <button className="icon-btn" onClick={handleQuickCopy} title="نسخ مختصر (T / T/h)">
+              {quickCopied ? <Check size={16} /> : <ClipboardCopy size={16} />}
+            </button>
+            <button className="icon-btn" onClick={() => onView(item)} title="مشاهدة التفاصيل"><Eye size={17} /></button>
+            {canManage && (
+              <>
+                <button className="icon-btn" onClick={() => onEdit(item)} title="تعديل"><Pencil size={16} /></button>
+                <button className="icon-btn danger" onClick={() => onDelete(item)} title="حذف"><Trash2 size={16} /></button>
+              </>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function DetailModal({ item, store, user, onClose }) {
+      const fullText = makeShareText(item, store.silos);
+      const compactText = makeCompactText(item, store.silos);
+      const [copiedMode, setCopiedMode] = useState(null);
+      const kgPerMin = item.perHour ? (item.perHour * 1000) / 60 : 0;
+      const viewers = Array.isArray(item.viewers) ? item.viewers : [];
+
+      const copyFull = async () => {
+        await navigator.clipboard?.writeText(fullText);
+        setCopiedMode("full");
+        setTimeout(() => setCopiedMode(null), 1800);
+      };
+
+      const copyCompact = async () => {
+        await navigator.clipboard?.writeText(compactText);
+        setCopiedMode("compact");
+        setTimeout(() => setCopiedMode(null), 1800);
+      };
+
+      const share = () => {
+        window.open(`https://wa.me/?text=${encodeURIComponent(compactText)}`, "_blank", "noopener,noreferrer");
+      };
+
+      return (
+        <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+          <div className="detail-modal">
+            <div className="modal-head">
+              <div>
+                <span className="eyebrow">تفاصيل التقرير</span>
+                <h2>جمع {formatDate(item.measuredAt)}</h2>
+              </div>
+              <button className="icon-btn" onClick={onClose}><X size={19} /></button>
+            </div>
+            <div className="viewer-note">
+              <Eye size={16} />
+              <span>شاهد هذا التقرير: <strong>{user.displayName}</strong></span>
+              <small>{viewers.length} مشاهدة إجمالاً</small>
+            </div>
+            <div className="detail-summary">
+              <div>
+                <span>المجموع الجديد</span>
+                <strong>{formatTon(item.total)} <small>طن</small></strong>
+              </div>
+              <div>
+                <span>الفرق (المطحون)</span>
+                <strong className="orange-text">{formatTon(item.milled)} <small>طن</small></strong>
+              </div>
+              <div>
+                <span>سرعة الطحن</span>
+                <strong>{formatTon(item.perHour)} <small>T/h</small></strong>
+                <span style={{ color: "#68d7bd", marginTop: 4 }}>{formatKg(kgPerMin)} كجم/دقيقة</span>
+              </div>
+            </div>
+            <div className="detail-section">
+              <div className="detail-title">
+                <span>تفاصيل السيلونات</span>
+                <small>قراءات الجمع الحالي</small>
+              </div>
+              {store.silos.filter(silo => item.values && item.values[silo.id] !== undefined).map(silo => (
+                <div className="detail-line" key={silo.id}>
+                  <span>{silo.name}</span>
+                  <strong>{formatTon(item.values[silo.id])} طن</strong>
+                  <div className="line-bar"><i style={{ width: `${Math.min(100, (item.values[silo.id] / silo.maxWeight) * 100)}%` }} /></div>
+                </div>
+              ))}
+              <div className="detail-line muted">
+                <span>مجموع الجمع السابق</span>
+                <strong>{formatTon(item.previousTotal)} طن</strong>
+              </div>
+              <div className="detail-line muted">
+                <span>مدة الطحن</span>
+                <strong>{formatDurationLabel(item)}</strong>
+              </div>
+            </div>
+            <div className="detail-section viewers-section">
+              <div className="detail-title">
+                <span>سجل المشاهدة</span>
+                <small>{viewers.length} مستخدمين</small>
+              </div>
+              {viewers.length ? (
+                viewers.map(viewer => (
+                  <div className="viewer-line" key={viewer.userId}>
+                    <div className="avatar tiny">{viewer.userName.slice(0, 1)}</div>
+                    <span>{viewer.userName}</span>
+                    <small>{formatDate(viewer.viewedAt)}</small>
+                  </div>
+                ))
+              ) : (
+                <p className="muted-copy">أنت أول من يشاهد هذا التقرير.</p>
+              )}
+            </div>
+            <div className="modal-actions">
+              <button className="primary-btn" onClick={copyCompact}>
+                {copiedMode === "compact" ? <Check size={16} /> : <ClipboardCopy size={16} />}
+                {copiedMode === "compact" ? "تم النسخ المختصر" : "نسخ مختصر (T / T/h)"}
+              </button>
+              <button className="secondary-btn" onClick={copyFull}>
+                {copiedMode === "full" ? <Check size={16} /> : <Copy size={16} />}
+                {copiedMode === "full" ? "تم النسخ" : "نسخ مفصّل"}
+              </button>
+              <button className="whatsapp-btn" onClick={share}>
+                <Share2 size={16} /> مشاركة WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function Dashboard({ store, user, go, onView }) {
+      const canCreate = user.role === "admin" || user.role === "editor";
+      const sorted = getSortedMeasurements(store.measurements);
+      const latestWithRate = sorted.find(m => m.perHour > 0) || sorted[0];
+
+      const tonPerHour = latestWithRate?.perHour ? Number(latestWithRate.perHour) : 0;
+      const kgPerMinute = tonPerHour > 0 ? (tonPerHour * 1000) / 60 : 0;
+
+      const activeUsersCount = store.users.filter(u => u.active).length;
+      const totalUsersCount = store.users.length;
+      const archiveCount = store.measurements.length;
+      const todayCount = store.measurements.filter(
+        item => new Date(item.measuredAt).toDateString() === new Date().toDateString()
+      ).length;
+
+      const recent = sorted.slice(0, 4);
+
+      const rateHistory = [...sorted]
+        .slice(0, 8)
+        .reverse();
+      const maxRate = Math.max(...rateHistory.map(m => m.perHour || 0), 1);
+
+      return (
+        <div className="dashboard-view">
+          <div className="welcome-bar">
+            <div>
+              <span className="eyebrow">
+                {new Date().toLocaleDateString("ar-MA", { weekday: "long", day: "numeric", month: "long" })}
+              </span>
+              <h1>مرحباً، {user.displayName.split(" ")[0]} <span className="wave">✦</span></h1>
+              <p>مراقبة سرعة الطحن الحالية، سجل الأرشيف، وفريق التشغيل.</p>
+            </div>
+            {canCreate && (
+              <button className="primary-btn" onClick={() => go("new")}>
+                <Plus size={18} /> تسجيل جمع جديد
+              </button>
+            )}
+          </div>
+
+          <div className="stats-grid">
+            <StatCard
+              label="سرعة الطحن الحالية"
+              value={formatTon(tonPerHour)}
+              unit="T / h"
+              subValue={`${formatKg(kgPerMinute)} كجم / دقيقة`}
+              icon={<Gauge size={20} />}
+              tone="orange"
+            />
+            <StatCard
+              label="عدد المستخدمين"
+              value={String(totalUsersCount).padStart(2, "0")}
+              unit="مستخدم"
+              subValue={`${activeUsersCount} نشط حالياً`}
+              icon={<UsersRound size={20} />}
+              tone="navy"
+            />
+            <StatCard
+              label="عدد الأرشيف"
+              value={String(archiveCount).padStart(2, "0")}
+              unit="سجل محفوظ"
+              subValue={`${todayCount} مسجل اليوم`}
+              icon={<Archive size={20} />}
+              tone="teal"
+            />
+          </div>
+
+          <div className="dashboard-columns">
+            <div className="panel recent-panel">
+              <div className="panel-head compact">
+                <div>
+                  <span className="eyebrow">آخر العمليات</span>
+                  <h2>الأرشيف الأخير</h2>
+                </div>
+                <button className="text-btn" onClick={() => go("archive")}>
+                  عرض الكل <ChevronLeft size={15} />
+                </button>
+              </div>
+              {recent.length ? (
+                recent.map(item => (
+                  <ArchiveRow
+                    key={item.id}
+                    item={item}
+                    silos={store.silos}
+                    user={user}
+                    onView={onView}
+                    onEdit={() => go("archive")}
+                    onDelete={() => go("archive")}
+                  />
+                ))
+              ) : (
+                <EmptyState onNew={() => go("new")} canCreate={canCreate} />
+              )}
+            </div>
+
+            <div className="panel insight-panel">
+              <div className="insight-header">
+                <span className="eyebrow">مؤشر السرعة</span>
+                <BarChart3 size={19} />
+              </div>
+              <h3>أداء الطحن</h3>
+              <p>مقارنة سرعة الطحن (T/h) لآخر القراءات المسجلة في الأرشيف.</p>
+              <div className="mini-chart">
+                <div className="chart-grid"><i /><i /><i /><i /></div>
+                {(rateHistory.length ? rateHistory : [{ perHour: 0 }]).map((m, index, arr) => {
+                  const pct = m.perHour > 0 ? Math.max(15, Math.round((m.perHour / maxRate) * 100)) : 5;
+                  return (
+                    <span
+                      key={index}
+                      style={{ height: `${pct}%` }}
+                      className={index === arr.length - 1 ? "current" : ""}
+                      title={`${formatTon(m.perHour)} T/h`}
+                    />
+                  );
+                })}
+              </div>
+              <div className="chart-footer">
+                <span>آخر سرعة مسجلة</span>
+                <strong>{`${formatTon(tonPerHour)} T/h`}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function UsersPanel({ store, user, refresh }) {
+      const [displayName, setDisplayName] = useState("");
+      const [username, setUsername] = useState("");
+      const [password, setPassword] = useState("1234");
+      const [role, setRole] = useState("editor");
+      const [message, setMessage] = useState("");
+      const [error, setError] = useState("");
+
+      const handleAddUser = (e) => {
+        e.preventDefault();
+        setError("");
+        setMessage("");
+        try {
+          adminCreateUser(store, {
+            username,
+            displayName: displayName || username,
+            password,
+            role,
+          });
+          setDisplayName("");
+          setUsername("");
+          setPassword("1234");
+          setRole("editor");
+          setMessage("تمت إضافة المستخدم بنجاح وتحديد صلاحيته.");
+          refresh();
+        } catch (err) {
+          setError(err instanceof Error ? err.message : "تعذر إضافة المستخدم");
+        }
+      };
+
+      const handleDeleteUser = (target) => {
+        if (target.id === user.id) return;
+        if (window.confirm(`هل أنت متأكد من حذف المستخدم "${target.displayName}" نهائياً؟`)) {
+          deleteUser(store, target.id);
+          refresh();
+        }
+      };
+
+      return (
+        <div className="panel admin-panel">
+          <div className="panel-head">
+            <div>
+              <span className="eyebrow">إدارة الوصول والصلاحيات</span>
+              <h2>التحكم في المستخدمين</h2>
+              <p>المدير فقط يملك حق إضافة المستخدمين، إيقافهم أو إرجاعهم، حذفهم، وتحديد صلاحياتهم.</p>
+            </div>
+            <div className="admin-badge"><ShieldCheck size={16} /> صلاحية المدير</div>
+          </div>
+
+          <form className="invite-strip" onSubmit={handleAddUser}>
+            <UserPlus size={20} />
+            <div>
+              <strong>إضافة مستخدم جديد</strong>
+              <small>حدد الاسم، كلمة المرور، ونوع الصلاحية</small>
+            </div>
+            <input
+              value={displayName}
+              onChange={e => setDisplayName(e.target.value)}
+              placeholder="الاسم الكامل"
+            />
+            <input
+              value={username}
+              onChange={e => setUsername(e.target.value)}
+              placeholder="اسم الدخول"
+              required
+            />
+            <input
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              placeholder="كلمة المرور"
+              required
+            />
+            <select value={role} onChange={e => setRole(e.target.value)}>
+              <option value="editor">مدخل بيانات (إضافة وتعديل)</option>
+              <option value="viewer">شاهد فقط (مشاهدة الأرشيف)</option>
+              <option value="admin">مدير (تحكم كامل)</option>
+            </select>
+            <button className="secondary-btn" type="submit">
+              <Plus size={16} /> إضافة
+            </button>
+          </form>
+
+          {error && <div className="form-error" style={{ marginBottom: 14 }}><X size={16} />{error}</div>}
+          {message && <div className="success-note"><CheckCircle2 size={15} />{message}</div>}
+
+          <div className="users-table">
+            <div className="table-head">
+              <span>المستخدم</span>
+              <span>الصلاحية</span>
+              <span>آخر دخول</span>
+              <span>الحالة (إيقاف / إرجاع)</span>
+              <span>حذف</span>
+            </div>
+            {store.users.map(item => (
+              <div className={`user-row ${!item.active ? "inactive" : ""}`} key={item.id}>
+                <div className="user-cell">
+                  <div className="avatar">{item.displayName.slice(0, 1)}</div>
+                  <div>
+                    <strong>{item.displayName}</strong>
+                    <small>@{item.username}</small>
+                  </div>
+                </div>
+                <div>
+                  {item.id === user.id ? (
+                    <span className={`role-pill ${item.role}`}>{roleLabel(item.role)}</span>
+                  ) : (
+                    <select
+                      className="role-select"
+                      value={item.role}
+                      onChange={e => {
+                        updateUser(store, item.id, { role: e.target.value });
+                        refresh();
+                      }}
+                    >
+                      <option value="editor">مدخل بيانات</option>
+                      <option value="viewer">شاهد فقط</option>
+                      <option value="admin">مدير</option>
+                    </select>
+                  )}
+                </div>
+                <div className="table-muted">
+                  {item.lastLogin ? formatDate(item.lastLogin) : "لم يدخل بعد"}
+                </div>
+                <div>
+                  <button
+                    className={`toggle ${item.active ? "on" : ""}`}
+                    disabled={item.id === user.id}
+                    title={item.active ? "إيقاف المستخدم" : "إرجاع تفعيل المستخدم"}
+                    onClick={() => {
+                      updateUser(store, item.id, { active: !item.active });
+                      refresh();
+                    }}
+                  >
+                    <i />
+                  </button>
+                  <small className="toggle-label">{item.active ? "مفعّل" : "موقوف"}</small>
+                </div>
+                <div className="user-actions">
+                  {item.id !== user.id && (
+                    <button
+                      className="icon-btn danger"
+                      title="حذف المستخدم"
+                      onClick={() => handleDeleteUser(item)}
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function SettingsPanel({ store, refresh }) {
+      const [newSilo, setNewSilo] = useState("");
+      const [maxWeight, setMaxWeight] = useState("100");
+      const add = () => { if (!newSilo.trim() || Number(maxWeight) <= 0) return; addSilo(store, newSilo, Number(maxWeight)); setNewSilo(""); setMaxWeight("100"); refresh(); };
+      return <div className="settings-stack"><div className="panel admin-panel"><div className="panel-head"><div><span className="eyebrow">تهيئة القياس</span><h2>السيلونات وحدود الوزن</h2><p>عدّل السيلونات التي تظهر في نموذج الجمع.</p></div><SlidersHorizontal size={20} /></div><div className="silos-settings">{store.silos.map(silo => <div className="setting-row" key={silo.id}><div className="silo-dot" /><div className="setting-name"><strong>{silo.name}</strong><small>يظهر في نموذج الجمع</small></div><label className="inline-number"><span>الحد الأقصى</span><input type="number" min="1" step="0.001" value={silo.maxWeight} onChange={e => { updateSilo(store, silo.id, { maxWeight: Number(e.target.value) }); refresh(); }} /><em>طن</em></label><button className={`toggle ${silo.active ? "on" : ""}`} onClick={() => { updateSilo(store, silo.id, { active: !silo.active }); refresh(); }}><i /></button></div>)}</div><div className="add-silo"><input value={newSilo} onChange={e => setNewSilo(e.target.value)} placeholder="اسم السيلون الجديد" /><div className="input-with-unit"><input type="number" min="1" value={maxWeight} onChange={e => setMaxWeight(e.target.value)} /><span>طن</span></div><button className="secondary-btn" onClick={add}><PackagePlus size={16} /> إضافة سيلون</button></div></div><div className="panel settings-info"><div className="info-icon"><ShieldCheck size={20} /></div><div><h3>نموذج الصلاحيات</h3><p><strong>المدير:</strong> يتحكم في إضافة وحذف وإيقاف وإرجاع المستخدمين وتعديل السيلونات وجميع السجلات.<br/><strong>مدخل بيانات:</strong> يستطيع تسجيل جمع جديد وتعديل أو حذف القراءات التي أدخلها.<br/><strong>شاهد فقط:</strong> يطلع على لوحة التحكم والأرشيف والتفاصيل ومشاركة التقارير دون القدرة على الإضافة أو التعديل.</p></div></div></div>;
+    }
+
+    function AppShell({ store, user, syncStatus, onRefresh, onLogout }) {
+      const [screen, setScreen] = useState("dashboard");
+      const [mobileNav, setMobileNav] = useState(false);
+      const [viewing, setViewing] = useState(null);
+      const [editing, setEditing] = useState(null);
+
+      const canCreate = user.role === "admin" || user.role === "editor";
+      const refresh = () => onRefresh(loadStore());
+      const go = (next) => {
+        if (next === "new" && !canCreate) return;
+        setScreen(next);
+        setMobileNav(false);
+        setEditing(null);
+      };
+
+      const navItems = [
+        { id: "dashboard", label: "لوحة التحكم", icon: <LayoutDashboard size={18} /> },
+      ];
+      if (canCreate) {
+        navItems.push({ id: "new", label: "جمع جديد", icon: <ClipboardPlus size={18} /> });
+      }
+      navItems.push({ id: "archive", label: "الأرشيف", icon: <Archive size={18} /> });
+
+      if (user.role === "admin") {
+        navItems.push(
+          { id: "users", label: "المستخدمون", icon: <UsersRound size={18} /> },
+          { id: "settings", label: "الإعدادات", icon: <Settings2 size={18} /> }
+        );
+      }
+
+      const currentLabel = navItems.find(item => item.id === screen)?.label ?? "لوحة التحكم";
+      const onDelete = (item) => {
+        if (window.confirm("هل تريد حذف هذه النتيجة؟ لا يمكن التراجع عن الحذف.")) {
+          deleteMeasurement(store, item.id);
+          refresh();
+        }
+      };
+      const onView = (item) => {
+        markViewed(store, item.id, user);
+        const latest = loadStore();
+        onRefresh(latest);
+        setViewing(latest.measurements.find(measurement => measurement.id === item.id) ?? item);
+      };
+
+      return (
+        <div className="app-shell" dir="rtl">
+          <aside className={`sidebar ${mobileNav ? "open" : ""}`}>
+            <div className="sidebar-top">
+              <Logo />
+              <button className="mobile-close icon-btn" onClick={() => setMobileNav(false)}><X size={19} /></button>
+            </div>
+            <div className="side-section-label">مساحة العمل</div>
+            <nav>
+              {navItems.map(item => (
+                <button key={item.id} className={screen === item.id ? "active" : ""} onClick={() => go(item.id)}>
+                  {item.icon}
+                  <span>{item.label}</span>
+                  {item.id === "archive" && <b>{store.measurements.length}</b>}
+                  {item.id === "users" && <b>{store.users.length}</b>}
+                </button>
+              ))}
+            </nav>
+            <div className="side-bottom">
+              <div className="side-tip">
+                <Sparkles size={17} />
+                <strong>حساب الفرق التلقائي</strong>
+                <p>يتم طرح آخر مجموع مسجل من المجموع الجديد، وإذا كان أقل يُسجّل المجموع والفرق = 0.</p>
+              </div>
+              <div className="profile-mini">
+                <div className="avatar">{user.displayName.slice(0, 1)}</div>
+                <div>
+                  <strong>{user.displayName}</strong>
+                  <small>{roleLabel(user.role)}</small>
+                </div>
+                <button className="icon-btn" onClick={onLogout} title="تسجيل الخروج"><LogOut size={16} /></button>
+              </div>
+            </div>
+          </aside>
+
+          <div className="main-area">
+            <header className="topbar">
+              <button className="mobile-menu icon-btn" onClick={() => setMobileNav(true)}><Menu size={21} /></button>
+              <div className="breadcrumb">
+                <span>Siloun Meter</span>
+                <ChevronLeft size={14} />
+                <strong>{currentLabel}</strong>
+              </div>
+              <div className="top-actions">
+                <div className="live-status"><i /> {syncStatus} · {roleLabel(user.role)}</div>
+                <button className="icon-btn"><span className="notification-dot" /><Activity size={18} /></button>
+              </div>
+            </header>
+
+            <main className="content">
+              {screen === "dashboard" && (
+                <Dashboard store={store} user={user} go={go} onView={onView} />
+              )}
+
+              {screen === "new" && canCreate && (
+                <div className="page-wrap">
+                  <div className="page-heading">
+                    <div>
+                      <span className="eyebrow">إدخال سريع / {editing ? "تعديل نتيجة" : "جمع جديد"}</span>
+                      <h1>{editing ? "تعديل نتيجة محفوظة" : "تسجيل جمع جديد"}</h1>
+                      <p>{editing ? "حدّث البيانات ثم احفظ التغييرات في الأرشيف." : "أدخل أوزان السيلونات والمدة (ساعات + دقائق) لحساب الفرق وسرعة الطحن."}</p>
+                    </div>
+                    <div className="heading-mark"><Gauge size={24} /></div>
+                  </div>
+                  <div className="form-panel panel">
+                    <MeasurementForm
+                      key={editing?.id ?? "new"}
+                      store={store}
+                      user={user}
+                      editItem={editing ?? undefined}
+                      onSaved={() => { refresh(); setEditing(null); setScreen("archive"); }}
+                      onCancel={editing ? () => setEditing(null) : undefined}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {screen === "archive" && (
+                <div className="page-wrap">
+                  <div className="page-heading">
+                    <div>
+                      <span className="eyebrow">تاريخ التشغيل</span>
+                      <h1>الأرشيف</h1>
+                      <p>جميع نتائج الجمع محفوظة مع الفرق بين الجديد والسابق وسجل المشاهدة.</p>
+                    </div>
+                    {canCreate && (
+                      <button className="primary-btn" onClick={() => go("new")}><Plus size={18} /> جمع جديد</button>
+                    )}
+                  </div>
+                  <ArchiveTable
+                    store={store}
+                    user={user}
+                    onView={onView}
+                    onEdit={item => { setEditing(item); setScreen("new"); }}
+                    onDelete={onDelete}
+                    onNew={() => go("new")}
+                  />
+                </div>
+              )}
+
+              {screen === "users" && user.role === "admin" && (
+                <div className="page-wrap">
+                  <div className="page-heading">
+                    <div>
+                      <span className="eyebrow">إدارة الوصول</span>
+                      <h1>فريق التشغيل</h1>
+                      <p>إضافة المستخدمين، إيقافهم أو إرجاعهم، حذفهم، وتعيين صلاحيات الإدخال أو المشاهدة.</p>
+                    </div>
+                    <div className="heading-mark"><UsersRound size={24} /></div>
+                  </div>
+                  <UsersPanel store={store} user={user} refresh={refresh} />
+                </div>
+              )}
+
+              {screen === "settings" && user.role === "admin" && (
+                <div className="page-wrap">
+                  <div className="page-heading">
+                    <div>
+                      <span className="eyebrow">إعدادات النظام</span>
+                      <h1>تهيئة القياس</h1>
+                      <p>أضف سيلونات جديدة وحدد الحد الأقصى المسموح لكل قراءة.</p>
+                    </div>
+                    <div className="heading-mark"><Settings2 size={24} /></div>
+                  </div>
+                  <SettingsPanel store={store} refresh={refresh} />
+                </div>
+              )}
+            </main>
+
+            <footer className="app-footer">
+              <span>Siloun Meter · سجل الطحن الذكي</span>
+              <span>الحالة: {syncStatus}</span>
+            </footer>
+          </div>
+
+          {viewing && (
+            <DetailModal item={viewing} store={store} user={user} onClose={() => setViewing(null)} />
+          )}
+        </div>
+      );
+    }
+
+    function Home() {
+      const [store, setStore] = useState(() => loadStore());
+      const [syncStatus, setSyncStatus] = useState(cloudSyncStatus);
+
+      useEffect(() => {
+        const unsubStatus = subscribeSyncStatus(setSyncStatus);
+        const unsubCloud = startCloudRealtimeSync((remoteStore) => {
+          setStore(remoteStore);
+        });
+        return () => {
+          unsubStatus();
+          unsubCloud();
         };
-        let currentSession = [];
-        let charts = {};
+      }, []);
 
-        // --- 4. إدارة التبويبات ---
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => {
-                el.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
-                el.classList.add('text-gray-500');
-            });
-            
-            document.getElementById(`view-${tabId}`).classList.add('active');
-            const btn = document.getElementById(`tab-${tabId}`);
-            btn.classList.remove('text-gray-500');
-            btn.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
-        }
+      const activeUser = store.users.find(u => u.id === store.currentUserId && u.active) ?? null;
 
-        // --- 5. المصادقة ---
-        let isLoginMode = true;
-        auth.onAuthStateChanged(user => {
-            if (user) {
-                currentUser = user;
-                document.getElementById('auth-view').classList.add('hidden');
-                document.getElementById('app-view').classList.remove('hidden');
-                document.getElementById('userEmailDisplay').textContent = user.email;
-                initializeApp();
-            } else {
-                currentUser = null;
-                document.getElementById('auth-view').classList.remove('hidden');
-                document.getElementById('app-view').classList.add('hidden');
-            }
-        });
+      if (!activeUser) {
+        return (
+          <LoginScreen
+            store={store}
+            onAuthenticated={() => setStore(loadStore())}
+          />
+        );
+      }
 
-        function toggleAuthMode() {
-            isLoginMode = !isLoginMode;
-            document.querySelector('#auth-view h1').innerHTML = isLoginMode ? 'Molino Cloud <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">AI V6</span>' : 'إنشاء حساب جديد';
-            document.querySelector('#auth-view button').textContent = isLoginMode ? 'دخول آمن' : 'تسجيل حساب';
-            document.querySelector('#auth-view p.cursor-pointer').textContent = isLoginMode ? 'ليس لديك حساب؟ إنشاء حساب جديد' : 'لديك حساب بالفعل؟ دخول';
-        }
+      return (
+        <AppShell
+          store={store}
+          user={activeUser}
+          syncStatus={syncStatus}
+          onRefresh={(nextStore) => setStore(nextStore)}
+          onLogout={() => {
+            const fresh = loadStore();
+            logout(fresh);
+            setStore(loadStore());
+          }}
+        />
+      );
+    }
 
-        document.getElementById('authForm').addEventListener('submit', e => {
-            e.preventDefault();
-            const email = document.getElementById('emailInput').value;
-            const pass = document.getElementById('passwordInput').value;
-            const msg = document.getElementById('authMessage');
-            
-            msg.textContent = 'جاري الاتصال...';
-            msg.className = 'p-2 rounded text-sm font-bold bg-blue-50 text-blue-600 block';
-
-            const promise = isLoginMode ? auth.signInWithEmailAndPassword(email, pass) : auth.createUserWithEmailAndPassword(email, pass);
-            
-            promise.catch(err => {
-                msg.textContent = err.message;
-                msg.className = 'p-2 rounded text-sm font-bold bg-red-50 text-red-600 block';
-            });
-        });
-
-        function logout() { auth.signOut(); }
-
-        // --- 6. منطق التطبيق (Dashboard) ---
-        async function initializeApp() {
-            await loadSettings();
-            await loadSession();
-            updateUI();
-            updateDateTime();
-            
-            // تحديث حالة المسؤول في واجهة الإعدادات
-            const isAdmin = currentUser.email === ADMIN_EMAIL;
-            document.getElementById('admin-warning').classList.toggle('hidden', isAdmin);
-            document.getElementById('saveSettingsBtn').disabled = !isAdmin;
-            if(!isAdmin) document.getElementById('saveSettingsBtn').classList.add('opacity-50', 'cursor-not-allowed');
-        }
-
-        function loadSettings() {
-            return db.ref('molino_app_data/settings').once('value').then(snap => {
-                if(snap.val()) appSettings = { ...appSettings, ...snap.val() };
-                renderSiloSettingsInputs();
-                renderGauges();
-                updateSiloSelect();
-            });
-        }
-
-        function loadSession() {
-            return db.ref(`molino_app_data/sessions/${currentUser.uid}`).once('value').then(snap => {
-                const data = snap.val();
-                currentSession = data ? Object.values(data) : [];
-                renderRecords();
-            });
-        }
-
-        function updateUI() {
-            // تحديث العدادات (Gauges)
-            appSettings.SILOS.forEach(silo => {
-                const recs = currentSession.filter(r => r.silo === silo.name).sort((a,b) => a.ts - b.ts);
-                const lastWeight = recs.length ? parseFloat(recs[recs.length-1].weight) : 0;
-                updateGauge(silo.id, lastWeight, silo.rated, silo.max);
-            });
-            document.getElementById('session-counter').textContent = `${currentSession.length} قراءات`;
-        }
-
-        function renderGauges() {
-            const container = document.getElementById('gauges-container');
-            container.innerHTML = appSettings.SILOS.map(s => `
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-                    <div class="flex justify-between mb-2">
-                        <span class="font-bold text-sm text-slate-700">${s.name}</span>
-                        <span class="font-mono font-bold text-blue-600" id="val-${s.id}">0.00 T</span>
-                    </div>
-                    <div class="h-4 bg-slate-100 rounded-full overflow-hidden flex relative">
-                        <div id="bar-norm-${s.id}" class="h-full bg-green-500 gauge-bar" style="width: 0%"></div>
-                        <div id="bar-ext-${s.id}" class="h-full bg-red-500 gauge-bar" style="width: 0%"></div>
-                    </div>
-                    <div class="flex justify-between text-xs text-gray-400 mt-1">
-                        <span>0</span>
-                        <span>Rated: ${s.rated}</span>
-                        <span>Max: ${s.max}</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function updateGauge(id, val, rated, max) {
-            document.getElementById(`val-${id}`).textContent = val.toFixed(2) + ' T';
-            const normBar = document.getElementById(`bar-norm-${id}`);
-            const extBar = document.getElementById(`bar-ext-${id}`);
-            
-            if (val <= rated) {
-                normBar.style.width = `${(val/rated)*100}%`;
-                extBar.style.width = '0%';
-                normBar.classList.remove('bg-yellow-500', 'bg-green-500');
-                normBar.classList.add(val > rated * 0.9 ? 'bg-yellow-500' : 'bg-green-500');
-            } else {
-                normBar.style.width = '100%';
-                normBar.className = 'h-full bg-yellow-500 gauge-bar';
-                const extPerc = ((val - rated) / (max - rated)) * 100;
-                extBar.style.width = `${Math.min(extPerc, 100)}%`;
-                if(val >= max) extBar.classList.add('blinking');
-                else extBar.classList.remove('blinking');
-            }
-        }
-
-        // --- 7. إدخال البيانات ---
-        document.getElementById('entryForm').addEventListener('submit', async e => {
-            e.preventDefault();
-            const siloName = document.getElementById('silounSelect').value;
-            const weight = parseFloat(document.getElementById('weightInput').value);
-            const dateVal = document.getElementById('dateTimeInput').value;
-            
-            // حساب الفرق
-            const prevRecs = currentSession.filter(r => r.silo === siloName).sort((a,b) => a.ts - b.ts);
-            const prevW = prevRecs.length ? parseFloat(prevRecs[prevRecs.length-1].weight) : 0;
-            const diff = prevRecs.length ? (weight - prevW).toFixed(2) : 'بداية';
-
-            const record = {
-                id: Date.now(),
-                ts: new Date(dateVal).getTime(),
-                dateStr: dateVal,
-                silo: siloName,
-                weight: weight,
-                diff: diff
-            };
-
-            currentSession.push(record);
-            await db.ref(`molino_app_data/sessions/${currentUser.uid}/${record.id}`).set(record);
-            
-            updateUI();
-            renderRecords();
-            document.getElementById('weightInput').value = '';
-            updateDateTime();
-        });
-
-        function renderRecords() {
-            const tbody = document.getElementById('recordsBody');
-            tbody.innerHTML = [...currentSession].sort((a,b) => b.ts - a.ts).map(r => `
-                <tr class="hover:bg-slate-50 transition">
-                    <td class="p-3 text-gray-500">${new Date(r.dateStr).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}</td>
-                    <td class="p-3 font-bold">${r.silo}</td>
-                    <td class="p-3">${r.weight}</td>
-                    <td class="p-3 ${parseFloat(r.diff) > 0 ? 'text-green-600' : parseFloat(r.diff) < 0 ? 'text-red-500' : 'text-gray-400'}">${r.diff}</td>
-                    <td class="p-3"><button onclick="deleteRec(${r.id})" class="text-red-400 hover:text-red-600"><i class="fa-solid fa-trash"></i></button></td>
-                </tr>
-            `).join('');
-        }
-
-        async function deleteRec(id) {
-            if(!confirm('حذف؟')) return;
-            currentSession = currentSession.filter(r => r.id !== id);
-            await db.ref(`molino_app_data/sessions/${currentUser.uid}/${id}`).remove();
-            updateUI();
-            renderRecords();
-        }
-
-        // --- 8. Gemini AI (التحليل الذكي) ---
-        async function callGemini(prompt, isJson = false) {
-            // تنفيذ Exponential Backoff للتعامل مع أخطاء 429
-            for (let i = 0; i < 3; i++) {
-                try {
-                    const res = await fetch(GEMINI_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                    });
-                    
-                    if (res.status === 429) throw new Error('Too Many Requests');
-                    if (!res.ok) throw new Error('API Error');
-
-                    const data = await res.json();
-                    return data.candidates[0].content.parts[0].text;
-                } catch (e) {
-                    if (i === 2) throw e;
-                    await new Promise(r => setTimeout(r, 1000 * Math.pow(2, i)));
-                }
-            }
-        }
-
-        async function analyzeCurrentSession() {
-            const btn = document.getElementById('analyzeBtn');
-            const resultDiv = document.getElementById('ai-analysis-result');
-            
-            if(currentSession.length < 2) {
-                alert("يرجى إدخال قراءتين على الأقل للتحليل.");
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerHTML = '<span class="loader border-indigo-600 border-t-transparent w-4 h-4 ml-2"></span> جاري التحليل...';
-            resultDiv.classList.remove('hidden');
-            resultDiv.innerHTML = "يقوم Gemini بقراءة بياناتك الآن...";
-
-            // تجهيز البيانات للنص
-            const dataSummary = currentSession.map(r => `${r.silo}: ${r.weight}T at ${r.dateStr.split('T')[1]}`).join('\n');
-            const prompt = `
-            Act as an industrial efficiency expert. Analyze this silo production data in ARABIC language.
-            Data:
-            ${dataSummary}
-            
-            Required Output:
-            1. Calculate estimated speed (Tons/Hour) if possible.
-            2. Give 2 strengths (نقاط قوة).
-            3. Give 2 warnings or suggestions (تنبيهات).
-            Keep it professional and concise.
-            `;
-
-            try {
-                const response = await callGemini(prompt);
-                // تنسيق الرد ليظهر بشكل جميل
-                const formatted = response.replace(/\*\*(.*?)\*\*/g, '<strong class="text-yellow-300">$1</strong>')
-                                          .replace(/\n/g, '<br>');
-                resultDiv.innerHTML = formatted;
-            } catch (err) {
-                resultDiv.innerHTML = `<span class="text-red-300">حدث خطأ في الاتصال: ${err.message}</span>`;
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> تحليل الجلسة الآن';
-            }
-        }
-
-        async function handleChat() {
-            const input = document.getElementById('chatInput');
-            const history = document.getElementById('chatHistory');
-            const loader = document.getElementById('chat-loader');
-            const txt = input.value.trim();
-            if(!txt) return;
-
-            // إضافة رسالة المستخدم
-            history.innerHTML += `
-                <div class="flex justify-end animate-fadeIn">
-                    <div class="bg-blue-600 text-white p-3 rounded-2xl rounded-tl-none shadow-md max-w-[85%] text-sm">${txt}</div>
-                </div>
-            `;
-            input.value = '';
-            history.scrollTop = history.scrollHeight;
-            loader.classList.remove('hidden');
-
-            try {
-                const response = await callGemini("User asking in Arabic: " + txt);
-                const formatted = response.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-                
-                history.innerHTML += `
-                    <div class="flex justify-start animate-fadeIn">
-                        <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] text-sm leading-relaxed">
-                            <i class="fa-solid fa-robot text-blue-500 ml-1"></i> ${formatted}
-                        </div>
-                    </div>
-                `;
-            } catch (err) {
-                history.innerHTML += `<div class="text-center text-xs text-red-400 my-2">فشل الاتصال بالمساعد</div>`;
-            } finally {
-                loader.classList.add('hidden');
-                history.scrollTop = history.scrollHeight;
-            }
-        }
-
-        // --- 9. الوظائف المساعدة والإعدادات ---
-        function updateSiloSelect() {
-            const sel = document.getElementById('silounSelect');
-            sel.innerHTML = appSettings.SILOS.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
-        }
-
-        function renderSiloSettingsInputs() {
-            document.getElementById('siloSettingsContainer').innerHTML = appSettings.SILOS.map((s, i) => `
-                <div class="grid grid-cols-3 gap-2 items-center bg-slate-50 p-2 rounded">
-                    <input type="text" value="${s.name}" id="set-name-${i}" class="p-1 border rounded w-full text-xs" ${currentUser.email !== ADMIN_EMAIL ? 'disabled' : ''}>
-                    <input type="number" value="${s.rated}" id="set-rated-${i}" class="p-1 border rounded w-full text-xs" ${currentUser.email !== ADMIN_EMAIL ? 'disabled' : ''}>
-                    <input type="number" value="${s.max}" id="set-max-${i}" class="p-1 border rounded w-full text-xs" ${currentUser.email !== ADMIN_EMAIL ? 'disabled' : ''}>
-                </div>
-            `).join('');
-        }
-
-        function updateDateTime() {
-            const now = new Date();
-            const offset = now.getTimezoneOffset() * 60000;
-            document.getElementById('dateTimeInput').value = new Date(now.getTime() - offset).toISOString().slice(0, 16);
-        }
-
-        async function endWork() {
-            if(!currentSession.length) return alert('لا يوجد بيانات');
-            if(!confirm('حفظ للأرشيف؟')) return;
-
-            const summary = {
-                date: new Date().toISOString(),
-                total: currentSession.reduce((acc, curr) => acc + (parseFloat(curr.diff) > 0 ? parseFloat(curr.diff) : 0), 0),
-                count: currentSession.length,
-                records: currentSession
-            };
-
-            await db.ref(`molino_app_data/history/${currentUser.uid}/${Date.now()}`).set(summary);
-            await db.ref(`molino_app_data/sessions/${currentUser.uid}`).remove();
-            
-            alert('تم الحفظ بنجاح!');
-            location.reload();
-        }
-
-        function loadUserHistory() {
-            const tbody = document.getElementById('historyBody');
-            tbody.innerHTML = '<tr><td colspan="4" class="text-center p-4">جاري التحميل...</td></tr>';
-            
-            db.ref(`molino_app_data/history/${currentUser.uid}`).limitToLast(10).once('value').then(snap => {
-                tbody.innerHTML = '';
-                if(!snap.val()) { tbody.innerHTML = '<tr><td colspan="4" class="text-center p-4">لا يوجد أرشيف</td></tr>'; return; }
-                
-                Object.values(snap.val()).reverse().forEach(h => {
-                    tbody.innerHTML += `
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3">${new Date(h.date).toLocaleDateString('en-GB')}</td>
-                            <td class="p-3 font-bold text-green-600">${h.total.toFixed(2)}</td>
-                            <td class="p-3">-</td>
-                            <td class="p-3 text-xs text-gray-400">${h.count} قراءة</td>
-                        </tr>
-                    `;
-                });
-            });
-        }
-
-        // --- رسوم بيانية بسيطة ---
-        function showCharts() {
-            document.getElementById('chartsModal').classList.remove('hidden');
-            if(charts.w) charts.w.destroy();
-            if(charts.d) charts.d.destroy();
-
-            const ctxW = document.getElementById('chartWeights').getContext('2d');
-            charts.w = new Chart(ctxW, {
-                type: 'bar',
-                data: {
-                    labels: appSettings.SILOS.map(s=>s.name),
-                    datasets: [{ label: 'الوزن الحالي', data: appSettings.SILOS.map(s => {
-                        const recs = currentSession.filter(r => r.silo === s.name);
-                        return recs.length ? parseFloat(recs[recs.length-1].weight) : 0;
-                    }), backgroundColor: '#3b82f6' }]
-                }
-            });
-
-            const ctxD = document.getElementById('chartDiff').getContext('2d');
-            const recs = [...currentSession].sort((a,b)=>a.ts-b.ts);
-            charts.d = new Chart(ctxD, {
-                type: 'line',
-                data: {
-                    labels: recs.map(r => r.dateStr.split('T')[1]),
-                    datasets: [{ label: 'الفروقات', data: recs.map(r=>parseFloat(r.diff)||0), borderColor: '#10b981', tension: 0.3 }]
-                }
-            });
-        }
-
-    </script>
+    const rootEl = document.getElementById("root");
+    if (window.React && window.ReactDOM && rootEl) {
+      const root = ReactDOM.createRoot(rootEl);
+      root.render(<Home />);
+    } else if (rootEl) {
+      rootEl.innerHTML = `<div style="padding:24px;font-family:sans-serif;text-align:center;">تعذر تحميل مكتبات التشغيل (تأكد من الاتصال بالإنترنت لتحميل React و Babel).</div>`;
+    }
+  </script>
 </body>
 </html>
-
-
