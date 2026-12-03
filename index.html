@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
   <meta name="theme-color" content="#122332" />
-  <meta name="description" content="Siloun Meter — سجل الطحن الذكي وإدارة قياسات السيلونات." />
+  <meta name="description" content="Siloun Meter — سجل الطحن الذكي وإدارة قياسات السيلونات وتفريغ الشركات." />
   <title>Siloun Meter — سجل الطحن</title>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -94,10 +94,31 @@ input, select { outline: none; }
 .app-shell { min-height: 100vh; display: flex; background: var(--paper); }.sidebar { width: 236px; flex: 0 0 236px; background: #fff; border-left: 1px solid var(--line); padding: 25px 15px 16px; display: flex; flex-direction: column; min-height: 100vh; }.sidebar-top { padding: 0 10px 34px; color: var(--navy); }.sidebar-top .brand-mark small { color: var(--muted); }.mobile-close { display: none; }.side-section-label { color: #9eaaae; font-size: 10px; font-weight: 800; padding: 0 14px 10px; letter-spacing: .06em; }nav { display: flex; flex-direction: column; gap: 4px; }nav button { display: flex; align-items: center; gap: 11px; color: #71808b; background: transparent; min-height: 44px; border-radius: 9px; padding: 0 13px; text-align: right; font-size: 12px; font-weight: 700; transition: .18s ease; }nav button:hover { color: var(--navy); background: #f6f8f6; }nav button.active { background: #fdf0e3; color: var(--orange-dark); }nav button b { margin-right: auto; min-width: 21px; height: 20px; border-radius: 99px; background: #edf1ef; color: #849096; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 6px; }nav button b.alert-badge { background: var(--orange); color: #fff; }.side-bottom { margin-top: auto; }.side-tip { background: var(--navy); border-radius: 12px; padding: 14px; color: #fff; margin: 0 2px 17px; }.side-tip svg { color: var(--orange); margin-bottom: 9px; }.side-tip strong { font-size: 11px; display: block; }.side-tip p { color: #9db0b8; font-size: 10px; line-height: 1.7; margin: 5px 0 0; }.profile-mini { border-top: 1px solid var(--line); padding: 16px 2px 0; display: flex; align-items: center; gap: 9px; }.profile-mini > div:nth-child(2) { min-width: 0; flex: 1; }.profile-mini strong, .profile-mini small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.profile-mini strong { color: var(--navy); font-size: 11px; }.profile-mini small { color: #9ca7aa; font-size: 9px; margin-top: 3px; }.avatar { width: 32px; height: 32px; background: #fbe8d1; color: var(--orange-dark); display: inline-flex; justify-content: center; align-items: center; border-radius: 9px; font-weight: 900; font-size: 13px; flex: 0 0 auto; }.avatar.tiny { width: 25px; height: 25px; border-radius: 50%; font-size: 10px; }.main-area { flex: 1; min-width: 0; }.topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; border-bottom: 1px solid rgba(216,224,223,.7); background: rgba(246,248,246,.72); }.breadcrumb { display: flex; align-items: center; gap: 8px; color: #9aa6a9; font-size: 11px; }.breadcrumb strong { color: var(--navy); font-size: 12px; }.top-actions { display: flex; align-items: center; gap: 12px; }.live-status { display: flex; align-items: center; gap: 7px; color: #7b8b8f; font-size: 10px; }.live-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); animation: pulse 2s infinite; }.notification-dot { position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; background: var(--orange); border-radius: 50%; }.mobile-menu { display: none; }.content { max-width: 1360px; padding: 38px 42px 24px; margin: 0 auto; }.content h1, .content h2, .content h3, .content p { margin-top: 0; }.welcome-bar, .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 27px; }.welcome-bar h1, .page-heading h1 { font-size: clamp(25px, 3vw, 34px); color: var(--navy); letter-spacing: -.06em; margin: 9px 0 5px; }.welcome-bar p, .page-heading p { margin: 0; color: var(--muted); font-size: 12px; }.wave { color: var(--orange); font-size: 25px; vertical-align: 3px; }.heading-mark { width: 49px; height: 49px; border-radius: 13px; background: #e8f3f1; color: var(--teal); display: flex; align-items: center; justify-content: center; }.page-wrap { animation: rise .35s ease both; }
 
 /* Dashboard */
-.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }.stat-card { min-height: 158px; border-radius: 14px; padding: 21px 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }.stat-card:after { content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%; left: -35px; bottom: -47px; border: 1px solid currentColor; opacity: .1; box-shadow: 0 0 0 14px currentColor; }.stat-card.orange { color: #fff; background: var(--orange); }.stat-card.navy { color: #fff; background: var(--navy); }.stat-card.teal { color: #fff; background: var(--teal); }.stat-card.cream { color: var(--navy); background: var(--cream); }.stat-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }.stat-top > span { font-size: 13px; opacity: .92; font-weight: 800; }.stat-icon { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }.cream .stat-icon { background: rgba(255,255,255,.65); color: var(--orange-dark); }.stat-value { position: relative; z-index: 1; direction: ltr; text-align: right; font-weight: 800; font-size: 34px; letter-spacing: -.055em; margin-top: 16px; }.stat-value small { font-size: 13px; letter-spacing: 0; font-weight: 700; }.stat-trend { position: relative; z-index: 1; font-size: 12px; opacity: .9; margin-top: 8px; font-weight: 700; }.recent-panel { min-height: 320px; padding: 22px; }.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; }.panel-head.compact { padding-bottom: 15px; }.panel-head h2 { color: var(--navy); font-size: 19px; letter-spacing: -.045em; margin: 6px 0 3px; }.panel-head p { color: var(--muted); font-size: 11px; margin: 0; }.archive-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid #edf1ef; min-width: 0; }.row-date { width: 40px; height: 44px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--orange-dark); flex: 0 0 auto; }.row-date span { font-size: 17px; font-weight: 800; line-height: 1; }.row-date small { font-size: 9px; margin-top: 3px; color: var(--muted); }.row-main { min-width: 0; flex: 1; }.row-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }.row-title strong { color: var(--navy); font-size: 16px; direction: ltr; }.row-title strong small { font-size: 9px; color: var(--muted); font-weight: 500; }.status-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--teal); background: var(--teal-soft); border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 700; }.diff-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--orange-dark); background: #fff1e3; border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 800; direction: ltr; }.row-meta { display: flex; gap: 13px; color: #9aa5a8; font-size: 10px; margin-top: 7px; flex-wrap: wrap; }.row-meta span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }.row-metric { width: 135px; flex: 0 0 auto; border-right: 1px solid var(--line); padding-right: 15px; }.row-metric span, .row-metric small, .row-views small { display: block; color: #9aa5a8; font-size: 9px; }.row-metric strong { display: block; color: var(--orange-dark); font-size: 13px; margin: 3px 0; direction: ltr; text-align: right; }.row-views { width: 47px; text-align: center; flex: 0 0 auto; color: #9ba9ac; }.row-views svg { vertical-align: -3px; }.row-views strong { font-size: 12px; display: inline-block; color: var(--navy); margin-right: 4px; }.row-actions { display: flex; gap: 1px; margin-right: auto; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+.stats-grid.three { grid-template-columns: repeat(3, 1fr); }
+.stat-card { min-height: 158px; border-radius: 14px; padding: 21px 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }.stat-card:after { content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%; left: -35px; bottom: -47px; border: 1px solid currentColor; opacity: .1; box-shadow: 0 0 0 14px currentColor; }.stat-card.orange { color: #fff; background: var(--orange); }.stat-card.navy { color: #fff; background: var(--navy); }.stat-card.teal { color: #fff; background: var(--teal); }.stat-card.cream { color: var(--navy); background: var(--cream); }.stat-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }.stat-top > span { font-size: 13px; opacity: .92; font-weight: 800; }.stat-icon { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }.cream .stat-icon { background: rgba(255,255,255,.65); color: var(--orange-dark); }.stat-value { position: relative; z-index: 1; direction: ltr; text-align: right; font-weight: 800; font-size: 34px; letter-spacing: -.055em; margin-top: 16px; }.stat-value small { font-size: 13px; letter-spacing: 0; font-weight: 700; }.stat-trend { position: relative; z-index: 1; font-size: 12px; opacity: .9; margin-top: 8px; font-weight: 700; }.recent-panel { min-height: 320px; padding: 22px; }.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; }.panel-head.compact { padding-bottom: 15px; }.panel-head h2 { color: var(--navy); font-size: 19px; letter-spacing: -.045em; margin: 6px 0 3px; }.panel-head p { color: var(--muted); font-size: 11px; margin: 0; }.archive-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid #edf1ef; min-width: 0; }.row-date { width: 40px; height: 44px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--orange-dark); flex: 0 0 auto; }.row-date span { font-size: 17px; font-weight: 800; line-height: 1; }.row-date small { font-size: 9px; margin-top: 3px; color: var(--muted); }.row-main { min-width: 0; flex: 1; }.row-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }.row-title strong { color: var(--navy); font-size: 16px; direction: ltr; }.row-title strong small { font-size: 9px; color: var(--muted); font-weight: 500; }.status-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--teal); background: var(--teal-soft); border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 700; }.diff-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--orange-dark); background: #fff1e3; border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 800; direction: ltr; }.dispatch-chip { display: inline-flex; gap: 4px; align-items: center; color: #0f766e; background: #e6f6f3; border: 1px solid #bfe6de; border-radius: 99px; padding: 3px 8px; font-size: 10px; font-weight: 800; }.row-meta { display: flex; gap: 13px; color: #9aa5a8; font-size: 10px; margin-top: 7px; flex-wrap: wrap; }.row-meta span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }.row-metric { width: 145px; flex: 0 0 auto; border-right: 1px solid var(--line); padding-right: 15px; }.row-metric span, .row-metric small, .row-views small { display: block; color: #9aa5a8; font-size: 9px; }.row-metric strong { display: block; color: var(--orange-dark); font-size: 13px; margin: 3px 0; direction: ltr; text-align: right; }.row-views { width: 47px; text-align: center; flex: 0 0 auto; color: #9ba9ac; }.row-views svg { vertical-align: -3px; }.row-views strong { font-size: 12px; display: inline-block; color: var(--navy); margin-right: 4px; }.row-actions { display: flex; gap: 1px; margin-right: auto; }
 
-/* Form */
+/* Form & Dispatch Box */
 .form-panel { padding: 28px; }.measurement-form { max-width: 940px; margin: 0 auto; }.form-section-heading { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 13px; margin-bottom: 18px; color: var(--orange-dark); }.form-section-heading > div:first-child { display: flex; align-items: flex-start; gap: 11px; }.form-section-heading h3 { color: var(--navy); font-size: 15px; margin: 0 0 4px; }.form-section-heading p { color: var(--muted); font-size: 10px; margin: 0; }.step-no { width: 27px; height: 27px; border-radius: 7px; background: #fff1e3; color: var(--orange-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; direction: ltr; }.form-grid { display: grid; gap: 17px; }.form-grid.two { grid-template-columns: repeat(2, 1fr); }.silos-heading { margin-top: 29px; }.silo-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }.input-with-unit { position: relative; display: flex; align-items: center; }.input-with-unit input { width: 100%; padding-left: 48px !important; }.input-with-unit > span:last-child { position: absolute; left: 11px; color: #97a3a6; font-size: 10px; pointer-events: none; }.silo-input { position: relative; }.silo-input input { padding-right: 39px !important; padding-left: 36px !important; direction: ltr; text-align: right; }.silo-input > span:last-child { right: 11px; left: auto; }.silo-index { position: absolute; left: 11px; color: var(--orange); font-size: 10px; font-weight: 900; direction: ltr; }.hours-row { align-items: end; }.duration-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.formula-note { min-height: 44px; background: #f5f8f6; border: 1px dashed #cfdbd8; display: flex; align-items: center; gap: 9px; padding: 10px 13px; color: #7d9291; border-radius: 8px; font-size: 10px; line-height: 1.5; }.formula-note svg { color: var(--teal); flex: 0 0 auto; }.live-result { background: var(--navy); color: #fff; border-radius: 13px; padding: 17px 20px 18px; margin-top: 27px; }.live-result-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }.live-result-title span { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 11px; }.live-result-title span svg { color: #67d5c0; }.live-result-title small { color: #8199a1; font-size: 9px; }.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }.result-grid > div { position: relative; border-left: 1px solid rgba(255,255,255,.13); padding-left: 15px; }.result-grid > div:last-child { border: 0; }.result-grid span { display: block; color: #93a8ae; font-size: 10px; margin-bottom: 7px; }.result-grid strong { direction: ltr; display: block; font-size: 23px; letter-spacing: -.04em; }.result-grid strong small { color: #9caeb3; font-size: 9px; font-weight: 600; letter-spacing: 0; }.result-grid .positive strong { color: #68d7bd; }.result-grid .negative strong { color: #ff827c; }.result-grid > div > svg { position: absolute; left: 15px; top: 28px; color: #66d3bd; }.form-actions { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 23px; }
+
+/* Dispatch Section inside Form */
+.dispatch-card { background: #f3faf8; border: 1px solid #cce8e1; border-radius: 12px; padding: 16px; margin-top: 24px; }
+.dispatch-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dispatch-title { display: flex; align-items: center; gap: 10px; }
+.dispatch-title-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dispatch-title strong { display: block; color: var(--navy); font-size: 13px; }
+.dispatch-title small { display: block; color: #56736e; font-size: 11px; margin-top: 2px; }
+.dispatch-switch { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #cde4de; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--navy); cursor: pointer; }
+.dispatch-switch.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.dispatch-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; padding-top: 14px; border-top: 1px dashed #bfe0d8; }
+.dispatch-item-row { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr auto; gap: 10px; align-items: center; background: #fff; padding: 10px; border-radius: 9px; border: 1px solid #d9ece7; }
+.dispatch-item-row select, .dispatch-item-row input { height: 38px; border: 1px solid var(--line); border-radius: 7px; padding: 0 10px; font-size: 12px; background: #fbfcfb; width: 100%; }
+.dispatch-quick-add { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.dispatch-quick-add input { height: 36px; border: 1px solid #cde4de; border-radius: 8px; padding: 0 10px; font-size: 12px; background: #fff; min-width: 180px; }
+.btn-mini-teal { height: 36px; padding: 0 12px; border-radius: 8px; background: var(--teal); color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+.btn-mini-teal:hover { background: #198a7b; }
+.btn-mini-outline { height: 36px; padding: 0 12px; border-radius: 8px; background: #fff; color: var(--navy); border: 1px solid #cde4de; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+.btn-mini-outline:hover { border-color: var(--teal); color: var(--teal); }
 
 /* Archive and admin */
 .archive-panel { padding: 22px; }.search-box { width: min(280px, 45%); height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: #9aa7aa; background: #fbfcfb; }.search-box input { height: 36px; padding: 0; border: 0; background: transparent; width: 100%; }.search-box input:focus { box-shadow: none; }.archive-list .archive-row:first-child { border-top: 0; }.archive-list .archive-row { padding: 15px 0; }.empty-state { text-align: center; padding: 48px 15px; }.empty-icon { width: 49px; height: 49px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: auto; background: #edf5f2; color: var(--teal); }.empty-state h3 { color: var(--navy); font-size: 16px; margin: 15px 0 5px; }.empty-state p { color: var(--muted); font-size: 11px; margin: 0 auto 17px; }.admin-panel { padding: 24px; }.admin-badge { display: inline-flex; align-items: center; gap: 6px; background: #e8f6f3; color: var(--teal); border-radius: 99px; padding: 8px 11px; font-size: 11px; font-weight: 800; }.invite-strip { display: flex; align-items: center; gap: 10px; background: #f7f9f8; padding: 12px; border-radius: 10px; margin-bottom: 17px; flex-wrap: wrap; }.invite-strip > svg { color: var(--orange); }.invite-strip div { display: flex; flex-direction: column; flex: 1; min-width: 170px; }.invite-strip strong { color: var(--navy); font-size: 11px; }.invite-strip small { color: var(--muted); font-size: 9px; margin-top: 2px; }.invite-strip input { width: 145px; height: 37px; background: #fff; font-size: 12px; }.invite-strip select { height: 37px; background: #fff; font-size: 11px; padding: 0 10px; }.invite-strip .secondary-btn { min-height: 37px; padding: 0 13px; font-size: 11px; }.success-note { display: flex; align-items: center; gap: 7px; color: var(--teal); font-size: 11px; margin: -5px 0 15px; }
@@ -118,18 +139,89 @@ input, select { outline: none; }
 .btn-reject { height: 34px; padding: 0 11px; border-radius: 8px; background: #fff0ef; color: var(--red); border: 1px solid #f4d5d0; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
 .btn-reject:hover { background: var(--red); color: #fff; }
 
-.users-table { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }.table-head, .user-row { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr .85fr 50px; align-items: center; gap: 12px; padding: 12px 15px; }.table-head { background: #f6f8f7; color: #94a0a3; font-size: 10px; font-weight: 800; }.user-row { border-top: 1px solid var(--line); min-height: 68px; }.user-row.inactive { opacity: .62; background: #fafbfb; }.user-cell { display: flex; align-items: center; gap: 9px; }.user-cell strong, .user-cell small { display: block; }.user-cell strong { color: var(--navy); font-size: 12px; }.user-cell small { color: #9aa7a9; font-size: 10px; direction: ltr; text-align: right; margin-top: 3px; }.role-pill { display: inline-flex; border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; }.role-pill.admin { background: #fff0df; color: var(--orange-dark); }.role-pill.editor { background: #eff5f3; color: var(--teal); }.role-pill.viewer { background: #eef2f6; color: #5b6f82; }.role-select { height: 32px; padding: 0 8px; font-size: 11px; background: #fff; }
+.users-table { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.table-head, .user-row { display: grid; grid-template-columns: 1.2fr .95fr 1.35fr 1.2fr .75fr 46px; align-items: center; gap: 10px; padding: 12px 15px; }
+.table-head { background: #f6f8f7; color: #94a0a3; font-size: 10px; font-weight: 800; }
+.user-row { border-top: 1px solid var(--line); min-height: 72px; }
+.user-row.inactive { opacity: .62; background: #fafbfb; }
+.user-cell { display: flex; align-items: center; gap: 9px; }
+.user-cell strong, .user-cell small { display: block; }
+.user-cell strong { color: var(--navy); font-size: 12px; }
+.user-cell small { color: #9aa7a9; font-size: 10px; direction: ltr; text-align: right; margin-top: 3px; }
+.role-pill { display: inline-flex; border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; }
+.role-pill.admin { background: #fff0df; color: var(--orange-dark); }
+.role-pill.editor { background: #eff5f3; color: var(--teal); }
+.role-pill.viewer { background: #eef2f6; color: #5b6f82; }
+.role-select { height: 32px; padding: 0 8px; font-size: 11px; background: #fff; }
+.perm-stack { display: flex; flex-direction: column; gap: 6px; }
+.perm-item { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; color: var(--ink); font-weight: 700; cursor: pointer; }
+.perm-item input { accent-color: var(--teal); width: 14px; height: 14px; cursor: pointer; }
 .activity-cell { display: flex; flex-direction: column; gap: 3px; }
 .activity-action { color: var(--navy); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
 .activity-action i { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex: 0 0 auto; }
 .activity-time { color: #8c9b9f; font-size: 10px; }
-.table-muted { color: #8c9b9f; font-size: 10px; }.toggle { width: 30px; height: 18px; background: #dbe3e3; border-radius: 99px; padding: 2px; vertical-align: middle; }.toggle i { display: block; width: 14px; height: 14px; background: #fff; border-radius: 50%; transition: .18s ease; }.toggle.on { background: var(--teal); }.toggle.on i { transform: translateX(-12px); }.toggle-label { color: #8f9da0; font-size: 9px; margin-right: 5px; }.user-actions { text-align: left; display: flex; justify-content: flex-end; gap: 4px; }.settings-stack { display: flex; flex-direction: column; gap: 16px; }.silos-settings { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }.setting-row { min-height: 69px; display: flex; align-items: center; gap: 11px; padding: 10px 15px; border-top: 1px solid var(--line); }.setting-row:first-child { border-top: 0; }.silo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px #fff2e5; margin: 0 3px 0 6px; }.setting-name { flex: 1; }.setting-name strong, .setting-name small { display: block; }.setting-name strong { font-size: 12px; color: var(--navy); }.setting-name small { color: var(--muted); font-size: 9px; margin-top: 3px; }.inline-number { display: flex; align-items: center; gap: 7px; color: #94a0a3; font-size: 10px; }.inline-number input { height: 34px; width: 90px; text-align: right; direction: ltr; }.inline-number em { font-size: 9px; color: #8c9a9e; font-style: normal; }.add-silo { display: flex; align-items: center; gap: 9px; background: #f7f9f8; padding: 13px; margin-top: 13px; border-radius: 9px; }.add-silo > input { flex: 1; height: 38px; background: #fff; }.add-silo .input-with-unit { width: 140px; }.add-silo .input-with-unit input { height: 38px; background: #fff; }.add-silo .secondary-btn { min-height: 38px; padding: 0 12px; font-size: 11px; white-space: nowrap; }.settings-info { padding: 19px 21px; display: flex; align-items: flex-start; gap: 13px; }.info-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--teal); background: var(--teal-soft); flex: 0 0 auto; }.settings-info h3 { color: var(--navy); font-size: 13px; margin: 1px 0 6px; }.settings-info p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 0; }
+.table-muted { color: #8c9b9f; font-size: 10px; }
+.toggle { width: 32px; height: 19px; background: #dbe3e3; border-radius: 99px; padding: 2px; vertical-align: middle; flex-shrink: 0; }
+.toggle i { display: block; width: 15px; height: 15px; background: #fff; border-radius: 50%; transition: .18s ease; }
+.toggle.on { background: var(--teal); }
+.toggle.on i { transform: translateX(-13px); }
+.toggle-label { color: #8f9da0; font-size: 9px; margin-right: 5px; }
+.user-actions { text-align: left; display: flex; justify-content: flex-end; gap: 4px; }
+
+/* Settings & Companies */
+.settings-stack { display: flex; flex-direction: column; gap: 16px; }
+.silos-settings { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.setting-row { min-height: 66px; display: flex; align-items: center; gap: 11px; padding: 10px 15px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.setting-row:first-child { border-top: 0; }
+.silo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px #fff2e5; margin: 0 3px 0 6px; }
+.silo-dot.teal { background: var(--teal); box-shadow: 0 0 0 5px var(--teal-soft); }
+.setting-name { flex: 1; min-width: 140px; }
+.setting-name strong, .setting-name small { display: block; }
+.setting-name strong { font-size: 12px; color: var(--navy); }
+.setting-name small { color: var(--muted); font-size: 9px; margin-top: 3px; }
+.inline-number { display: flex; align-items: center; gap: 7px; color: #94a0a3; font-size: 10px; }
+.inline-number input { height: 34px; width: 90px; text-align: right; direction: ltr; }
+.inline-number em { font-size: 9px; color: #8c9a9e; font-style: normal; }
+.add-silo { display: flex; align-items: center; gap: 9px; background: #f7f9f8; padding: 13px; margin-top: 13px; border-radius: 9px; }
+.add-silo > input { flex: 1; height: 38px; background: #fff; }
+.add-silo .input-with-unit { width: 140px; }
+.add-silo .input-with-unit input { height: 38px; background: #fff; }
+.add-silo .secondary-btn { min-height: 38px; padding: 0 12px; font-size: 11px; white-space: nowrap; }
+.settings-info { padding: 19px 21px; display: flex; align-items: flex-start; gap: 13px; }
+.info-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--teal); background: var(--teal-soft); flex: 0 0 auto; }
+.settings-info h3 { color: var(--navy); font-size: 13px; margin: 1px 0 6px; }
+.settings-info p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 0; }
+
+.feature-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #f3faf8; border: 1px solid #cbe5de; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+.feature-banner.off { background: #f8f9fa; border-color: var(--line); }
+.feature-banner strong { display: block; color: var(--navy); font-size: 13px; }
+.feature-banner small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; line-height: 1.5; }
+
+/* Dispatch Reports Page */
+.filter-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #f7f9f8; padding: 12px; border-radius: 10px; margin-bottom: 18px; }
+.filter-bar select, .filter-bar input { height: 38px; border: 1px solid var(--line); border-radius: 8px; padding: 0 11px; font-size: 12px; background: #fff; color: var(--ink); }
+.company-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.company-card { border: 1px solid var(--line); border-radius: 13px; padding: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; transition: .18s ease; }
+.company-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+.company-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.company-card-name { font-weight: 900; font-size: 15px; color: var(--navy); direction: ltr; }
+.company-card-badge { background: var(--teal-soft); color: var(--teal); border-radius: 99px; padding: 3px 9px; font-size: 10px; font-weight: 800; }
+.company-card-val { font-size: 24px; font-weight: 900; color: var(--orange-dark); direction: ltr; text-align: right; }
+.company-card-val small { font-size: 12px; color: var(--muted); font-weight: 700; }
+.company-card-sub { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); }
+
+.dispatch-table-wrap { border: 1px solid var(--line); border-radius: 11px; overflow-x: auto; }
+.dispatch-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 620px; }
+.dispatch-table th { background: #f6f8f7; color: #7e8d91; font-size: 10px; font-weight: 800; text-align: right; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.dispatch-table td { padding: 11px 14px; border-bottom: 1px solid #eff3f2; color: var(--ink); }
+.dispatch-table tr:last-child td { border-bottom: 0; }
+.dispatch-table tr:hover td { background: #fafcfb; }
 
 /* Modal/footer */
-.modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(18,35,50,.53); display: flex; align-items: center; justify-content: center; padding: 20px; }.detail-modal { width: min(100%, 620px); max-height: min(90vh, 780px); overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 22px 70px rgba(11,25,35,.24); padding: 25px; animation: rise .22s ease both; }.modal-head { display: flex; align-items: flex-start; justify-content: space-between; }.modal-head h2 { color: var(--navy); font-size: 19px; margin: 7px 0 0; letter-spacing: -.04em; }.viewer-note { display: flex; align-items: center; gap: 7px; padding: 10px 12px; margin: 17px 0; border-radius: 8px; color: #66827e; background: #edf8f4; font-size: 10px; }.viewer-note svg { color: var(--teal); }.viewer-note strong { color: var(--navy); }.viewer-note small { margin-right: auto; color: #91a3a3; }.detail-summary { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 11px; background: var(--navy); color: #fff; padding: 18px 15px; gap: 7px; }.detail-summary > div { border-left: 1px solid rgba(255,255,255,.13); padding-left: 11px; }.detail-summary > div:last-child { border: 0; }.detail-summary span { display: block; color: #95a9ae; font-size: 9px; margin-bottom: 6px; }.detail-summary strong { font-size: 21px; direction: ltr; display: block; letter-spacing: -.04em; }.detail-summary small { color: #9cb0b2; font-size: 9px; letter-spacing: 0; }.orange-text { color: var(--orange); }.detail-section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }.detail-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }.detail-title span { color: var(--navy); font-size: 12px; font-weight: 800; }.detail-title small { color: #9aa6a9; font-size: 9px; }.detail-line { display: grid; grid-template-columns: 105px 88px 1fr; align-items: center; gap: 10px; min-height: 34px; font-size: 10px; }.detail-line > span { color: #7d8d91; }.detail-line strong { color: var(--navy); direction: ltr; }.detail-line.muted { border-top: 1px dashed #e6ebea; margin-top: 2px; padding-top: 5px; }.detail-line.muted strong { color: #75858a; font-weight: 600; }.line-bar { height: 5px; background: #edf2f1; border-radius: 99px; overflow: hidden; direction: ltr; }.line-bar i { height: 100%; display: block; background: var(--orange); border-radius: inherit; }.viewer-line { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #edf1ef; font-size: 10px; }.viewer-line > span { color: var(--navy); font-weight: 700; }.viewer-line small { color: #9aa6a9; margin-right: auto; font-size: 9px; }.muted-copy { color: #9aa6a9; font-size: 10px; }.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }.modal-actions button { min-height: 38px; font-size: 11px; }.app-footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 42px 22px; color: #a5afb1; font-size: 9px; direction: ltr; }.app-footer span:first-child { direction: ltr; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(18,35,50,.53); display: flex; align-items: center; justify-content: center; padding: 20px; }.detail-modal { width: min(100%, 640px); max-height: min(90vh, 800px); overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 22px 70px rgba(11,25,35,.24); padding: 25px; animation: rise .22s ease both; }.modal-head { display: flex; align-items: flex-start; justify-content: space-between; }.modal-head h2 { color: var(--navy); font-size: 19px; margin: 7px 0 0; letter-spacing: -.04em; }.viewer-note { display: flex; align-items: center; gap: 7px; padding: 10px 12px; margin: 17px 0; border-radius: 8px; color: #66827e; background: #edf8f4; font-size: 10px; }.viewer-note svg { color: var(--teal); }.viewer-note strong { color: var(--navy); }.viewer-note small { margin-right: auto; color: #91a3a3; }.detail-summary { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 11px; background: var(--navy); color: #fff; padding: 18px 15px; gap: 7px; }.detail-summary > div { border-left: 1px solid rgba(255,255,255,.13); padding-left: 11px; }.detail-summary > div:last-child { border: 0; }.detail-summary span { display: block; color: #95a9ae; font-size: 9px; margin-bottom: 6px; }.detail-summary strong { font-size: 21px; direction: ltr; display: block; letter-spacing: -.04em; }.detail-summary small { color: #9cb0b2; font-size: 9px; letter-spacing: 0; }.orange-text { color: var(--orange); }.detail-section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }.detail-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }.detail-title span { color: var(--navy); font-size: 12px; font-weight: 800; }.detail-title small { color: #9aa6a9; font-size: 9px; }.detail-line { display: grid; grid-template-columns: 105px 88px 1fr; align-items: center; gap: 10px; min-height: 34px; font-size: 10px; }.detail-line > span { color: #7d8d91; }.detail-line strong { color: var(--navy); direction: ltr; }.detail-line.muted { border-top: 1px dashed #e6ebea; margin-top: 2px; padding-top: 5px; }.detail-line.muted strong { color: #75858a; font-weight: 600; }.line-bar { height: 5px; background: #edf2f1; border-radius: 99px; overflow: hidden; direction: ltr; }.line-bar i { height: 100%; display: block; background: var(--orange); border-radius: inherit; }.viewer-line { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #edf1ef; font-size: 10px; }.viewer-line > span { color: var(--navy); font-weight: 700; }.viewer-line small { color: #9aa6a9; margin-right: auto; font-size: 9px; }.muted-copy { color: #9aa6a9; font-size: 10px; }.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }.modal-actions button { min-height: 38px; font-size: 11px; }.app-footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 42px 22px; color: #a5afb1; font-size: 9px; direction: ltr; }.app-footer span:first-child { direction: ltr; }
 
-@media (max-width: 1050px) { .content, .topbar { padding-right: 25px; padding-left: 25px; }.silo-inputs { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 760px) { .auth-shell { display: block; }.auth-visual { display: none; }.auth-panel { min-height: 100vh; padding: 82px 23px 50px; align-items: flex-start; }.auth-mobile-logo { display: block; }.auth-footer { bottom: 17px; }.sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 30; transform: translateX(110%); transition: .24s ease; box-shadow: -12px 0 35px rgba(18,35,50,.12); }.sidebar.open { transform: translateX(0); }.mobile-close { display: inline-flex; float: left; }.mobile-menu { display: inline-flex; }.topbar { padding: 0 17px; gap: 10px; }.breadcrumb { flex: 1; }.live-status { display: none; }.content { padding: 26px 16px 14px; }.welcome-bar, .page-heading { align-items: flex-start; flex-direction: column; }.welcome-bar .primary-btn, .page-heading .primary-btn { align-self: stretch; }.stats-grid { gap: 10px; grid-template-columns: 1fr; }.stat-card { min-height: 132px; padding: 16px; }.stat-value { font-size: 28px; margin-top: 12px; }.recent-panel, .archive-panel, .form-panel, .admin-panel { padding: 16px; }.row-meta { display: block; }.row-meta span { margin-top: 4px; }.row-metric { display: none; }.row-views { display: none; }.panel-head { flex-direction: column; }.search-box { width: 100%; }.form-grid.two, .result-grid { grid-template-columns: 1fr; }.result-grid > div { border-left: 0; border-bottom: 1px solid rgba(255,255,255,.13); padding: 10px 0; }.result-grid > div:last-child { padding-bottom: 0; }.result-grid > div > svg { left: 0; top: 19px; }.formula-note { margin-top: -3px; }.invite-strip input, .invite-strip select { flex: 1; width: auto; }.table-head { display: none; }.user-row { grid-template-columns: 1fr auto; gap: 9px; padding: 13px 10px; }.user-row > div:nth-child(3) { grid-column: 1 / -1; }.user-row > div:nth-child(4) { text-align: left; }.add-silo { flex-wrap: wrap; }.add-silo > input { min-width: 100%; }.add-silo .input-with-unit { flex: 1; width: auto; }.add-silo .secondary-btn { flex: 1; }.detail-summary strong { font-size: 17px; }.detail-line { grid-template-columns: 78px 75px 1fr; }.app-footer { padding: 17px; } }
+@media (max-width: 1050px) { .content, .topbar { padding-right: 25px; padding-left: 25px; }.silo-inputs { grid-template-columns: repeat(2, 1fr); } .stats-grid.three { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .auth-shell { display: block; }.auth-visual { display: none; }.auth-panel { min-height: 100vh; padding: 82px 23px 50px; align-items: flex-start; }.auth-mobile-logo { display: block; }.auth-footer { bottom: 17px; }.sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 30; transform: translateX(110%); transition: .24s ease; box-shadow: -12px 0 35px rgba(18,35,50,.12); }.sidebar.open { transform: translateX(0); }.mobile-close { display: inline-flex; float: left; }.mobile-menu { display: inline-flex; }.topbar { padding: 0 17px; gap: 10px; }.breadcrumb { flex: 1; }.live-status { display: none; }.content { padding: 26px 16px 14px; }.welcome-bar, .page-heading { align-items: flex-start; flex-direction: column; }.welcome-bar .primary-btn, .page-heading .primary-btn { align-self: stretch; }.stats-grid { gap: 10px; grid-template-columns: 1fr; }.stat-card { min-height: 132px; padding: 16px; }.stat-value { font-size: 28px; margin-top: 12px; }.recent-panel, .archive-panel, .form-panel, .admin-panel { padding: 16px; }.row-meta { display: block; }.row-meta span { margin-top: 4px; }.row-metric { display: none; }.row-views { display: none; }.panel-head { flex-direction: column; }.search-box { width: 100%; }.form-grid.two, .result-grid { grid-template-columns: 1fr; }.result-grid > div { border-left: 0; border-bottom: 1px solid rgba(255,255,255,.13); padding: 10px 0; }.result-grid > div:last-child { padding-bottom: 0; }.result-grid > div > svg { left: 0; top: 19px; }.formula-note { margin-top: -3px; }.invite-strip input, .invite-strip select { flex: 1; width: auto; }.table-head { display: none; }.user-row { grid-template-columns: 1fr auto; gap: 9px; padding: 13px 10px; }.user-row > div:nth-child(3), .user-row > div:nth-child(4) { grid-column: 1 / -1; }.user-row > div:nth-child(5) { text-align: left; }.add-silo { flex-wrap: wrap; }.add-silo > input { min-width: 100%; }.add-silo .input-with-unit { flex: 1; width: auto; }.add-silo .secondary-btn { flex: 1; }.detail-summary strong { font-size: 17px; }.detail-line { grid-template-columns: 78px 75px 1fr; }.app-footer { padding: 17px; } .dispatch-item-row { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .silo-inputs { grid-template-columns: 1fr; }.modal-actions { flex-direction: column; }.modal-actions button { width: 100%; } }
   </style>
 </head>
@@ -137,7 +229,7 @@ input, select { outline: none; }
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState, useEffect } = React;
+    const { useState, useEffect, useMemo } = React;
 
     function Icon({ name, size = 18, className = "" }) {
       const iconsMap = window.lucide && window.lucide.icons ? window.lucide.icons : null;
@@ -190,6 +282,8 @@ input, select { outline: none; }
     const Activity = (p) => <Icon name="Activity" {...p} />;
     const Archive = (p) => <Icon name="Archive" {...p} />;
     const ArrowUpRight = (p) => <Icon name="ArrowUpRight" {...p} />;
+    const Building2 = (p) => <Icon name="Building2" {...p} />;
+    const Calendar = (p) => <Icon name="Calendar" {...p} />;
     const Check = (p) => <Icon name="Check" {...p} />;
     const CheckCircle2 = (p) => <Icon name="CheckCircle2" {...p} />;
     const ChevronLeft = (p) => <Icon name="ChevronLeft" {...p} />;
@@ -198,6 +292,7 @@ input, select { outline: none; }
     const Clock3 = (p) => <Icon name="Clock3" {...p} />;
     const Copy = (p) => <Icon name="Copy" {...p} />;
     const Eye = (p) => <Icon name="Eye" {...p} />;
+    const FileBarChart2 = (p) => <Icon name="FileBarChart2" {...p} />;
     const Gauge = (p) => <Icon name="Gauge" {...p} />;
     const History = (p) => <Icon name="History" {...p} />;
     const Layers = (p) => <Icon name="Layers" {...p} />;
@@ -215,6 +310,7 @@ input, select { outline: none; }
     const SlidersHorizontal = (p) => <Icon name="SlidersHorizontal" {...p} />;
     const Sparkles = (p) => <Icon name="Sparkles" {...p} />;
     const Trash2 = (p) => <Icon name="Trash2" {...p} />;
+    const Truck = (p) => <Icon name="Truck" {...p} />;
     const UserCheck = (p) => <Icon name="UserCheck" {...p} />;
     const UserPlus = (p) => <Icon name="UserPlus" {...p} />;
     const UsersRound = (p) => <Icon name="UsersRound" {...p} />;
@@ -273,6 +369,12 @@ input, select { outline: none; }
       { id: "s4", name: "Siloun 4", maxWeight: 100, active: true },
     ];
 
+    const starterCompanies = [
+      { id: "c-ayabrik", name: "ayabrik", active: true },
+      { id: "c-soukainabrik", name: "soukainabrik", active: true },
+      { id: "c-solabrik", name: "solabrik", active: true },
+    ];
+
     function isoAt(daysAgo, hour, minute) {
       const date = new Date();
       date.setDate(date.getDate() - daysAgo);
@@ -290,6 +392,8 @@ input, select { outline: none; }
         durationMinutes: 38,
         values: { s1: 48.12, s2: 76.45, s3: 78.1, s4: 75.84 },
         total: 278.51,
+        dispatchedTotal: 0,
+        dispatches: [],
         milled: 14.09,
         perHour: 1.847,
         authorId: "system",
@@ -305,6 +409,8 @@ input, select { outline: none; }
         durationMinutes: 0,
         values: { s1: 42.88, s2: 73.2, s3: 74.36, s4: 73.98 },
         total: 264.42,
+        dispatchedTotal: 0,
+        dispatches: [],
         milled: 264.42,
         perHour: 52.884,
         authorId: "system",
@@ -318,6 +424,8 @@ input, select { outline: none; }
         users: [],
         pendingRequests: [],
         silos: starterSilos,
+        companies: starterCompanies,
+        dispatchEnabled: true,
         measurements: starterMeasurements,
         currentUserId: null,
       };
@@ -343,6 +451,12 @@ input, select { outline: none; }
           ? Object.values(safe.silos)
           : starterSilos;
 
+      const rawCompanies = Array.isArray(safe.companies)
+        ? safe.companies
+        : safe.companies && typeof safe.companies === "object"
+          ? Object.values(safe.companies)
+          : starterCompanies;
+
       const rawMeasurements = Array.isArray(safe.measurements)
         ? safe.measurements
         : safe.measurements && typeof safe.measurements === "object"
@@ -350,23 +464,46 @@ input, select { outline: none; }
           : starterMeasurements;
 
       return {
-        users: rawUsers.map(u => ({
-          ...u,
-          role: u.role === "user" ? "editor" : u.role,
-          active: u.active !== false,
-          lastActiveAt: u.lastActiveAt || u.lastLogin || u.createdAt || null,
-          lastAction: u.lastAction || (u.lastLogin ? "تسجيل الدخول" : "تم إنشاء الحساب"),
-        })),
+        users: rawUsers.map(u => {
+          const normalizedRole = u.role === "user" ? "editor" : u.role;
+          return {
+            ...u,
+            role: normalizedRole,
+            active: u.active !== false,
+            canRecordDispatch: typeof u.canRecordDispatch === "boolean"
+              ? u.canRecordDispatch
+              : (normalizedRole === "admin" || normalizedRole === "editor"),
+            canViewDispatchReport: typeof u.canViewDispatchReport === "boolean"
+              ? u.canViewDispatchReport
+              : (normalizedRole === "admin" || normalizedRole === "editor"),
+            lastActiveAt: u.lastActiveAt || u.lastLogin || u.createdAt || null,
+            lastAction: u.lastAction || (u.lastLogin ? "تسجيل الدخول" : "تم إنشاء الحساب"),
+          };
+        }),
         pendingRequests: rawPending,
         silos: rawSilos.length ? rawSilos : starterSilos,
-        measurements: rawMeasurements.map(m => ({
-          ...m,
-          viewers: Array.isArray(m.viewers)
-            ? m.viewers
-            : m.viewers && typeof m.viewers === "object"
-              ? Object.values(m.viewers)
-              : [],
-        })),
+        companies: rawCompanies.length ? rawCompanies : starterCompanies,
+        dispatchEnabled: safe.dispatchEnabled !== false,
+        measurements: rawMeasurements.map(m => {
+          const dispatches = Array.isArray(m.dispatches)
+            ? m.dispatches
+            : m.dispatches && typeof m.dispatches === "object"
+              ? Object.values(m.dispatches)
+              : [];
+          const dispatchedTotal = typeof m.dispatchedTotal === "number"
+            ? m.dispatchedTotal
+            : dispatches.reduce((sum, d) => sum + (Number(d.tons) || 0), 0);
+          return {
+            ...m,
+            dispatches,
+            dispatchedTotal,
+            viewers: Array.isArray(m.viewers)
+              ? m.viewers
+              : m.viewers && typeof m.viewers === "object"
+                ? Object.values(m.viewers)
+                : [],
+          };
+        }),
         currentUserId: safe.currentUserId ?? null,
       };
     }
@@ -421,6 +558,8 @@ input, select { outline: none; }
           users: normalized.users,
           pendingRequests: normalized.pendingRequests,
           silos: normalized.silos,
+          companies: normalized.companies,
+          dispatchEnabled: normalized.dispatchEnabled,
           measurements: normalized.measurements,
           updatedAt: new Date().toISOString(),
         };
@@ -443,7 +582,7 @@ input, select { outline: none; }
 
       dbRef.once("value").then((snapshot) => {
         const val = snapshot.val();
-        if (val && (val.users || val.measurements || val.silos || val.pendingRequests)) {
+        if (val && (val.users || val.measurements || val.silos || val.pendingRequests || val.companies)) {
           const localSessionId = loadLocalSessionUserId();
           const merged = {
             ...normalizeStoreData(val),
@@ -512,6 +651,8 @@ input, select { outline: none; }
         displayName: displayName.trim() || normalized,
         role: "admin",
         active: true,
+        canRecordDispatch: true,
+        canViewDispatchReport: true,
         createdAt: now,
         lastLogin: now,
         lastActiveAt: now,
@@ -560,12 +701,15 @@ input, select { outline: none; }
         throw new Error("اسم المستخدم موجود مسبقاً في قائمة المستخدمين.");
       }
       const now = new Date().toISOString();
+      const finalRole = ["admin", "editor", "viewer"].includes(assignedRole) ? assignedRole : req.requestedRole;
       const newUser = {
         id: `u-${Date.now()}`,
         username: req.username,
         displayName: req.displayName,
-        role: ["admin", "editor", "viewer"].includes(assignedRole) ? assignedRole : req.requestedRole,
+        role: finalRole,
         active: true,
+        canRecordDispatch: finalRole === "admin" || finalRole === "editor",
+        canViewDispatchReport: finalRole === "admin" || finalRole === "editor",
         createdAt: now,
         lastActiveAt: now,
         lastAction: "تم قبول طلب الانضمام من طرف المدير",
@@ -587,12 +731,15 @@ input, select { outline: none; }
       if (password.length < 4) throw new Error("كلمة المرور يجب أن تكون 4 أحرف على الأقل");
       if (store.users.some(u => u.username === normalized)) throw new Error("اسم المستخدم موجود بالفعل");
       const now = new Date().toISOString();
+      const finalRole = ["admin", "editor", "viewer"].includes(role) ? role : "editor";
       const user = {
         id: `u-${Date.now()}`,
         username: normalized,
         displayName: displayName.trim() || normalized,
-        role: ["admin", "editor", "viewer"].includes(role) ? role : "editor",
+        role: finalRole,
         active: true,
+        canRecordDispatch: finalRole === "admin" || finalRole === "editor",
+        canViewDispatchReport: finalRole === "admin" || finalRole === "editor",
         createdAt: now,
         lastActiveAt: now,
         lastAction: "أُضيف مباشرة من طرف المدير",
@@ -696,8 +843,23 @@ input, select { outline: none; }
       return sorted.length ? Number(sorted[0].total) || 0 : 0;
     }
 
-    function makeShareText(measurement, silos) {
+    function canUserRecordDispatch(store, user) {
+      if (!store.dispatchEnabled || !user) return false;
+      if (user.role === "admin") return true;
+      return Boolean(user.canRecordDispatch);
+    }
+
+    function canUserViewDispatchReport(store, user) {
+      if (!store.dispatchEnabled || !user) return false;
+      if (user.role === "admin") return true;
+      return Boolean(user.canViewDispatchReport);
+    }
+
+    function makeShareText(measurement, silos, showDispatch = true) {
       const kgPerMin = measurement.perHour ? (measurement.perHour * 1000) / 60 : 0;
+      const dispatches = Array.isArray(measurement.dispatches) ? measurement.dispatches : [];
+      const dispatchedTotal = Number(measurement.dispatchedTotal || 0);
+
       const lines = [
         `تقرير جمع السيلونات — ${formatDate(measurement.measuredAt)}`,
         "",
@@ -707,33 +869,54 @@ input, select { outline: none; }
         "",
         `المجموع الجديد = ${formatTon(measurement.total)} طن`,
         `مجموع الجمع السابق = ${formatTon(measurement.previousTotal)} طن`,
-        `الفرق = ${formatTon(measurement.milled)} طن`,
+      ];
+
+      if (showDispatch && dispatchedTotal > 0) {
+        lines.push(`تفريغ الشاحنات = +${formatTon(dispatchedTotal)} طن`);
+        dispatches.forEach(d => {
+          lines.push(`  • ${d.companyName}: ${formatTon(d.tons)} طن${d.truckNote ? ` (${d.truckNote})` : ""}`);
+        });
+      }
+
+      lines.push(
+        `المطحون الفعلي (الفرق) = ${formatTon(measurement.milled)} طن`,
         `مدة الطحن = ${formatDurationLabel(measurement)}`,
         `سرعة الطحن = ${formatTon(measurement.perHour)} طن/ساعة (${formatKg(kgPerMin)} كجم/دقيقة)`,
         "",
-        `أدخلها: ${measurement.authorName}`,
-      ];
+        `أدخلها: ${measurement.authorName}`
+      );
       return lines.join("\n");
     }
 
-    function makeCompactText(measurement, silos) {
+    function makeCompactText(measurement, silos, showDispatch = true) {
       const activeList = silos.filter(silo => measurement.values && measurement.values[silo.id] !== undefined);
+      const dispatches = Array.isArray(measurement.dispatches) ? measurement.dispatches : [];
+      const dispatchedTotal = Number(measurement.dispatchedTotal || 0);
+
       const lines = [
         formatIsoStamp(measurement.measuredAt),
         "",
         ...activeList.map(silo => `${silo.name} = ${formatTon(measurement.values[silo.id])}`),
         `Total = ${formatTon(measurement.total)} T`,
+      ];
+
+      if (showDispatch && dispatchedTotal > 0) {
+        lines.push(`Chargement = +${formatTon(dispatchedTotal)} T (${dispatches.map(d => `${d.companyName}: ${formatTon(d.tons)}`).join(" | ")})`);
+      }
+
+      lines.push(
         "",
         `${formatTon(measurement.milled)} T`,
-        `${formatTon(measurement.perHour)} T/h`,
-      ];
+        `${formatTon(measurement.perHour)} T/h`
+      );
       return lines.join("\n");
     }
 
     function addMeasurement(store, measurement, userId) {
       const next = { ...measurement, id: `m-${Date.now()}`, viewers: [] };
       store.measurements = getSortedMeasurements([next, ...store.measurements]);
-      recordUserActivity(store, userId, `تسجيل جمع جديد (${formatTon(measurement.total)} طن)`);
+      const dispatchNote = next.dispatchedTotal > 0 ? ` + تفريغ ${formatTon(next.dispatchedTotal)} طن` : "";
+      recordUserActivity(store, userId, `تسجيل جمع جديد (${formatTon(measurement.total)} طن${dispatchNote})`);
       saveStore(store);
       return next;
     }
@@ -780,6 +963,31 @@ input, select { outline: none; }
     function updateSilo(store, id, patch, userId) {
       store.silos = store.silos.map(silo => silo.id === id ? { ...silo, ...patch } : silo);
       recordUserActivity(store, userId, "تحديث إعدادات السيلونات");
+      saveStore(store);
+    }
+
+    function addCompany(store, name, userId) {
+      const clean = name.trim();
+      if (!clean) throw new Error("أدخل اسم الشركة");
+      if (store.companies.some(c => c.name.toLowerCase() === clean.toLowerCase())) {
+        throw new Error("هذه الشركة مسجلة بالفعل");
+      }
+      const company = { id: `c-${Date.now()}`, name: clean, active: true };
+      store.companies = [...store.companies, company];
+      if (userId) recordUserActivity(store, userId, `إضافة شركة (${company.name})`);
+      saveStore(store);
+      return company;
+    }
+
+    function updateCompany(store, id, patch, userId) {
+      store.companies = store.companies.map(c => c.id === id ? { ...c, ...patch } : c);
+      if (userId) recordUserActivity(store, userId, "تحديث قائمة الشركات");
+      saveStore(store);
+    }
+
+    function toggleDispatchFeature(store, enabled, userId) {
+      store.dispatchEnabled = Boolean(enabled);
+      if (userId) recordUserActivity(store, userId, enabled ? "تفعيل ميزة تفريغ الشركات" : "إيقاف ميزة تفريغ الشركات");
       saveStore(store);
     }
 
@@ -877,7 +1085,7 @@ input, select { outline: none; }
               <div className="auth-hero-copy">
                 <span className="eyebrow light"><Sparkles size={14} /> غرفة التحكم الرقمية</span>
                 <h1>كل طن محسوب.<br /><em>كل وردية موثقة.</em></h1>
-                <p>تابع أوزان السيلونات، اعرف الفرق عن الجمع السابق، واحفظ تقارير الطحن في مكان واحد.</p>
+                <p>تابع أوزان السيلونات، اعرف الفرق عن الجمع السابق، ووثّق شحنات التفريغ لكل شركة بدقة.</p>
               </div>
               <div className="visual-ruler"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span><i /></div>
               <div className="auth-metric"><span>سرعة الطحن</span><strong>TON / H</strong><small>KG / MIN</small></div>
@@ -1014,11 +1222,13 @@ input, select { outline: none; }
       );
     }
 
-    function MeasurementForm({ store, user, editItem, onSaved, onCancel }) {
+    function MeasurementForm({ store, user, editItem, onSaved, onCancel, onStoreChange }) {
       const activeSilos = store.silos.filter(silo => silo.active || (editItem && editItem.values && editItem.values[silo.id] !== undefined));
       const firstValues = Object.fromEntries(activeSilos.map(silo => [silo.id, (editItem && editItem.values && editItem.values[silo.id]) ?? 0]));
 
       const autoPrevious = editItem ? editItem.previousTotal : latestTotal(store);
+      const allowDispatch = canUserRecordDispatch(store, user);
+      const activeCompanies = (store.companies || []).filter(c => c.active);
 
       const initialHrs = editItem
         ? (typeof editItem.durationHours === "number" ? String(editItem.durationHours) : String(Math.floor(Number(editItem.hours || 0))))
@@ -1029,17 +1239,94 @@ input, select { outline: none; }
             : String(Math.round((Number(editItem.hours || 0) - Math.floor(Number(editItem.hours || 0))) * 60)))
         : "";
 
+      const initialDispatches = editItem && Array.isArray(editItem.dispatches) && editItem.dispatches.length > 0
+        ? editItem.dispatches.map(d => ({
+            id: d.id || `d-${Math.random()}`,
+            companyId: d.companyId || (activeCompanies[0]?.id || ""),
+            tons: String(d.tons || ""),
+            truckNote: d.truckNote || "",
+          }))
+        : [];
+
       const [measuredAt, setMeasuredAt] = useState(editItem ? toInputDateTime(editItem.measuredAt) : nowInput());
       const [previous, setPrevious] = useState(String(autoPrevious));
       const [durHours, setDurHours] = useState(initialHrs);
       const [durMinutes, setDurMinutes] = useState(initialMins);
       const [values, setValues] = useState(Object.fromEntries(Object.entries(firstValues).map(([key, value]) => [key, String(value || "")])));
+
+      const [hasDispatch, setHasDispatch] = useState(initialDispatches.length > 0);
+      const [dispatches, setDispatches] = useState(initialDispatches);
+      const [showNewCompanyInput, setShowNewCompanyInput] = useState(false);
+      const [newCompanyName, setNewCompanyName] = useState("");
       const [error, setError] = useState("");
+
+      const toggleDispatchMode = () => {
+        if (!hasDispatch) {
+          setHasDispatch(true);
+          if (dispatches.length === 0) {
+            setDispatches([{
+              id: `d-${Date.now()}`,
+              companyId: activeCompanies[0]?.id || "",
+              tons: "",
+              truckNote: "",
+            }]);
+          }
+        } else {
+          setHasDispatch(false);
+        }
+      };
+
+      const addDispatchRow = () => {
+        setDispatches(prev => [
+          ...prev,
+          {
+            id: `d-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            companyId: activeCompanies[0]?.id || "",
+            tons: "",
+            truckNote: "",
+          }
+        ]);
+      };
+
+      const removeDispatchRow = (id) => {
+        setDispatches(prev => {
+          const next = prev.filter(item => item.id !== id);
+          if (next.length === 0) setHasDispatch(false);
+          return next;
+        });
+      };
+
+      const updateDispatchRow = (id, patch) => {
+        setDispatches(prev => prev.map(item => item.id === id ? { ...item, ...patch } : item));
+      };
+
+      const handleQuickAddCompany = () => {
+        if (!newCompanyName.trim()) return;
+        try {
+          const added = addCompany(store, newCompanyName, user.id);
+          setNewCompanyName("");
+          setShowNewCompanyInput(false);
+          if (onStoreChange) onStoreChange(loadStore());
+          setDispatches(prev => {
+            if (!prev.length) return [{ id: `d-${Date.now()}`, companyId: added.id, tons: "", truckNote: "" }];
+            const copy = [...prev];
+            copy[copy.length - 1] = { ...copy[copy.length - 1], companyId: added.id };
+            return copy;
+          });
+        } catch (err) {
+          setError(err instanceof Error ? err.message : "تعذر إضافة الشركة");
+        }
+      };
 
       const total = activeSilos.reduce((sum, silo) => sum + (Number(values[silo.id]) || 0), 0);
       const previousNumber = Number(previous) || 0;
-      const rawDiff = total - previousNumber;
 
+      const dispatchedTotal = (allowDispatch && hasDispatch)
+        ? dispatches.reduce((sum, d) => sum + Math.max(0, Number(d.tons) || 0), 0)
+        : 0;
+
+      // المعادلة: (الجديد - السابق) + الكمية المفرغة للشاحنات
+      const rawDiff = (total - previousNumber) + dispatchedTotal;
       const isNegativeDiff = rawDiff < 0;
       const milled = isNegativeDiff ? 0 : rawDiff;
 
@@ -1054,6 +1341,7 @@ input, select { outline: none; }
 
       const submit = (event) => {
         event.preventDefault();
+        setError("");
         if (total <= 0) {
           setError("أدخل وزناً واحداً على الأقل قبل الحفظ");
           return;
@@ -1076,6 +1364,29 @@ input, select { outline: none; }
           return;
         }
 
+        let normalizedDispatches = [];
+        if (allowDispatch && hasDispatch) {
+          for (const d of dispatches) {
+            const qty = Number(d.tons) || 0;
+            if (qty <= 0) {
+              setError("أدخل كمية التفريغ بالطن (أكبر من 0) لكل شاحنة مضافة، أو احذف السطر الفارغ");
+              return;
+            }
+            const comp = (store.companies || []).find(c => c.id === d.companyId);
+            if (!comp) {
+              setError("اختر الشركة المستفيدة من التفريغ");
+              return;
+            }
+            normalizedDispatches.push({
+              id: d.id,
+              companyId: comp.id,
+              companyName: comp.name,
+              tons: qty,
+              truckNote: (d.truckNote || "").trim(),
+            });
+          }
+        }
+
         const payload = {
           measuredAt: new Date(measuredAt).toISOString(),
           previousTotal: previousNumber,
@@ -1084,6 +1395,8 @@ input, select { outline: none; }
           durationMinutes: mNum,
           values: Object.fromEntries(activeSilos.map(silo => [silo.id, Number(values[silo.id]) || 0])),
           total,
+          dispatchedTotal: normalizedDispatches.reduce((s, d) => s + d.tons, 0),
+          dispatches: normalizedDispatches,
           milled,
           perHour,
           authorId: user.id,
@@ -1101,7 +1414,7 @@ input, select { outline: none; }
               <span className="step-no">01</span>
               <div>
                 <h3>بيانات الجمع والمرجع السابق</h3>
-                <p>يتم جلب آخر مجموع محفوظ تلقائياً. إذا كان المجموع الجديد أقل من السابق يُسجّل المجموع والفرق = 0.</p>
+                <p>يتم جلب آخر مجموع محفوظ تلقائياً لحساب الفرق بدقة.</p>
               </div>
             </div>
             <History size={19} />
@@ -1110,7 +1423,7 @@ input, select { outline: none; }
             <Field label="التاريخ والوقت">
               <input type="datetime-local" value={measuredAt} onChange={e => setMeasuredAt(e.target.value)} />
             </Field>
-            <Field label="مجموع الجمع السابق (آخر مجموع مسجّل)" hint="يُطرح تلقائياً من المجموع الجديد (وإذا كان أقل يصبح الفرق 0)">
+            <Field label="مجموع الجمع السابق (آخر مجموع مسجّل)" hint="يُطرح تلقائياً من المجموع الجديد">
               <div className="input-with-unit">
                 <input type="number" min="0" step="0.001" value={previous} onChange={e => setPrevious(e.target.value)} />
                 <span>طن</span>
@@ -1148,7 +1461,104 @@ input, select { outline: none; }
             ))}
           </div>
 
-          <div className="form-section-heading">
+          {/* ميزة التفريغ للشركات (تظهر فقط إذا فعّلها المدير وكان للمستخدم صلاحية) */}
+          {allowDispatch && (
+            <div className="dispatch-card">
+              <div className="dispatch-header">
+                <div className="dispatch-title">
+                  <div className="dispatch-title-icon"><Truck size={18} /></div>
+                  <div>
+                    <strong>تفريغ / شحن السلعة للشركات</strong>
+                    <small>إذا أخذت شاحنة سلعة من السيلون أثناء الطحن، فعّل الخيار لتُضاف كميتها إلى صافي الطحن.</small>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className={`dispatch-switch ${hasDispatch ? "active" : ""}`}
+                  onClick={toggleDispatchMode}
+                >
+                  <Truck size={15} />
+                  {hasDispatch ? "يوجد تفريغ شاحنة (مفعّل)" : "لا يوجد شحن (اضغط لإضافة تفريغ)"}
+                </button>
+              </div>
+
+              {hasDispatch && (
+                <div className="dispatch-list">
+                  {dispatches.map((d) => (
+                    <div className="dispatch-item-row" key={d.id}>
+                      <div>
+                        <select
+                          value={d.companyId}
+                          onChange={e => updateDispatchRow(d.id, { companyId: e.target.value })}
+                        >
+                          <option value="">-- اختر الشركة --</option>
+                          {activeCompanies.map(c => (
+                            <option key={c.id} value={c.id}>{c.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="input-with-unit">
+                        <input
+                          type="number"
+                          min="0.001"
+                          step="0.001"
+                          placeholder="الكمية بالطن"
+                          value={d.tons}
+                          onChange={e => updateDispatchRow(d.id, { tons: e.target.value })}
+                        />
+                        <span>طن</span>
+                      </div>
+                      <div>
+                        <input
+                          type="text"
+                          placeholder="رقم الشاحنة أو ملاحظة (اختياري)"
+                          value={d.truckNote}
+                          onChange={e => updateDispatchRow(d.id, { truckNote: e.target.value })}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="icon-btn danger"
+                        title="حذف الشاحنة"
+                        onClick={() => removeDispatchRow(d.id)}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))}
+
+                  <div className="dispatch-quick-add">
+                    <button type="button" className="btn-mini-teal" onClick={addDispatchRow}>
+                      <Plus size={14} /> إضافة شاحنة أخرى
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-mini-outline"
+                      onClick={() => setShowNewCompanyInput(v => !v)}
+                    >
+                      <Building2 size={14} /> {showNewCompanyInput ? "إلغاء" : "إضافة شركة جديدة"}
+                    </button>
+
+                    {showNewCompanyInput && (
+                      <>
+                        <input
+                          type="text"
+                          value={newCompanyName}
+                          onChange={e => setNewCompanyName(e.target.value)}
+                          placeholder="اسم الشركة الجديدة..."
+                        />
+                        <button type="button" className="btn-mini-teal" onClick={handleQuickAddCompany}>
+                          حفظ الشركة
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="form-section-heading" style={{ marginTop: 26 }}>
             <div>
               <span className="step-no">03</span>
               <div>
@@ -1191,9 +1601,11 @@ input, select { outline: none; }
             <div className="formula-note">
               <Activity size={18} />
               <span>
-                {isNegativeDiff
-                  ? "المجموع الجديد أقل من السابق: سيتم تسجيل المجموع والفرق = 0 والسرعة = 0."
-                  : "الفرق = الجديد − السابق (أو 0 إذا كان سالباً) | السرعة = الفرق ÷ (الساعات + الدقائق/60)"}
+                {dispatchedTotal > 0
+                  ? `المطحون = (الجديد − السابق) + التفريغ (${formatTon(dispatchedTotal)} طن) | السرعة = المطحون ÷ المدة`
+                  : isNegativeDiff
+                    ? "المجموع الجديد أقل من السابق بدون تفريغ: سيتم تسجيل الفرق = 0 والسرعة = 0."
+                    : "الفرق = الجديد − السابق | السرعة = الفرق ÷ (الساعات + الدقائق/60)"}
               </span>
             </div>
           </div>
@@ -1205,11 +1617,16 @@ input, select { outline: none; }
             </div>
             <div className="result-grid">
               <div>
-                <span>المجموع الجديد</span>
+                <span>المجموع الجديد في السيلونات</span>
                 <strong>{formatTon(total)} <small>طن</small></strong>
+                {dispatchedTotal > 0 && (
+                  <span style={{ marginTop: 4, fontSize: 10, color: "#ffc57e" }}>
+                    + تفريغ شاحنات: {formatTon(dispatchedTotal)} طن
+                  </span>
+                )}
               </div>
               <div className="positive">
-                <span>الفرق (المطحون)</span>
+                <span>صافي الطحن (الفرق الفعلي)</span>
                 <strong>{formatTon(milled)} <small>طن</small></strong>
                 <ArrowUpRight size={16} />
               </div>
@@ -1233,8 +1650,9 @@ input, select { outline: none; }
     function ArchiveTable({ store, user, onView, onEdit, onDelete, onNew }) {
       const [query, setQuery] = useState("");
       const canCreate = user.role === "admin" || user.role === "editor";
+      const showDispatch = canUserViewDispatchReport(store, user);
       const measurements = getSortedMeasurements(store.measurements).filter(item =>
-        `${item.authorName} ${formatDate(item.measuredAt)}`.toLowerCase().includes(query.toLowerCase())
+        `${item.authorName} ${formatDate(item.measuredAt)} ${(item.dispatches || []).map(d => d.companyName).join(" ")}`.toLowerCase().includes(query.toLowerCase())
       );
       return (
         <div className="archive-panel panel">
@@ -1246,7 +1664,7 @@ input, select { outline: none; }
             </div>
             <div className="search-box">
               <Search size={17} />
-              <input value={query} onChange={e => setQuery(e.target.value)} placeholder="بحث بالتاريخ أو الاسم..." />
+              <input value={query} onChange={e => setQuery(e.target.value)} placeholder="بحث بالتاريخ، الاسم، أو الشركة..." />
             </div>
           </div>
           <div className="archive-list">
@@ -1254,7 +1672,16 @@ input, select { outline: none; }
               <EmptyState onNew={onNew} canCreate={canCreate} />
             ) : (
               measurements.map(item => (
-                <ArchiveRow key={item.id} item={item} silos={store.silos} user={user} onView={onView} onEdit={onEdit} onDelete={onDelete} />
+                <ArchiveRow
+                  key={item.id}
+                  item={item}
+                  silos={store.silos}
+                  user={user}
+                  showDispatch={showDispatch}
+                  onView={onView}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                />
               ))
             )}
           </div>
@@ -1262,15 +1689,17 @@ input, select { outline: none; }
       );
     }
 
-    function ArchiveRow({ item, silos, user, onView, onEdit, onDelete }) {
+    function ArchiveRow({ item, silos, user, showDispatch = true, onView, onEdit, onDelete }) {
       const [quickCopied, setQuickCopied] = useState(false);
       const canManage = user.role === "admin" || (user.role === "editor" && user.id === item.authorId);
       const kgPerMin = item.perHour ? (item.perHour * 1000) / 60 : 0;
       const viewersCount = Array.isArray(item.viewers) ? item.viewers.length : 0;
+      const dispatchedTotal = Number(item.dispatchedTotal || 0);
+      const dispatches = Array.isArray(item.dispatches) ? item.dispatches : [];
 
       const handleQuickCopy = async (e) => {
         e.stopPropagation();
-        await navigator.clipboard?.writeText(makeCompactText(item, silos));
+        await navigator.clipboard?.writeText(makeCompactText(item, silos, showDispatch));
         setQuickCopied(true);
         setTimeout(() => setQuickCopied(false), 1600);
       };
@@ -1284,9 +1713,14 @@ input, select { outline: none; }
           <div className="row-main">
             <div className="row-title">
               <strong>{formatTon(item.total)} <small>طن إجمالي</small></strong>
-              <span className="diff-chip" title="الفرق بين الجديد والسابق">
-                الفرق: {formatTon(item.milled)} طن
+              <span className="diff-chip" title="صافي الطحن">
+                المطحون: {formatTon(item.milled)} طن
               </span>
+              {showDispatch && dispatchedTotal > 0 && (
+                <span className="dispatch-chip" title="كمية التفريغ للشركات">
+                  <Truck size={12} /> تفريغ: +{formatTon(dispatchedTotal)} طن ({dispatches.map(d => d.companyName).join("، ")})
+                </span>
+              )}
             </div>
             <div className="row-meta">
               <span><Clock3 size={13} /> {formatDate(item.measuredAt)}</span>
@@ -1296,7 +1730,7 @@ input, select { outline: none; }
             </div>
           </div>
           <div className="row-metric">
-            <span>الفرق / السرعة</span>
+            <span>المطحون / السرعة</span>
             <strong>{formatTon(item.milled)} طن</strong>
             <small>{formatTon(item.perHour)} T/h ({formatKg(kgPerMin)} كجم/د)</small>
           </div>
@@ -1322,11 +1756,14 @@ input, select { outline: none; }
     }
 
     function DetailModal({ item, store, user, onClose }) {
-      const fullText = makeShareText(item, store.silos);
-      const compactText = makeCompactText(item, store.silos);
+      const showDispatch = canUserViewDispatchReport(store, user);
+      const fullText = makeShareText(item, store.silos, showDispatch);
+      const compactText = makeCompactText(item, store.silos, showDispatch);
       const [copiedMode, setCopiedMode] = useState(null);
       const kgPerMin = item.perHour ? (item.perHour * 1000) / 60 : 0;
       const viewers = Array.isArray(item.viewers) ? item.viewers : [];
+      const dispatches = Array.isArray(item.dispatches) ? item.dispatches : [];
+      const dispatchedTotal = Number(item.dispatchedTotal || 0);
 
       const copyFull = async () => {
         await navigator.clipboard?.writeText(fullText);
@@ -1365,7 +1802,7 @@ input, select { outline: none; }
                 <strong>{formatTon(item.total)} <small>طن</small></strong>
               </div>
               <div>
-                <span>الفرق (المطحون)</span>
+                <span>المطحون الفعلي</span>
                 <strong className="orange-text">{formatTon(item.milled)} <small>طن</small></strong>
               </div>
               <div>
@@ -1374,6 +1811,24 @@ input, select { outline: none; }
                 <span style={{ color: "#68d7bd", marginTop: 4 }}>{formatKg(kgPerMin)} كجم/دقيقة</span>
               </div>
             </div>
+
+            {showDispatch && dispatchedTotal > 0 && (
+              <div className="detail-section">
+                <div className="detail-title">
+                  <span>تفاصيل تفريغ الشاحنات (+{formatTon(dispatchedTotal)} طن)</span>
+                  <small>{dispatches.length} شحنات</small>
+                </div>
+                {dispatches.map((d, idx) => (
+                  <div className="viewer-line" key={d.id || idx}>
+                    <Truck size={15} style={{ color: "var(--teal)" }} />
+                    <span style={{ direction: "ltr" }}>{d.companyName}</span>
+                    <strong style={{ color: "var(--orange-dark)", direction: "ltr" }}>{formatTon(d.tons)} طن</strong>
+                    {d.truckNote && <small>{d.truckNote}</small>}
+                  </div>
+                ))}
+              </div>
+            )}
+
             <div className="detail-section">
               <div className="detail-title">
                 <span>تفاصيل السيلونات</span>
@@ -1430,8 +1885,270 @@ input, select { outline: none; }
       );
     }
 
+    function DispatchReportsView({ store, user, onViewMeasurement }) {
+      const now = new Date();
+      const [selectedCompany, setSelectedCompany] = useState("all");
+      const [selectedYear, setSelectedYear] = useState(String(now.getFullYear()));
+      const [selectedMonth, setSelectedMonth] = useState("all");
+      const [copiedReport, setCopiedReport] = useState(false);
+
+      const allDispatchEntries = useMemo(() => {
+        const list = [];
+        getSortedMeasurements(store.measurements).forEach(m => {
+          if (Array.isArray(m.dispatches)) {
+            m.dispatches.forEach((d, idx) => {
+              const dt = new Date(m.measuredAt);
+              list.push({
+                key: `${m.id}-${d.id || idx}`,
+                measurement: m,
+                measuredAt: m.measuredAt,
+                year: String(dt.getFullYear()),
+                month: String(dt.getMonth() + 1).padStart(2, "0"),
+                companyId: d.companyId,
+                companyName: d.companyName,
+                tons: Number(d.tons) || 0,
+                truckNote: d.truckNote || "",
+                authorName: m.authorName,
+              });
+            });
+          }
+        });
+        return list;
+      }, [store.measurements]);
+
+      const availableYears = useMemo(() => {
+        const years = new Set([String(now.getFullYear())]);
+        allDispatchEntries.forEach(e => years.add(e.year));
+        return Array.from(years).sort((a, b) => Number(b) - Number(a));
+      }, [allDispatchEntries]);
+
+      const filteredEntries = useMemo(() => {
+        return allDispatchEntries.filter(entry => {
+          if (selectedCompany !== "all" && entry.companyName.toLowerCase() !== selectedCompany.toLowerCase()) return false;
+          if (selectedYear !== "all" && entry.year !== selectedYear) return false;
+          if (selectedMonth !== "all" && entry.month !== selectedMonth) return false;
+          return true;
+        });
+      }, [allDispatchEntries, selectedCompany, selectedYear, selectedMonth]);
+
+      const companySummaries = useMemo(() => {
+        const namesSet = new Set((store.companies || []).map(c => c.name));
+        allDispatchEntries.forEach(e => namesSet.add(e.companyName));
+
+        return Array.from(namesSet).map(name => {
+          const allForCompany = allDispatchEntries.filter(e => e.companyName.toLowerCase() === name.toLowerCase());
+          const periodForCompany = allForCompany.filter(e => {
+            if (selectedYear !== "all" && e.year !== selectedYear) return false;
+            if (selectedMonth !== "all" && e.month !== selectedMonth) return false;
+            return true;
+          });
+          const periodTons = periodForCompany.reduce((s, e) => s + e.tons, 0);
+          const grandTons = allForCompany.reduce((s, e) => s + e.tons, 0);
+          return {
+            name,
+            periodTons,
+            periodCount: periodForCompany.length,
+            grandTons,
+            grandCount: allForCompany.length,
+          };
+        });
+      }, [store.companies, allDispatchEntries, selectedYear, selectedMonth]);
+
+      const periodTotalTons = filteredEntries.reduce((s, e) => s + e.tons, 0);
+      const grandTotalTons = allDispatchEntries.reduce((s, e) => s + e.tons, 0);
+
+      const monthsArabic = [
+        { val: "01", label: "يناير (01)" },
+        { val: "02", label: "فبراير (02)" },
+        { val: "03", label: "مارس (03)" },
+        { val: "04", label: "أبريل (04)" },
+        { val: "05", label: "مايو (05)" },
+        { val: "06", label: "يونيو (06)" },
+        { val: "07", label: "يوليو (07)" },
+        { val: "08", label: "أغسطس (08)" },
+        { val: "09", label: "سبتمبر (09)" },
+        { val: "10", label: "أكتوبر (10)" },
+        { val: "11", label: "نوفمبر (11)" },
+        { val: "12", label: "ديسمبر (12)" },
+      ];
+
+      const buildReportSummaryText = () => {
+        const periodLabel = `${selectedYear === "all" ? "كل السنوات" : selectedYear}${selectedMonth !== "all" ? ` / شهر ${selectedMonth}` : ""}`;
+        const lines = [
+          `تقرير تفريغ وشحن الشركات — (${periodLabel})`,
+          "",
+          ...companySummaries.map(c => `• ${c.name}: ${formatTon(c.periodTons)} طن (${c.periodCount} شحنة) | الإجمالي العام: ${formatTon(c.grandTons)} طن`),
+          "",
+          `مجموع الفترة المحددة = ${formatTon(periodTotalTons)} طن`,
+          `المجموع الشامل الكلي = ${formatTon(grandTotalTons)} طن`,
+        ];
+        return lines.join("\n");
+      };
+
+      const handleCopySummary = async () => {
+        await navigator.clipboard?.writeText(buildReportSummaryText());
+        setCopiedReport(true);
+        setTimeout(() => setCopiedReport(false), 1800);
+      };
+
+      const handleShareWhatsApp = () => {
+        window.open(`https://wa.me/?text=${encodeURIComponent(buildReportSummaryText())}`, "_blank", "noopener,noreferrer");
+      };
+
+      return (
+        <div className="page-wrap">
+          <div className="page-heading">
+            <div>
+              <span className="eyebrow">المبيعات والشحن</span>
+              <h1>تقرير تفريغ الشركات</h1>
+              <p>متابعة الكميات المفرغة لكل شركة بالشهر والسنة والمجموع الشامل مع تفاصيل كل شاحنة.</p>
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button className="secondary-btn" onClick={handleCopySummary}>
+                {copiedReport ? <Check size={16} /> : <ClipboardCopy size={16} />}
+                {copiedReport ? "تم نسخ التقرير" : "نسخ ملخص التقرير"}
+              </button>
+              <button className="whatsapp-btn" onClick={handleShareWhatsApp}>
+                <Share2 size={16} /> مشاركة WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div className="stats-grid three">
+            <StatCard
+              label="مجموع الفترة المحددة"
+              value={formatTon(periodTotalTons)}
+              unit="طن"
+              subValue={`${filteredEntries.length} شحنة في الفلتر الحالي`}
+              icon={<Truck size={20} />}
+              tone="teal"
+            />
+            <StatCard
+              label="المجموع الشامل لكل الشركات"
+              value={formatTon(grandTotalTons)}
+              unit="طن"
+              subValue={`${allDispatchEntries.length} عملية تفريغ مسجلة إجمالاً`}
+              icon={<Building2 size={20} />}
+              tone="navy"
+            />
+            <StatCard
+              label="الشركات النشطة"
+              value={companySummaries.length}
+              unit="شركة"
+              subValue="ayabrik · soukainabrik · solabrik ..."
+              icon={<FileBarChart2 size={20} />}
+              tone="cream"
+            />
+          </div>
+
+          <div className="panel admin-panel">
+            <div className="panel-head compact">
+              <div>
+                <span className="eyebrow">تصفية التقرير</span>
+                <h2>ملخص الشركات حسب الفترة</h2>
+              </div>
+            </div>
+
+            <div className="filter-bar">
+              <Building2 size={16} style={{ color: "var(--muted)" }} />
+              <select value={selectedCompany} onChange={e => setSelectedCompany(e.target.value)}>
+                <option value="all">جميع الشركات</option>
+                {companySummaries.map(c => (
+                  <option key={c.name} value={c.name}>{c.name}</option>
+                ))}
+              </select>
+
+              <Calendar size={16} style={{ color: "var(--muted)", marginRight: 6 }} />
+              <select value={selectedYear} onChange={e => setSelectedYear(e.target.value)}>
+                <option value="all">كل السنوات</option>
+                {availableYears.map(y => (
+                  <option key={y} value={y}>سنة {y}</option>
+                ))}
+              </select>
+
+              <select value={selectedMonth} onChange={e => setSelectedMonth(e.target.value)}>
+                <option value="all">كل الشهور (تقرير سنوي)</option>
+                {monthsArabic.map(m => (
+                  <option key={m.val} value={m.val}>{m.label}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="company-cards-grid">
+              {companySummaries.map(comp => (
+                <div className="company-card" key={comp.name}>
+                  <div className="company-card-top">
+                    <span className="company-card-name">{comp.name}</span>
+                    <span className="company-card-badge">{comp.periodCount} شحنة</span>
+                  </div>
+                  <div className="company-card-val">
+                    {formatTon(comp.periodTons)} <small>طن (الفترة)</small>
+                  </div>
+                  <div className="company-card-sub">
+                    <span>المجموع الشامل الكلي:</span>
+                    <strong style={{ color: "var(--navy)", direction: "ltr" }}>{formatTon(comp.grandTons)} طن</strong>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="panel-head compact" style={{ marginTop: 10 }}>
+              <div>
+                <span className="eyebrow">السجل التفصيلي</span>
+                <h2>تفاصيل عمليات التفريغ ({filteredEntries.length})</h2>
+              </div>
+            </div>
+
+            {filteredEntries.length === 0 ? (
+              <div className="empty-state" style={{ padding: "30px 10px" }}>
+                <div className="empty-icon"><Truck size={24} /></div>
+                <h3>لا توجد عمليات تفريغ مطابقة</h3>
+                <p>جرّب تغيير فلتر السنة أو الشهر أو سجّل عملية تفريغ جديدة في نموذج الجمع.</p>
+              </div>
+            ) : (
+              <div className="dispatch-table-wrap">
+                <table className="dispatch-table">
+                  <thead>
+                    <tr>
+                      <th>التاريخ والوقت</th>
+                      <th>الشركة</th>
+                      <th>الكمية المفرغة</th>
+                      <th>ملاحظة / رقم الشاحنة</th>
+                      <th>المدخل</th>
+                      <th>القراءة المرتبطة</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredEntries.map(entry => (
+                      <tr key={entry.key}>
+                        <td>{formatDate(entry.measuredAt)}</td>
+                        <td><strong style={{ direction: "ltr", display: "inline-block", color: "var(--navy)" }}>{entry.companyName}</strong></td>
+                        <td><strong style={{ color: "var(--orange-dark)", direction: "ltr", display: "inline-block" }}>{formatTon(entry.tons)} طن</strong></td>
+                        <td>{entry.truckNote || "—"}</td>
+                        <td>{entry.authorName}</td>
+                        <td>
+                          <button
+                            type="button"
+                            className="text-btn"
+                            onClick={() => onViewMeasurement(entry.measurement)}
+                          >
+                            عرض القراءة ({formatTon(entry.measurement.total)} طن)
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
     function Dashboard({ store, user, go, onView }) {
       const canCreate = user.role === "admin" || user.role === "editor";
+      const showDispatch = canUserViewDispatchReport(store, user);
       const sorted = getSortedMeasurements(store.measurements);
       const latestReading = sorted[0] || null;
       const latestWithRate = sorted.find(m => m.perHour > 0) || latestReading;
@@ -1442,6 +2159,14 @@ input, select { outline: none; }
       const lastTotalTons = latestReading ? Number(latestReading.total || 0) : 0;
       const lastDiffTons = latestReading ? Number(latestReading.milled || 0) : 0;
       const lastReadingTime = latestReading ? formatDate(latestReading.measuredAt) : "لا توجد قراءات مسجلة";
+
+      const now = new Date();
+      const monthDispatchedTons = sorted
+        .filter(m => {
+          const d = new Date(m.measuredAt);
+          return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+        })
+        .reduce((sum, m) => sum + (Number(m.dispatchedTotal) || 0), 0);
 
       const recent = sorted.slice(0, 4);
 
@@ -1462,7 +2187,7 @@ input, select { outline: none; }
             )}
           </div>
 
-          <div className="stats-grid">
+          <div className={`stats-grid ${showDispatch ? "three" : ""}`}>
             <StatCard
               label="سرعة الطحن في الساعة"
               value={formatTon(tonPerHour)}
@@ -1475,10 +2200,20 @@ input, select { outline: none; }
               label="مجموع الطن الحالي لآخر قراءة"
               value={formatTon(lastTotalTons)}
               unit="طن"
-              subValue={latestReading ? `الفرق: ${formatTon(lastDiffTons)} طن · ${lastReadingTime}` : lastReadingTime}
+              subValue={latestReading ? `صافي الطحن: ${formatTon(lastDiffTons)} طن · ${lastReadingTime}` : lastReadingTime}
               icon={<Layers size={20} />}
               tone="navy"
             />
+            {showDispatch && (
+              <StatCard
+                label="تفريغ الشركات (هذا الشهر)"
+                value={formatTon(monthDispatchedTons)}
+                unit="طن"
+                subValue="اضغط لعرض تقارير الشركات المفصلة"
+                icon={<Truck size={20} />}
+                tone="teal"
+              />
+            )}
           </div>
 
           <div className="panel recent-panel">
@@ -1498,6 +2233,7 @@ input, select { outline: none; }
                   item={item}
                   silos={store.silos}
                   user={user}
+                  showDispatch={showDispatch}
                   onView={onView}
                   onEdit={() => go("archive")}
                   onDelete={() => go("archive")}
@@ -1579,8 +2315,8 @@ input, select { outline: none; }
           <div className="panel-head">
             <div>
               <span className="eyebrow">إدارة الوصول والصلاحيات</span>
-              <h2>التحكم في المستخدمين والنشاط</h2>
-              <p>مراجعة طلبات تسجيل الدخول (قبول / رفض / حذف)، متابعة آخر نشاط لكل مستخدم، والتحكم في الصلاحيات.</p>
+              <h2>التحكم في المستخدمين وصلاحيات التفريغ</h2>
+              <p>مراجعة طلبات الانضمام، وتحديد من يحق له تسجيل التفريغ ومن يحق له مشاهدة تقارير الشركات.</p>
             </div>
             <div className="admin-badge"><ShieldCheck size={16} /> صلاحية المدير</div>
           </div>
@@ -1687,12 +2423,14 @@ input, select { outline: none; }
             <div className="table-head">
               <span>المستخدم</span>
               <span>الصلاحية</span>
-              <span>آخر نشاط للمستخدم</span>
-              <span>الحالة (إيقاف / إرجاع)</span>
+              <span>صلاحيات التفريغ والتقارير</span>
+              <span>آخر نشاط</span>
+              <span>الحالة</span>
               <span>حذف</span>
             </div>
             {store.users.map(item => {
               const activityTimestamp = item.lastActiveAt || item.lastLogin;
+              const isAdminRow = item.role === "admin";
               return (
                 <div className={`user-row ${!item.active ? "inactive" : ""}`} key={item.id}>
                   <div className="user-cell">
@@ -1710,7 +2448,12 @@ input, select { outline: none; }
                         className="role-select"
                         value={item.role}
                         onChange={e => {
-                          updateUser(store, item.id, { role: e.target.value });
+                          const nextRole = e.target.value;
+                          updateUser(store, item.id, {
+                            role: nextRole,
+                            canRecordDispatch: nextRole === "admin" || nextRole === "editor",
+                            canViewDispatchReport: nextRole === "admin" || nextRole === "editor",
+                          });
                           refresh();
                         }}
                       >
@@ -1720,6 +2463,32 @@ input, select { outline: none; }
                       </select>
                     )}
                   </div>
+                  <div className="perm-stack">
+                    <label className="perm-item">
+                      <input
+                        type="checkbox"
+                        disabled={isAdminRow || item.role === "viewer"}
+                        checked={isAdminRow ? true : Boolean(item.canRecordDispatch && item.role !== "viewer")}
+                        onChange={e => {
+                          updateUser(store, item.id, { canRecordDispatch: e.target.checked });
+                          refresh();
+                        }}
+                      />
+                      <span>تسجيل تفريغ الشاحنات</span>
+                    </label>
+                    <label className="perm-item">
+                      <input
+                        type="checkbox"
+                        disabled={isAdminRow}
+                        checked={isAdminRow ? true : Boolean(item.canViewDispatchReport)}
+                        onChange={e => {
+                          updateUser(store, item.id, { canViewDispatchReport: e.target.checked });
+                          refresh();
+                        }}
+                      />
+                      <span>الاطلاع على تقارير الشركات</span>
+                    </label>
+                  </div>
                   <div className="activity-cell">
                     {activityTimestamp ? (
                       <>
@@ -1728,11 +2497,11 @@ input, select { outline: none; }
                           {item.lastAction || "تسجيل الدخول"}
                         </span>
                         <span className="activity-time">
-                          {formatDate(activityTimestamp)} ({formatRelativeTime(activityTimestamp)})
+                          {formatRelativeTime(activityTimestamp)}
                         </span>
                       </>
                     ) : (
-                      <span className="table-muted">لا يوجد نشاط مسجل بعد</span>
+                      <span className="table-muted">لا يوجد نشاط</span>
                     )}
                   </div>
                   <div>
@@ -1771,6 +2540,9 @@ input, select { outline: none; }
     function SettingsPanel({ store, user, refresh }) {
       const [newSilo, setNewSilo] = useState("");
       const [maxWeight, setMaxWeight] = useState("100");
+      const [newCompany, setNewCompany] = useState("");
+      const [companyError, setCompanyError] = useState("");
+
       const add = () => {
         if (!newSilo.trim() || Number(maxWeight) <= 0) return;
         addSilo(store, newSilo, Number(maxWeight), user.id);
@@ -1778,8 +2550,87 @@ input, select { outline: none; }
         setMaxWeight("100");
         refresh();
       };
+
+      const handleAddCompany = () => {
+        setCompanyError("");
+        try {
+          addCompany(store, newCompany, user.id);
+          setNewCompany("");
+          refresh();
+        } catch (err) {
+          setCompanyError(err instanceof Error ? err.message : "تعذر إضافة الشركة");
+        }
+      };
+
       return (
         <div className="settings-stack">
+          {/* التحكم في ميزة تفريغ الشركات */}
+          <div className="panel admin-panel">
+            <div className="panel-head">
+              <div>
+                <span className="eyebrow">الشحن والتفريغ</span>
+                <h2>إدارة ميزة تفريغ الشركات</h2>
+                <p>تفعيل أو إيقاف خيار تفريغ الشاحنات وإدارة قائمة الشركات المستفيدة.</p>
+              </div>
+              <Truck size={20} />
+            </div>
+
+            <div className={`feature-banner ${!store.dispatchEnabled ? "off" : ""}`}>
+              <div>
+                <strong>{store.dispatchEnabled ? "ميزة تفريغ الشركات مفعّلة حالياً" : "ميزة تفريغ الشركات متوقفة"}</strong>
+                <small>
+                  {store.dispatchEnabled
+                    ? "يظهر خيار التفريغ في نموذج الجمع وتقارير الشركات للمستخدمين المصرح لهم."
+                    : "تم إخفاء خيار التفريغ وتقارير الشركات عن جميع المستخدمين ويعمل النظام بالوضع العادي."}
+                </small>
+              </div>
+              <button
+                type="button"
+                className={`toggle ${store.dispatchEnabled ? "on" : ""}`}
+                onClick={() => {
+                  toggleDispatchFeature(store, !store.dispatchEnabled, user.id);
+                  refresh();
+                }}
+              >
+                <i />
+              </button>
+            </div>
+
+            <div className="silos-settings">
+              {(store.companies || []).map(company => (
+                <div className="setting-row" key={company.id}>
+                  <div className="silo-dot teal" />
+                  <div className="setting-name">
+                    <strong style={{ direction: "ltr", display: "inline-block" }}>{company.name}</strong>
+                    <small>{company.active ? "شركة نشطة في قائمة التفريغ" : "موقوفة مؤقتاً"}</small>
+                  </div>
+                  <button
+                    type="button"
+                    className={`toggle ${company.active ? "on" : ""}`}
+                    onClick={() => {
+                      updateCompany(store, company.id, { active: !company.active }, user.id);
+                      refresh();
+                    }}
+                  >
+                    <i />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div className="add-silo">
+              <input
+                value={newCompany}
+                onChange={e => setNewCompany(e.target.value)}
+                placeholder="اسم شركة جديدة (مثال: newbrik)"
+              />
+              <button type="button" className="secondary-btn" onClick={handleAddCompany}>
+                <Building2 size={16} /> إضافة شركة
+              </button>
+            </div>
+            {companyError && <div className="form-error" style={{ marginTop: 10 }}><X size={15} />{companyError}</div>}
+          </div>
+
           <div className="panel admin-panel">
             <div className="panel-head">
               <div>
@@ -1832,14 +2683,14 @@ input, select { outline: none; }
               <button className="secondary-btn" onClick={add}><PackagePlus size={16} /> إضافة سيلون</button>
             </div>
           </div>
+
           <div className="panel settings-info">
             <div className="info-icon"><ShieldCheck size={20} /></div>
             <div>
-              <h3>نموذج الصلاحيات</h3>
+              <h3>نموذج الصلاحيات ومعادلة التفريغ</h3>
               <p>
-                <strong>المدير:</strong> يراجع طلبات تسجيل الدخول (قبول/رفض/حذف)، يتابع آخر نشاط للمستخدمين، ويتحكم في السيلونات والسجلات.<br />
-                <strong>مدخل بيانات:</strong> يستطيع تسجيل جمع جديد وتعديل أو حذف القراءات التي أدخلها.<br />
-                <strong>شاهد فقط:</strong> يطلع على لوحة التحكم والأرشيف والتفاصيل ومشاركة التقارير دون القدرة على الإضافة أو التعديل.
+                <strong>معادلة الطحن عند التفريغ:</strong> صافي الطحن = (المجموع الجديد − المجموع السابق) + الكمية المفرّغة للشاحنات.<br />
+                <strong>التحكم بالصلاحيات:</strong> يستطيع المدير تفعيل أو إيقاف ميزة التفريغ بالكامل، وتحديد من يمكنه تسجيل الشحنات ومن يمكنه الاطلاع على تقارير الشركات من صفحة المستخدمين.
               </p>
             </div>
           </div>
@@ -1854,10 +2705,12 @@ input, select { outline: none; }
       const [editing, setEditing] = useState(null);
 
       const canCreate = user.role === "admin" || user.role === "editor";
+      const canSeeDispatchReports = canUserViewDispatchReport(store, user);
       const pendingCount = (store.pendingRequests || []).length;
       const refresh = () => onRefresh(loadStore());
       const go = (next) => {
         if (next === "new" && !canCreate) return;
+        if (next === "dispatchReports" && !canSeeDispatchReports) return;
         setScreen(next);
         setMobileNav(false);
         setEditing(null);
@@ -1870,6 +2723,10 @@ input, select { outline: none; }
         navItems.push({ id: "new", label: "جمع جديد", icon: <ClipboardPlus size={18} /> });
       }
       navItems.push({ id: "archive", label: "الأرشيف", icon: <Archive size={18} /> });
+
+      if (canSeeDispatchReports) {
+        navItems.push({ id: "dispatchReports", label: "تقارير الشركات", icon: <Truck size={18} /> });
+      }
 
       if (user.role === "admin") {
         navItems.push(
@@ -1917,8 +2774,8 @@ input, select { outline: none; }
             <div className="side-bottom">
               <div className="side-tip">
                 <Sparkles size={17} />
-                <strong>حساب الفرق التلقائي</strong>
-                <p>يتم طرح آخر مجموع مسجل من المجموع الجديد، وإذا كان أقل يُسجّل المجموع والفرق = 0.</p>
+                <strong>حساب الفرق والتفريغ</strong>
+                <p>يُحسب صافي الطحن تلقائياً: (الجديد − السابق) + شحنات التفريغ للشركات.</p>
               </div>
               <div className="profile-mini">
                 <div className="avatar">{user.displayName.slice(0, 1)}</div>
@@ -1965,7 +2822,7 @@ input, select { outline: none; }
                     <div>
                       <span className="eyebrow">إدخال سريع / {editing ? "تعديل نتيجة" : "جمع جديد"}</span>
                       <h1>{editing ? "تعديل نتيجة محفوظة" : "تسجيل جمع جديد"}</h1>
-                      <p>{editing ? "حدّث البيانات ثم احفظ التغييرات في الأرشيف." : "أدخل أوزان السيلونات والمدة (ساعات + دقائق) لحساب الفرق وسرعة الطحن."}</p>
+                      <p>{editing ? "حدّث البيانات ثم احفظ التغييرات في الأرشيف." : "أدخل أوزان السيلونات وتفريغ الشاحنات (إن وجد) لحساب صافي الطحن والسرعة."}</p>
                     </div>
                     <div className="heading-mark"><Gauge size={24} /></div>
                   </div>
@@ -1975,6 +2832,7 @@ input, select { outline: none; }
                       store={store}
                       user={user}
                       editItem={editing ?? undefined}
+                      onStoreChange={(next) => onRefresh(next)}
                       onSaved={() => { refresh(); setEditing(null); setScreen("archive"); }}
                       onCancel={editing ? () => setEditing(null) : undefined}
                     />
@@ -1988,7 +2846,7 @@ input, select { outline: none; }
                     <div>
                       <span className="eyebrow">تاريخ التشغيل</span>
                       <h1>الأرشيف</h1>
-                      <p>جميع نتائج الجمع محفوظة مع الفرق بين الجديد والسابق وسجل المشاهدة.</p>
+                      <p>جميع نتائج الجمع محفوظة مع الفرق وشحنات التفريغ وسجل المشاهدة.</p>
                     </div>
                     {canCreate && (
                       <button className="primary-btn" onClick={() => go("new")}><Plus size={18} /> جمع جديد</button>
@@ -2005,13 +2863,21 @@ input, select { outline: none; }
                 </div>
               )}
 
+              {screen === "dispatchReports" && canSeeDispatchReports && (
+                <DispatchReportsView
+                  store={store}
+                  user={user}
+                  onViewMeasurement={onView}
+                />
+              )}
+
               {screen === "users" && user.role === "admin" && (
                 <div className="page-wrap">
                   <div className="page-heading">
                     <div>
                       <span className="eyebrow">إدارة الوصول والنشاط</span>
                       <h1>فريق التشغيل والطلبات</h1>
-                      <p>مراجعة طلبات تسجيل الدخول، متابعة آخر نشاط للمستخدمين، وتعيين الصلاحيات.</p>
+                      <p>مراجعة طلبات تسجيل الدخول، وتعيين صلاحيات التفريغ وتقارير الشركات.</p>
                     </div>
                     <div className="heading-mark"><UsersRound size={24} /></div>
                   </div>
@@ -2024,8 +2890,8 @@ input, select { outline: none; }
                   <div className="page-heading">
                     <div>
                       <span className="eyebrow">إعدادات النظام</span>
-                      <h1>تهيئة القياس</h1>
-                      <p>أضف سيلونات جديدة وحدد الحد الأقصى المسموح لكل قراءة.</p>
+                      <h1>تهيئة القياس والشركات</h1>
+                      <p>تفعيل ميزة التفريغ، إدارة الشركات، وتحديد حدود السيلونات.</p>
                     </div>
                     <div className="heading-mark"><Settings2 size={24} /></div>
                   </div>
