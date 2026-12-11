@@ -7,7 +7,7 @@
   <meta name="description" content="Siloun Meter — سجل الطحن الذكي وإدارة قياسات السيلونات وتفريغ الشركات." />
   <title>Siloun Meter — سجل الطحن</title>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -269,7 +269,6 @@ input, select { outline: none; }
   background: #fffdf8;
 }
 
-/* Column proportions so all 6 columns fit 100% on phone and desktop */
 .matrix-table th:nth-child(1), .matrix-table td:nth-child(1) { width: 14%; }
 .matrix-table th:nth-child(2), .matrix-table td:nth-child(2) { width: 18.5%; }
 .matrix-table th:nth-child(3), .matrix-table td:nth-child(3) { width: 18.5%; }
@@ -277,7 +276,6 @@ input, select { outline: none; }
 .matrix-table th:nth-child(5), .matrix-table td:nth-child(5) { width: 15.5%; }
 .matrix-table th:nth-child(6), .matrix-table td:nth-child(6) { width: 15%; }
 
-/* Day Date Cell */
 .matrix-day-cell {
   width: auto;
 }
@@ -319,7 +317,6 @@ input, select { outline: none; }
   margin-top: 1px;
 }
 
-/* Shift Cell (Morning / Noon / Night) */
 .shift-cell-stack {
   display: flex;
   flex-direction: column;
@@ -429,7 +426,6 @@ input, select { outline: none; }
   font-size: 9px;
 }
 
-/* Daily Total & Yesterday Comparison Cells */
 .day-summary-cell {
   background: #fcfdfd;
   min-width: 0;
@@ -632,6 +628,39 @@ input, select { outline: none; }
   <script type="text/babel">
     const { useState, useEffect, useMemo } = React;
 
+    class ErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { error: null };
+      }
+      static getDerivedStateFromError(error) {
+        return { error };
+      }
+      componentDidCatch(error, info) {
+        console.error("Siloun Meter UI Error:", error, info);
+      }
+      render() {
+        if (this.state.error) {
+          return (
+            <div style={{ padding: 24, maxWidth: 620, margin: "40px auto", background: "#fff", border: "1px solid #f4d5d0", borderRadius: 14, color: "#1b2a35" }}>
+              <h2 style={{ color: "#d85c57", marginTop: 0 }}>حدث خطأ أثناء عرض الواجهة</h2>
+              <p style={{ fontSize: 13, lineHeight: 1.7 }}>
+                السبب: <code>{String(this.state.error?.message || this.state.error)}</code>
+              </p>
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() => this.setState({ error: null })}
+              >
+                إعادة محاولة العرض
+              </button>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
     function Icon({ name, size = 18, className = "" }) {
       const iconsMap = window.lucide && window.lucide.icons ? window.lucide.icons : null;
       const iconNode = iconsMap ? iconsMap[name] : null;
@@ -739,6 +768,7 @@ input, select { outline: none; }
 
     let dbRef = null;
     let cloudSyncStatus = "محلي";
+    let lastCloudWriteStamp = 0;
     const syncListeners = new Set();
 
     function notifySyncListeners() {
@@ -769,15 +799,10 @@ input, select { outline: none; }
     const SESSION_KEY = "siloun-meter-session-user-v2";
     let memoryStore = null;
 
-    // Default shift schedule:
-    // Day starts at 14:00 (2 PM) and ends next day at 14:00 (2 PM)
-    // Period 1 (الفترة 1 / الصباح): dayStartHour (14:00) -> period2Hour (22:00)
-    // Period 2 (الفترة 2 / الظهر): period2Hour (22:00) -> period3Hour (06:00)
-    // Period 3 (الفترة 3 / الليل): period3Hour (06:00) -> dayStartHour (14:00)
     const DEFAULT_SHIFT_CONFIG = {
-      dayStartHour: 14, // بداية اليوم التشغيلي (14:00 = الثانية ظهراً؛ كما يبدأ من 14:00 وينتهي 14:00 اليوم الموالي)
-      period2Hour: 22,  // بداية الفترة الثانية (22:00 = العاشرة مساءً)
-      period3Hour: 6,   // بداية الفترة الثالثة (06:00 = السادسة صباحاً، وتنتهي مع 14:00 الثانية ظهراً)
+      dayStartHour: 14,
+      period2Hour: 22,
+      period3Hour: 6,
     };
 
     const starterSilos = [
@@ -937,8 +962,15 @@ input, select { outline: none; }
           };
         }),
         pendingRequests: rawPending,
-        silos: rawSilos.length ? rawSilos : starterSilos,
-        companies: rawCompanies.length ? rawCompanies : starterCompanies,
+        silos: rawSilos.length ? rawSilos.map(s => ({
+          ...s,
+          maxWeight: Number(s.maxWeight) > 0 ? Number(s.maxWeight) : 100,
+          active: s.active !== false,
+        })) : starterSilos,
+        companies: rawCompanies.length ? rawCompanies.map(c => ({
+          ...c,
+          active: c.active !== false,
+        })) : starterCompanies,
         dispatchEnabled: safe.dispatchEnabled !== false,
         shiftConfig: normalizeShiftConfig(safe.shiftConfig),
         measurements: rawMeasurements.map(m => {
@@ -1011,6 +1043,8 @@ input, select { outline: none; }
       } catch {}
 
       if (options.syncCloud && dbRef) {
+        const writeStamp = Date.now();
+        lastCloudWriteStamp = writeStamp;
         const cloudPayload = {
           users: normalized.users,
           pendingRequests: normalized.pendingRequests,
@@ -1020,13 +1054,16 @@ input, select { outline: none; }
           shiftConfig: normalized.shiftConfig,
           measurements: normalized.measurements,
           updatedAt: new Date().toISOString(),
+          _writeStamp: writeStamp,
         };
         cloudSyncStatus = "جاري الحفظ...";
         notifySyncListeners();
         dbRef.set(cloudPayload)
           .then(() => {
-            cloudSyncStatus = "محفوظ في السحابة";
-            notifySyncListeners();
+            if (lastCloudWriteStamp === writeStamp) {
+              cloudSyncStatus = "محفوظ في السحابة";
+              notifySyncListeners();
+            }
           })
           .catch(() => {
             cloudSyncStatus = "محفوظ محلياً (تعذر الاتصال)";
@@ -1038,18 +1075,28 @@ input, select { outline: none; }
     function startCloudRealtimeSync(onRemoteUpdate) {
       if (!dbRef) return () => {};
 
+      const applyRemoteSnapshot = (val) => {
+        if (!val) return;
+        if (val._writeStamp && val._writeStamp === lastCloudWriteStamp) {
+          cloudSyncStatus = "محفوظ في السحابة";
+          notifySyncListeners();
+          return;
+        }
+        const localSessionId = loadLocalSessionUserId();
+        const merged = {
+          ...normalizeStoreData(val),
+          currentUserId: localSessionId,
+        };
+        saveStore(merged, { syncCloud: false });
+        cloudSyncStatus = "متصل ومزامن";
+        notifySyncListeners();
+        if (onRemoteUpdate) onRemoteUpdate(merged);
+      };
+
       dbRef.once("value").then((snapshot) => {
         const val = snapshot.val();
         if (val && (val.users || val.measurements || val.silos || val.pendingRequests || val.companies)) {
-          const localSessionId = loadLocalSessionUserId();
-          const merged = {
-            ...normalizeStoreData(val),
-            currentUserId: localSessionId,
-          };
-          saveStore(merged, { syncCloud: false });
-          cloudSyncStatus = "متصل ومزامن";
-          notifySyncListeners();
-          if (onRemoteUpdate) onRemoteUpdate(merged);
+          applyRemoteSnapshot(val);
         } else {
           const current = loadStore();
           if (current.users.length || current.measurements.length || current.pendingRequests.length) {
@@ -1065,17 +1112,7 @@ input, select { outline: none; }
       });
 
       const handleValue = (snapshot) => {
-        const val = snapshot.val();
-        if (!val) return;
-        const localSessionId = loadLocalSessionUserId();
-        const merged = {
-          ...normalizeStoreData(val),
-          currentUserId: localSessionId,
-        };
-        saveStore(merged, { syncCloud: false });
-        cloudSyncStatus = "متصل ومزامن";
-        notifySyncListeners();
-        if (onRemoteUpdate) onRemoteUpdate(merged);
+        applyRemoteSnapshot(snapshot.val());
       };
 
       dbRef.on("value", handleValue);
@@ -1341,28 +1378,18 @@ input, select { outline: none; }
       { val: "12", label: "ديسمبر (12)", short: "ديسمبر" },
     ];
 
-    // Computes minutes since dayStartHour within a 24h cycle [0, 1440)
     function minutesFromStart(hour, minute, startHour) {
       const totalMins = hour * 60 + minute;
       const startMins = startHour * 60;
       return (totalMins - startMins + 1440) % 1440;
     }
 
-    /**
-     * يحسب اليوم التشغيلي والفترة بناءً على إعدادات الأدمن:
-     * افتراضياً:
-     * - بداية اليوم التشغيلي (dayStartHour = 14 / 14:00 الثانية ظهراً) وينتهي 14:00 اليوم الموالي.
-     * - الفترة 1 (الصباح / بداية اليوم): من dayStartHour (14:00) إلى period2Hour (22:00)
-     * - الفترة 2 (الظهر): من period2Hour (22:00) إلى period3Hour (06:00)
-     * - الفترة 3 (الليل / الصباح المتأخر): من period3Hour (06:00) إلى dayStartHour (14:00) -> تنتهي مع 14:00 الثانية ظهراً!
-     */
     function getOperationalInfo(isoString, shiftConfig = DEFAULT_SHIFT_CONFIG) {
       const cfg = normalizeShiftConfig(shiftConfig);
       const dt = new Date(isoString);
       const hour = dt.getHours();
       const minute = dt.getMinutes();
 
-      // إذا كانت الساعة أقل من بداية اليوم التشغيلي (مثلاً 06:00 < 14:00)، فالقراءة تتبع اليوم التشغيلي السابق الذي بدأ 14:00 البارحة
       const opDate = new Date(dt);
       if (hour < cfg.dayStartHour) {
         opDate.setDate(opDate.getDate() - 1);
@@ -1379,7 +1406,6 @@ input, select { outline: none; }
       const p2Offset = minutesFromStart(cfg.period2Hour, 0, cfg.dayStartHour);
       const p3Offset = minutesFromStart(cfg.period3Hour, 0, cfg.dayStartHour);
 
-      // Build ordered boundaries from dayStartHour forward
       const boundaries = [
         { key: "morning", off: 0 },
         { key: "noon", off: p2Offset > 0 ? p2Offset : 480 },
@@ -1539,17 +1565,19 @@ input, select { outline: none; }
     }
 
     function addSilo(store, name, maxWeight, userId) {
-      const silo = { id: `s-${Date.now()}`, name: name.trim(), maxWeight, active: true };
+      const silo = { id: `s-${Date.now()}`, name: name.trim(), maxWeight: Number(maxWeight) > 0 ? Number(maxWeight) : 100, active: true };
       store.silos = [...store.silos, silo];
       recordUserActivity(store, userId, `إضافة سيلون (${silo.name})`);
       saveStore(store);
       return silo;
     }
 
-    function updateSilo(store, id, patch, userId) {
+    function updateSilo(store, id, patch, userId, shouldSync = true) {
       store.silos = store.silos.map(silo => silo.id === id ? { ...silo, ...patch } : silo);
-      recordUserActivity(store, userId, "تحديث إعدادات السيلونات");
-      saveStore(store);
+      if (shouldSync && userId) {
+        recordUserActivity(store, userId, "تحديث إعدادات السيلونات");
+      }
+      saveStore(store, { syncCloud: shouldSync });
     }
 
     function addCompany(store, name, userId) {
@@ -3382,8 +3410,12 @@ input, select { outline: none; }
     function SettingsPanel({ store, user, refresh }) {
       const [newSilo, setNewSilo] = useState("");
       const [maxWeight, setMaxWeight] = useState("100");
+      const [siloLimitsDraft, setSiloLimitsDraft] = useState(() =>
+        Object.fromEntries((store.silos || []).map(s => [s.id, String(s.maxWeight ?? 100)]))
+      );
       const [newCompany, setNewCompany] = useState("");
       const [companyError, setCompanyError] = useState("");
+      const [siloError, setSiloError] = useState("");
 
       const initialShift = normalizeShiftConfig(store.shiftConfig);
       const [dayStartHour, setDayStartHour] = useState(String(initialShift.dayStartHour));
@@ -3397,6 +3429,16 @@ input, select { outline: none; }
         setPeriod2Hour(String(cfg.period2Hour));
         setPeriod3Hour(String(cfg.period3Hour));
       }, [store.shiftConfig]);
+
+      useEffect(() => {
+        setSiloLimitsDraft(prev => {
+          const next = {};
+          (store.silos || []).forEach(s => {
+            next[s.id] = prev[s.id] !== undefined ? prev[s.id] : String(s.maxWeight ?? 100);
+          });
+          return next;
+        });
+      }, [store.silos]);
 
       const hoursOptions = Array.from({ length: 24 }, (_, h) => h);
 
@@ -3416,9 +3458,30 @@ input, select { outline: none; }
         refresh();
       };
 
+      const commitSiloLimit = (siloId) => {
+        setSiloError("");
+        const rawVal = siloLimitsDraft[siloId];
+        const parsed = Number(rawVal);
+        if (!rawVal || Number.isNaN(parsed) || parsed <= 0) {
+          setSiloError("الحد الأقصى للسيلون يجب أن يكون رقماً أكبر من 0");
+          const currentSilo = store.silos.find(s => s.id === siloId);
+          if (currentSilo) {
+            setSiloLimitsDraft(prev => ({ ...prev, [siloId]: String(currentSilo.maxWeight) }));
+          }
+          return;
+        }
+        updateSilo(store, siloId, { maxWeight: parsed }, user.id, true);
+        refresh();
+      };
+
       const add = () => {
-        if (!newSilo.trim() || Number(maxWeight) <= 0) return;
-        addSilo(store, newSilo, Number(maxWeight), user.id);
+        setSiloError("");
+        const parsedMax = Number(maxWeight);
+        if (!newSilo.trim() || Number.isNaN(parsedMax) || parsedMax <= 0) {
+          setSiloError("أدخل اسم السيلون وحداً أقصى أكبر من 0");
+          return;
+        }
+        addSilo(store, newSilo, parsedMax, user.id);
         setNewSilo("");
         setMaxWeight("100");
         refresh();
@@ -3436,9 +3499,9 @@ input, select { outline: none; }
       };
 
       const previewRanges = getShiftRanges({
-        dayStartHour: Number(dayStartHour),
-        period2Hour: Number(period2Hour),
-        period3Hour: Number(period3Hour),
+        dayStartHour: normalizeHour(dayStartHour, DEFAULT_SHIFT_CONFIG.dayStartHour),
+        period2Hour: normalizeHour(period2Hour, DEFAULT_SHIFT_CONFIG.period2Hour),
+        period3Hour: normalizeHour(period3Hour, DEFAULT_SHIFT_CONFIG.period3Hour),
       });
 
       return (
@@ -3490,7 +3553,7 @@ input, select { outline: none; }
 
                 <div className="period-config-card">
                   <strong>بداية الفترة الثالثة</strong>
-                  <small>مثال: 06:00 (6 صباحاً) وتستمر حتى {formatHour24(Number(dayStartHour))}</small>
+                  <small>مثال: 06:00 (6 صباحاً) وتستمر حتى {formatHour24(normalizeHour(dayStartHour, DEFAULT_SHIFT_CONFIG.dayStartHour))}</small>
                   <select
                     className="period-select"
                     style={{ width: "100%" }}
@@ -3615,7 +3678,7 @@ input, select { outline: none; }
               <SlidersHorizontal size={20} />
             </div>
             <div className="silos-settings">
-              {store.silos.map(silo => (
+              {(store.silos || []).map(silo => (
                 <div className="setting-row" key={silo.id}>
                   <div className="silo-dot" />
                   <div className="setting-name">
@@ -3628,10 +3691,17 @@ input, select { outline: none; }
                       type="number"
                       min="1"
                       step="0.001"
-                      value={silo.maxWeight}
+                      value={siloLimitsDraft[silo.id] ?? String(silo.maxWeight)}
                       onChange={e => {
-                        updateSilo(store, silo.id, { maxWeight: Number(e.target.value) }, user.id);
-                        refresh();
+                        const val = e.target.value;
+                        setSiloLimitsDraft(prev => ({ ...prev, [silo.id]: val }));
+                      }}
+                      onBlur={() => commitSiloLimit(silo.id)}
+                      onKeyDown={e => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          commitSiloLimit(silo.id);
+                        }
                       }}
                     />
                     <em>طن</em>
@@ -3639,7 +3709,7 @@ input, select { outline: none; }
                   <button
                     className={`toggle ${silo.active ? "on" : ""}`}
                     onClick={() => {
-                      updateSilo(store, silo.id, { active: !silo.active }, user.id);
+                      updateSilo(store, silo.id, { active: !silo.active }, user.id, true);
                       refresh();
                     }}
                   >
@@ -3656,6 +3726,7 @@ input, select { outline: none; }
               </div>
               <button className="secondary-btn" onClick={add}><PackagePlus size={16} /> إضافة سيلون</button>
             </div>
+            {siloError && <div className="form-error" style={{ marginTop: 10 }}><X size={15} />{siloError}</div>}
           </div>
 
           <div className="panel settings-info">
@@ -3688,6 +3759,7 @@ input, select { outline: none; }
       const go = (next) => {
         if (next === "new" && !canCreate) return;
         if (next === "dispatchReports" && !canSeeDispatchReports) return;
+        if ((next === "users" || next === "settings") && user.role !== "admin") return;
         setScreen(next);
         setMobileNav(false);
         setEditing(null);
@@ -3949,10 +4021,14 @@ input, select { outline: none; }
     const rootEl = document.getElementById("root");
     if (window.React && window.ReactDOM && rootEl) {
       const root = ReactDOM.createRoot(rootEl);
-      root.render(<Home />);
+      root.render(
+        <ErrorBoundary>
+          <Home />
+        </ErrorBoundary>
+      );
     } else if (rootEl) {
       rootEl.innerHTML = `<div style="padding:24px;font-family:sans-serif;text-align:center;">تعذر تحميل مكتبات التشغيل (تأكد من الاتصال بالإنترنت لتحميل React و Babel).</div>`;
     }
   </script>
 </body>
-  </html>
+</html>
