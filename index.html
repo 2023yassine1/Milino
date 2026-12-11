@@ -816,6 +816,7 @@ input, select { outline: none; }
       dayStartHour: 14,
       period2Hour: 22,
       period3Hour: 6,
+      targetFillSum: 290,
     };
 
     const starterSilos = [
@@ -898,12 +899,19 @@ input, select { outline: none; }
       return fallback;
     }
 
+    function normalizeTargetFillSum(val, fallback = DEFAULT_SHIFT_CONFIG.targetFillSum) {
+      const n = Number(val);
+      if (Number.isFinite(n) && n >= 0) return n;
+      return fallback;
+    }
+
     function normalizeShiftConfig(cfg) {
       const safe = cfg && typeof cfg === "object" ? cfg : {};
       return {
         dayStartHour: normalizeHour(safe.dayStartHour, DEFAULT_SHIFT_CONFIG.dayStartHour),
         period2Hour: normalizeHour(safe.period2Hour, DEFAULT_SHIFT_CONFIG.period2Hour),
         period3Hour: normalizeHour(safe.period3Hour, DEFAULT_SHIFT_CONFIG.period3Hour),
+        targetFillSum: normalizeTargetFillSum(safe.targetFillSum, DEFAULT_SHIFT_CONFIG.targetFillSum),
       };
     }
 
@@ -1282,10 +1290,30 @@ input, select { outline: none; }
       return Number(value || 0).toFixed(3);
     }
 
-    function formatSignedTon(value) {
-      const num = Number(value || 0);
-      if (Math.abs(num) < 0.0005) return "0.000";
-      return `${num > 0 ? "+" : ""}${num.toFixed(3)}`;
+    function formatRemainingFill(targetSum, currentSum) {
+      const target = Number(targetSum || 0);
+      const current = Number(currentSum || 0);
+      const diff = current - target;
+      if (Math.abs(diff) < 0.0005) {
+        return {
+          badgeText: "0.000 طن",
+          state: "zero",
+          subText: `مكتمل (${formatTon(target)} طن)`,
+        };
+      }
+      if (diff > 0) {
+        return {
+          badgeText: `+${formatTon(diff)} طن`,
+          state: "plus",
+          subText: `فائض عن ${formatTon(target)} طن`,
+        };
+      }
+      const remaining = Math.abs(diff);
+      return {
+        badgeText: `${formatTon(remaining)} طن`,
+        state: "minus",
+        subText: `متبقي للإمتلاء (${formatTon(target)} طن)`,
+      };
     }
 
     function formatKg(value) {
@@ -1441,14 +1469,6 @@ input, select { outline: none; }
       };
     }
 
-    function getPreviousDateKey(dateKey) {
-      const [y, m, d] = dateKey.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
-      dt.setDate(dt.getDate() - 1);
-      const pad = (n) => String(n).padStart(2, "0");
-      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
-    }
-
     function getShiftLabel(period) {
       if (period === "morning") return "فترة الصباح (بداية اليوم)";
       if (period === "noon") return "فترة الظهر";
@@ -1559,7 +1579,7 @@ input, select { outline: none; }
         recordUserActivity(
           store,
           userId,
-          `تحديث مواقيت اليوم (${formatHour24(store.shiftConfig.dayStartHour)})`
+          `تحديث مواقيت اليوم (${formatHour24(store.shiftConfig.dayStartHour)}) ونسبة الامتلاء (${formatTon(store.shiftConfig.targetFillSum)} طن)`
         );
       }
       saveStore(store);
@@ -1694,7 +1714,6 @@ input, select { outline: none; }
               const theme = getSiloFillTheme(pct);
               const clipId = `silo-clip-${silo.id}-${idx}`;
 
-              // Inner chamber geometry inside SVG (viewBox 0 0 110 132)
               const chamberTop = 26;
               const chamberHeight = 84;
               const chamberBottom = chamberTop + chamberHeight;
@@ -1727,7 +1746,6 @@ input, select { outline: none; }
                         </linearGradient>
                       </defs>
 
-                      {/* Silo conical roof & legs */}
                       <path
                         d="M 20 26 L 55 7 L 90 26 Z"
                         fill="#1d3445"
@@ -1737,12 +1755,10 @@ input, select { outline: none; }
                       />
                       <circle cx="55" cy="6" r="3" fill="#f28c28" />
 
-                      {/* Support legs */}
                       <line x1="25" y1="110" x2="21" y2="128" stroke="#71808b" strokeWidth="3" strokeLinecap="round" />
                       <line x1="85" y1="110" x2="89" y2="128" stroke="#71808b" strokeWidth="3" strokeLinecap="round" />
                       <path d="M 38 110 L 55 123 L 72 110" fill="none" stroke="#122332" strokeWidth="2.5" strokeLinejoin="round" />
 
-                      {/* Empty tank background */}
                       <rect
                         x="23"
                         y={chamberTop}
@@ -1754,7 +1770,6 @@ input, select { outline: none; }
                         strokeWidth="2.2"
                       />
 
-                      {/* Filled material */}
                       <g clipPath={`url(#${clipId})`}>
                         {pct > 0 && (
                           <rect
@@ -1774,7 +1789,6 @@ input, select { outline: none; }
                         )}
                       </g>
 
-                      {/* Percentage scale ticks on the side */}
                       {[0, 25, 50, 75, 100].map(mark => {
                         const yPos = chamberBottom - (mark / 100) * chamberHeight;
                         return (
@@ -1801,7 +1815,6 @@ input, select { outline: none; }
                         );
                       })}
 
-                      {/* Crisp outer border over fill */}
                       <rect
                         x="23"
                         y={chamberTop}
@@ -2507,6 +2520,7 @@ input, select { outline: none; }
       const shiftConfig = normalizeShiftConfig(store.shiftConfig);
       const ranges = getShiftRanges(shiftConfig);
       const nowOp = getOperationalInfo(new Date().toISOString(), shiftConfig);
+      const targetFillSum = shiftConfig.targetFillSum;
 
       const [selectedYear, setSelectedYear] = useState(nowOp.year);
       const [selectedMonth, setSelectedMonth] = useState(nowOp.month);
@@ -2554,20 +2568,6 @@ input, select { outline: none; }
           row.dayDispatchedTotal = row.allItems.reduce((s, m) => s + (Number(m.dispatchedTotal) || 0), 0);
           const lastItem = row.allItems[row.allItems.length - 1];
           row.endOfDaySiloTotal = lastItem ? Number(lastItem.total || 0) : 0;
-        });
-
-        map.forEach(row => {
-          const prevKey = getPreviousDateKey(row.dateKey);
-          const yesterdayRow = map.get(prevKey);
-          if (yesterdayRow) {
-            row.hasYesterday = true;
-            row.yesterdayMilledTotal = yesterdayRow.dayMilledTotal;
-            row.diffFromYesterday = row.dayMilledTotal - yesterdayRow.dayMilledTotal;
-          } else {
-            row.hasYesterday = false;
-            row.yesterdayMilledTotal = null;
-            row.diffFromYesterday = null;
-          }
         });
 
         const yearsArr = Array.from(ySet).sort((a, b) => Number(b) - Number(a));
@@ -2765,6 +2765,10 @@ input, select { outline: none; }
               <span>إجمالي المطحون في الشهر:</span>
               <strong style={{ color: "var(--orange-dark)" }}>{formatTon(monthTotals.milledSum)} طن</strong>
             </div>
+            <div className="month-summary-item">
+              <span>نسبة الامتلاء المحددة:</span>
+              <strong style={{ color: "var(--navy)" }}>{formatTon(targetFillSum)} طن</strong>
+            </div>
             {showDispatch && monthTotals.dispatchedSum > 0 && (
               <div className="month-summary-item">
                 <span>تفريغ الشركات:</span>
@@ -2800,33 +2804,14 @@ input, select { outline: none; }
                       <small>{ranges.nightLabel}</small>
                     </th>
                     <th>مجموع اليوم<small>إجمالي المطحون / الرصيد</small></th>
-                    <th>مقارنة بالأمس<small>الفارق (+/- طن)</small></th>
+                    <th>كم تبقى للإمتلاء<small>الهدف: {formatTon(targetFillSum)} طن</small></th>
                   </tr>
                 </thead>
                 <tbody>
                   {visibleDays.map(row => {
                     const isToday = row.dateKey === nowOp.dateKey;
                     const weekdayName = row.opDateObj.toLocaleDateString("ar-MA", { weekday: "long" });
-
-                    let diffClass = "zero";
-                    let diffText = "—";
-                    let diffNote = "لا توجد بيانات للأمس";
-
-                    if (row.hasYesterday && row.diffFromYesterday !== null) {
-                      if (row.diffFromYesterday > 0.0005) {
-                        diffClass = "plus";
-                        diffText = `${formatSignedTon(row.diffFromYesterday)} طن`;
-                        diffNote = `أكثر من أمس (${formatTon(row.yesterdayMilledTotal)} طن)`;
-                      } else if (row.diffFromYesterday < -0.0005) {
-                        diffClass = "minus";
-                        diffText = `${formatSignedTon(row.diffFromYesterday)} طن`;
-                        diffNote = `أقل من أمس (${formatTon(row.yesterdayMilledTotal)} طن)`;
-                      } else {
-                        diffClass = "zero";
-                        diffText = "0.000 طن";
-                        diffNote = "مطابق لمجموع الأمس";
-                      }
-                    }
+                    const remInfo = formatRemainingFill(targetFillSum, row.endOfDaySiloTotal);
 
                     return (
                       <tr key={row.dateKey} className={isToday ? "today-row" : ""}>
@@ -2856,12 +2841,12 @@ input, select { outline: none; }
                           </div>
                         </td>
                         <td className="day-summary-cell">
-                          <span className={`diff-badge ${diffClass}`}>
-                            {diffClass === "plus" && <TrendingUp size={13} />}
-                            {diffClass === "minus" && <TrendingDown size={13} />}
-                            {diffText}
+                          <span className={`diff-badge ${remInfo.state}`}>
+                            {remInfo.state === "plus" && <TrendingUp size={13} />}
+                            {remInfo.state === "minus" && <TrendingDown size={13} />}
+                            {remInfo.badgeText}
                           </span>
-                          <span className="diff-sub-label">{diffNote}</span>
+                          <span className="diff-sub-label">{remInfo.subText}</span>
                         </td>
                       </tr>
                     );
@@ -3647,6 +3632,7 @@ input, select { outline: none; }
       const [dayStartHour, setDayStartHour] = useState(String(initialShift.dayStartHour));
       const [period2Hour, setPeriod2Hour] = useState(String(initialShift.period2Hour));
       const [period3Hour, setPeriod3Hour] = useState(String(initialShift.period3Hour));
+      const [targetFillSum, setTargetFillSum] = useState(String(initialShift.targetFillSum));
       const [shiftSavedMsg, setShiftSavedMsg] = useState("");
 
       useEffect(() => {
@@ -3654,22 +3640,26 @@ input, select { outline: none; }
         setDayStartHour(String(cfg.dayStartHour));
         setPeriod2Hour(String(cfg.period2Hour));
         setPeriod3Hour(String(cfg.period3Hour));
+        setTargetFillSum(String(cfg.targetFillSum));
       }, [store.shiftConfig]);
 
       const hoursOptions = Array.from({ length: 24 }, (_, h) => h);
 
       const handleSaveShiftConfig = (e) => {
         e.preventDefault();
+        const cleanTarget = normalizeTargetFillSum(targetFillSum, DEFAULT_SHIFT_CONFIG.targetFillSum);
         updateShiftConfig(
           store,
           {
             dayStartHour: Number(dayStartHour),
             period2Hour: Number(period2Hour),
             period3Hour: Number(period3Hour),
+            targetFillSum: cleanTarget,
           },
           user.id
         );
-        setShiftSavedMsg("تم حفظ مواقيت بداية اليوم والفترات وتحديث ترتيب الأرشيف.");
+        setTargetFillSum(String(cleanTarget));
+        setShiftSavedMsg("تم حفظ مواقيت اليوم ونسبة الامتلاء المستهدفة وتحديث الأرشيف.");
         setTimeout(() => setShiftSavedMsg(""), 2500);
         refresh();
       };
@@ -3704,10 +3694,10 @@ input, select { outline: none; }
           <div className="panel admin-panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">إعدادات اليوم التشغيلي للأدمن</span>
-                <h2>تعديل بداية اليوم والفترات ونهاية الدورة</h2>
+                <span className="eyebrow">إعدادات اليوم التشغيلي والامتلاء للأدمن</span>
+                <h2>تعديل بداية اليوم، الفترات، ونسبة امتلاء مجموع السيلونات</h2>
                 <p>
-                  حدّد ساعة بداية اليوم التشغيلي (والتي تنتهي عندها الدورة السابقة) وتوقيت الفترات الثلاث لترتيب الأرشيف بدقة.
+                  حدّد نسبة الامتلاء المستهدفة لمجموع السيلونات الأربعة (مثلاً 290 طن) ليظهر في الأرشيف كم تبقى للإمتلاء أو الفائض (+).
                 </p>
               </div>
               <Clock3 size={20} />
@@ -3761,13 +3751,31 @@ input, select { outline: none; }
                 </div>
               </div>
 
+              <div className="period-config-card" style={{ marginTop: 12 }}>
+                <strong>نسبة الامتلاء المستهدفة لمجموع السيلونات (طن)</strong>
+                <small>مثال: 290 — إذا كان مجموع اليوم 270 يظهر 20 في الباقي، وإذا تجاوز 290 يظهر + الفارق</small>
+                <div className="input-with-unit" style={{ maxWidth: 260 }}>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.001"
+                    value={targetFillSum}
+                    onChange={e => setTargetFillSum(e.target.value)}
+                    placeholder="290"
+                    style={{ height: 38, background: "#fff", direction: "ltr", textAlign: "right" }}
+                  />
+                  <span>طن</span>
+                </div>
+              </div>
+
               <div className="formula-note" style={{ marginTop: 12 }}>
                 <History size={17} />
                 <span>
                   الدورة اليومية: <strong>{previewRanges.dayWindowLabel}</strong> ·
                   الفترة 1: <strong>{previewRanges.morningLabel}</strong> ·
                   الفترة 2: <strong>{previewRanges.noonLabel}</strong> ·
-                  الفترة 3: <strong>{previewRanges.nightLabel}</strong>
+                  الفترة 3: <strong>{previewRanges.nightLabel}</strong> ·
+                  نسبة الامتلاء: <strong>{formatTon(normalizeTargetFillSum(targetFillSum, 0))} طن</strong>
                 </span>
               </div>
 
@@ -3779,7 +3787,7 @@ input, select { outline: none; }
 
               <div style={{ marginTop: 14, display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <button type="submit" className="primary-btn">
-                  <Check size={16} /> حفظ مواقيت الأرشيف
+                  <Check size={16} /> حفظ مواقيت الأرشيف ونسبة الامتلاء
                 </button>
                 <button
                   type="button"
@@ -3788,9 +3796,10 @@ input, select { outline: none; }
                     setDayStartHour(String(DEFAULT_SHIFT_CONFIG.dayStartHour));
                     setPeriod2Hour(String(DEFAULT_SHIFT_CONFIG.period2Hour));
                     setPeriod3Hour(String(DEFAULT_SHIFT_CONFIG.period3Hour));
+                    setTargetFillSum(String(DEFAULT_SHIFT_CONFIG.targetFillSum));
                   }}
                 >
-                  استعادة الافتراضي (14:00)
+                  استعادة الافتراضي (14:00 · 290 طن)
                 </button>
               </div>
             </form>
@@ -3921,7 +3930,7 @@ input, select { outline: none; }
               <h3>نموذج اليوم التشغيلي والمصفوفة</h3>
               <p>
                 <strong>توقيت اليوم التشغيلي:</strong> يبدأ اليوم من {formatHour24(initialShift.dayStartHour)} وينتهي {formatHour24(initialShift.dayStartHour)} اليوم الموالي حتى لا تختلط قراءات الصباح مع طحن الليلة السابقة.<br />
-                <strong>معادلة الطحن:</strong> صافي الطحن = (المجموع الجديد − المجموع السابق) + الكمية المفرّغة للشاحنات.
+                <strong>كم تبقى للإمتلاء:</strong> يُقارن مجموع اليوم مع نسبة الامتلاء المحددة ({formatTon(initialShift.targetFillSum)} طن) ليعرض المتبقي أو الفائض (+).
               </p>
             </div>
           </div>
@@ -4009,7 +4018,7 @@ input, select { outline: none; }
               <div className="side-tip">
                 <Sparkles size={17} />
                 <strong>اليوم {ranges.dayWindowLabel}</strong>
-                <p>تنتهي الدورة مع {formatHour24(shiftConfig.dayStartHour)} لترتيب أفضل للأرشيف ومقارنة الأمس.</p>
+                <p>تنتهي الدورة مع {formatHour24(shiftConfig.dayStartHour)} لترتيب أفضل للأرشيف وحساب المتبقي للإمتلاء.</p>
               </div>
               <div className="profile-mini">
                 <div className="avatar">{user.displayName.slice(0, 1)}</div>
@@ -4088,7 +4097,7 @@ input, select { outline: none; }
                       <div>
                         <span className="eyebrow">سجل التشغيل الشهري</span>
                         <h1>الأرشيف</h1>
-                        <p>مصفوفة يومية ({ranges.dayWindowLabel}) مع الفترات الثلاث ومقارنة الأمس.</p>
+                        <p>مصفوفة يومية ({ranges.dayWindowLabel}) مع الفترات الثلاث وكم تبقى للإمتلاء.</p>
                       </div>
                       {canCreate && (
                         <button className="primary-btn" onClick={() => go("new")}><Plus size={18} /> جمع جديد</button>
@@ -4134,7 +4143,7 @@ input, select { outline: none; }
                       <div>
                         <span className="eyebrow">إعدادات النظام</span>
                         <h1>تهيئة القياس والشركات</h1>
-                        <p>تعديل مواقيت اليوم والفترات للأدمن، إدارة التفريغ والشركات، وحدود السيلونات.</p>
+                        <p>تعديل مواقيت اليوم ونسبة الامتلاء للأدمن، إدارة التفريغ والشركات، وحدود السيلونات.</p>
                       </div>
                       <div className="heading-mark"><Settings2 size={24} /></div>
                     </div>
