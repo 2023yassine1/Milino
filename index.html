@@ -632,6 +632,40 @@ input, select { outline: none; }
   <script type="text/babel">
     const { useState, useEffect, useMemo } = React;
 
+    class ErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false, errorMessage: "" };
+      }
+      static getDerivedStateFromError(error) {
+        return {
+          hasError: true,
+          errorMessage: error instanceof Error ? error.message : "حدث خطأ غير متوقع في عرض الصفحة",
+        };
+      }
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div style={{ padding: 24, maxWidth: 560, margin: "40px auto", background: "#fff", border: "1px solid #f4d5d0", borderRadius: 14, textAlign: "center" }}>
+              <h3 style={{ color: "#c94641", marginTop: 0 }}>تعذر عرض هذه الصفحة</h3>
+              <p style={{ color: "#71808b", fontSize: 13 }}>{this.state.errorMessage}</p>
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() => {
+                  this.setState({ hasError: false, errorMessage: "" });
+                  if (this.props.onReset) this.props.onReset();
+                }}
+              >
+                العودة إلى لوحة التحكم
+              </button>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
     function Icon({ name, size = 18, className = "" }) {
       const iconsMap = window.lucide && window.lucide.icons ? window.lucide.icons : null;
       const iconNode = iconsMap ? iconsMap[name] : null;
@@ -769,15 +803,10 @@ input, select { outline: none; }
     const SESSION_KEY = "siloun-meter-session-user-v2";
     let memoryStore = null;
 
-    // Default shift schedule:
-    // Day starts at 14:00 (2 PM) and ends next day at 14:00 (2 PM)
-    // Period 1 (الفترة 1 / الصباح): dayStartHour (14:00) -> period2Hour (22:00)
-    // Period 2 (الفترة 2 / الظهر): period2Hour (22:00) -> period3Hour (06:00)
-    // Period 3 (الفترة 3 / الليل): period3Hour (06:00) -> dayStartHour (14:00)
     const DEFAULT_SHIFT_CONFIG = {
-      dayStartHour: 14, // بداية اليوم التشغيلي (14:00 = الثانية ظهراً؛ كما يبدأ من 14:00 وينتهي 14:00 اليوم الموالي)
-      period2Hour: 22,  // بداية الفترة الثانية (22:00 = العاشرة مساءً)
-      period3Hour: 6,   // بداية الفترة الثالثة (06:00 = السادسة صباحاً، وتنتهي مع 14:00 الثانية ظهراً)
+      dayStartHour: 14,
+      period2Hour: 22,
+      period3Hour: 6,
     };
 
     const starterSilos = [
@@ -1341,28 +1370,18 @@ input, select { outline: none; }
       { val: "12", label: "ديسمبر (12)", short: "ديسمبر" },
     ];
 
-    // Computes minutes since dayStartHour within a 24h cycle [0, 1440)
     function minutesFromStart(hour, minute, startHour) {
       const totalMins = hour * 60 + minute;
       const startMins = startHour * 60;
       return (totalMins - startMins + 1440) % 1440;
     }
 
-    /**
-     * يحسب اليوم التشغيلي والفترة بناءً على إعدادات الأدمن:
-     * افتراضياً:
-     * - بداية اليوم التشغيلي (dayStartHour = 14 / 14:00 الثانية ظهراً) وينتهي 14:00 اليوم الموالي.
-     * - الفترة 1 (الصباح / بداية اليوم): من dayStartHour (14:00) إلى period2Hour (22:00)
-     * - الفترة 2 (الظهر): من period2Hour (22:00) إلى period3Hour (06:00)
-     * - الفترة 3 (الليل / الصباح المتأخر): من period3Hour (06:00) إلى dayStartHour (14:00) -> تنتهي مع 14:00 الثانية ظهراً!
-     */
     function getOperationalInfo(isoString, shiftConfig = DEFAULT_SHIFT_CONFIG) {
       const cfg = normalizeShiftConfig(shiftConfig);
       const dt = new Date(isoString);
       const hour = dt.getHours();
       const minute = dt.getMinutes();
 
-      // إذا كانت الساعة أقل من بداية اليوم التشغيلي (مثلاً 06:00 < 14:00)، فالقراءة تتبع اليوم التشغيلي السابق الذي بدأ 14:00 البارحة
       const opDate = new Date(dt);
       if (hour < cfg.dayStartHour) {
         opDate.setDate(opDate.getDate() - 1);
@@ -1379,7 +1398,6 @@ input, select { outline: none; }
       const p2Offset = minutesFromStart(cfg.period2Hour, 0, cfg.dayStartHour);
       const p3Offset = minutesFromStart(cfg.period3Hour, 0, cfg.dayStartHour);
 
-      // Build ordered boundaries from dayStartHour forward
       const boundaries = [
         { key: "morning", off: 0 },
         { key: "noon", off: p2Offset > 0 ? p2Offset : 480 },
@@ -1425,7 +1443,7 @@ input, select { outline: none; }
     function getShiftLabel(period) {
       if (period === "morning") return "فترة الصباح (بداية اليوم)";
       if (period === "noon") return "فترة الظهر";
-      return "فترة الليل (تنتهي 14:00)";
+      return "فترة الليل";
     }
 
     function makeShareText(measurement, silos, showDispatch = true, shiftConfig = DEFAULT_SHIFT_CONFIG) {
@@ -3443,7 +3461,6 @@ input, select { outline: none; }
 
       return (
         <div className="settings-stack">
-          {/* قسم تعديل مواقيت بداية اليوم والفترات للأدمن */}
           <div className="panel admin-panel">
             <div className="panel-head">
               <div>
@@ -3789,100 +3806,102 @@ input, select { outline: none; }
             </header>
 
             <main className="content">
-              {screen === "dashboard" && (
-                <Dashboard
-                  store={store}
-                  user={user}
-                  go={go}
-                  onView={onView}
-                  onEdit={item => { setEditing(item); setScreen("new"); }}
-                  onDelete={onDelete}
-                />
-              )}
-
-              {screen === "new" && canCreate && (
-                <div className="page-wrap">
-                  <div className="page-heading">
-                    <div>
-                      <span className="eyebrow">إدخال سريع / {editing ? "تعديل نتيجة" : "جمع جديد"}</span>
-                      <h1>{editing ? "تعديل نتيجة محفوظة" : "تسجيل جمع جديد"}</h1>
-                      <p>{editing ? "حدّث البيانات ثم احفظ التغييرات في الأرشيف." : "أدخل أوزان السيلونات وتفريغ الشاحنات (إن وجد) لحساب صافي الطحن والسرعة."}</p>
-                    </div>
-                    <div className="heading-mark"><Gauge size={24} /></div>
-                  </div>
-                  <div className="form-panel panel">
-                    <MeasurementForm
-                      key={editing?.id ?? "new"}
-                      store={store}
-                      user={user}
-                      editItem={editing ?? undefined}
-                      onStoreChange={(next) => onRefresh(next)}
-                      onSaved={() => { refresh(); setEditing(null); setScreen("archive"); }}
-                      onCancel={editing ? () => setEditing(null) : undefined}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {screen === "archive" && (
-                <div className="page-wrap">
-                  <div className="page-heading">
-                    <div>
-                      <span className="eyebrow">سجل التشغيل الشهري</span>
-                      <h1>الأرشيف</h1>
-                      <p>مصفوفة يومية ({ranges.dayWindowLabel}) مع الفترات الثلاث ومقارنة الأمس.</p>
-                    </div>
-                    {canCreate && (
-                      <button className="primary-btn" onClick={() => go("new")}><Plus size={18} /> جمع جديد</button>
-                    )}
-                  </div>
-                  <DailyMatrixArchive
+              <ErrorBoundary key={screen} onReset={() => setScreen("dashboard")}>
+                {screen === "dashboard" && (
+                  <Dashboard
                     store={store}
                     user={user}
+                    go={go}
                     onView={onView}
                     onEdit={item => { setEditing(item); setScreen("new"); }}
                     onDelete={onDelete}
-                    onNew={() => go("new")}
-                    compactMode={false}
                   />
-                </div>
-              )}
+                )}
 
-              {screen === "dispatchReports" && canSeeDispatchReports && (
-                <DispatchReportsView
-                  store={store}
-                  user={user}
-                  onViewMeasurement={onView}
-                />
-              )}
-
-              {screen === "users" && user.role === "admin" && (
-                <div className="page-wrap">
-                  <div className="page-heading">
-                    <div>
-                      <span className="eyebrow">إدارة الوصول والنشاط</span>
-                      <h1>فريق التشغيل والطلبات</h1>
-                      <p>مراجعة طلبات تسجيل الدخول، وتعيين صلاحيات التفريغ وتقارير الشركات.</p>
+                {screen === "new" && canCreate && (
+                  <div className="page-wrap">
+                    <div className="page-heading">
+                      <div>
+                        <span className="eyebrow">إدخال سريع / {editing ? "تعديل نتيجة" : "جمع جديد"}</span>
+                        <h1>{editing ? "تعديل نتيجة محفوظة" : "تسجيل جمع جديد"}</h1>
+                        <p>{editing ? "حدّث البيانات ثم احفظ التغييرات في الأرشيف." : "أدخل أوزان السيلونات وتفريغ الشاحنات (إن وجد) لحساب صافي الطحن والسرعة."}</p>
+                      </div>
+                      <div className="heading-mark"><Gauge size={24} /></div>
                     </div>
-                    <div className="heading-mark"><UsersRound size={24} /></div>
-                  </div>
-                  <UsersPanel store={store} user={user} refresh={refresh} />
-                </div>
-              )}
-
-              {screen === "settings" && user.role === "admin" && (
-                <div className="page-wrap">
-                  <div className="page-heading">
-                    <div>
-                      <span className="eyebrow">إعدادات النظام</span>
-                      <h1>تهيئة القياس والشركات</h1>
-                      <p>تعديل مواقيت اليوم والفترات للأدمن، إدارة التفريغ والشركات، وحدود السيلونات.</p>
+                    <div className="form-panel panel">
+                      <MeasurementForm
+                        key={editing?.id ?? "new"}
+                        store={store}
+                        user={user}
+                        editItem={editing ?? undefined}
+                        onStoreChange={(next) => onRefresh(next)}
+                        onSaved={() => { refresh(); setEditing(null); setScreen("archive"); }}
+                        onCancel={editing ? () => setEditing(null) : undefined}
+                      />
                     </div>
-                    <div className="heading-mark"><Settings2 size={24} /></div>
                   </div>
-                  <SettingsPanel store={store} user={user} refresh={refresh} />
-                </div>
-              )}
+                )}
+
+                {screen === "archive" && (
+                  <div className="page-wrap">
+                    <div className="page-heading">
+                      <div>
+                        <span className="eyebrow">سجل التشغيل الشهري</span>
+                        <h1>الأرشيف</h1>
+                        <p>مصفوفة يومية ({ranges.dayWindowLabel}) مع الفترات الثلاث ومقارنة الأمس.</p>
+                      </div>
+                      {canCreate && (
+                        <button className="primary-btn" onClick={() => go("new")}><Plus size={18} /> جمع جديد</button>
+                      )}
+                    </div>
+                    <DailyMatrixArchive
+                      store={store}
+                      user={user}
+                      onView={onView}
+                      onEdit={item => { setEditing(item); setScreen("new"); }}
+                      onDelete={onDelete}
+                      onNew={() => go("new")}
+                      compactMode={false}
+                    />
+                  </div>
+                )}
+
+                {screen === "dispatchReports" && canSeeDispatchReports && (
+                  <DispatchReportsView
+                    store={store}
+                    user={user}
+                    onViewMeasurement={onView}
+                  />
+                )}
+
+                {screen === "users" && user.role === "admin" && (
+                  <div className="page-wrap">
+                    <div className="page-heading">
+                      <div>
+                        <span className="eyebrow">إدارة الوصول والنشاط</span>
+                        <h1>فريق التشغيل والطلبات</h1>
+                        <p>مراجعة طلبات تسجيل الدخول، وتعيين صلاحيات التفريغ وتقارير الشركات.</p>
+                      </div>
+                      <div className="heading-mark"><UsersRound size={24} /></div>
+                    </div>
+                    <UsersPanel store={store} user={user} refresh={refresh} />
+                  </div>
+                )}
+
+                {screen === "settings" && user.role === "admin" && (
+                  <div className="page-wrap">
+                    <div className="page-heading">
+                      <div>
+                        <span className="eyebrow">إعدادات النظام</span>
+                        <h1>تهيئة القياس والشركات</h1>
+                        <p>تعديل مواقيت اليوم والفترات للأدمن، إدارة التفريغ والشركات، وحدود السيلونات.</p>
+                      </div>
+                      <div className="heading-mark"><Settings2 size={24} /></div>
+                    </div>
+                    <SettingsPanel store={store} user={user} refresh={refresh} />
+                  </div>
+                )}
+              </ErrorBoundary>
             </main>
 
             <footer className="app-footer">
@@ -3932,17 +3951,19 @@ input, select { outline: none; }
       }
 
       return (
-        <AppShell
-          store={store}
-          user={activeUser}
-          syncStatus={syncStatus}
-          onRefresh={(nextStore) => setStore(nextStore)}
-          onLogout={() => {
-            const fresh = loadStore();
-            logout(fresh);
-            setStore(loadStore());
-          }}
-        />
+        <ErrorBoundary onReset={() => setStore(loadStore())}>
+          <AppShell
+            store={store}
+            user={activeUser}
+            syncStatus={syncStatus}
+            onRefresh={(nextStore) => setStore(nextStore)}
+            onLogout={() => {
+              const fresh = loadStore();
+              logout(fresh);
+              setStore(loadStore());
+            }}
+          />
+        </ErrorBoundary>
       );
     }
 
@@ -3955,4 +3976,4 @@ input, select { outline: none; }
     }
   </script>
 </body>
-  </html>
+</html>
