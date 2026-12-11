@@ -60,7 +60,7 @@ input, select { outline: none; }
 .danger-btn { background: #fff0ef; color: var(--red); border: 1px solid #f4d5d0; }
 .danger-btn:hover { background: var(--red); color: #fff; }
 .whatsapp-btn { background: #14986e; color: #fff; }
-.icon-btn { position: relative; width: 34px; height: 34px; border-radius: 8px; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; transition: .18s ease; }
+.icon-btn { position: relative; width: 32px; height: 32px; border-radius: 8px; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; transition: .18s ease; }
 .icon-btn:hover { background: #eef3f2; color: var(--navy); }
 .icon-btn.danger:hover { color: var(--red); background: #fff0ef; }
 .text-btn { color: var(--orange-dark); background: transparent; display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; }
@@ -91,28 +91,401 @@ input, select { outline: none; }
 .auth-form-wrap { width: min(100%, 390px); animation: rise .4s ease both; }.auth-form-wrap h2 { margin: 15px 0 7px; color: var(--navy); letter-spacing: -.045em; font-size: 30px; }.auth-subtitle { color: var(--muted); margin: 0 0 22px; font-size: 13px; line-height: 1.6; }.auth-tabs { border-bottom: 1px solid var(--line); display: flex; gap: 24px; margin-bottom: 22px; }.auth-tabs button { background: transparent; color: #9aa6ac; font-size: 13px; font-weight: 800; padding: 0 0 12px; border-bottom: 2px solid transparent; transition: .18s ease; }.auth-tabs button.active { color: var(--navy); border-color: var(--orange); }.auth-form { display: flex; flex-direction: column; gap: 15px; }.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }.field-label { color: var(--ink); font-size: 12px; font-weight: 800; }.field-hint { color: #91a0a7; font-size: 10px; line-height: 1.4; }.field input, .field select, .search-box input, .add-silo input, .invite-strip input, .invite-strip select, .inline-number input, .role-select { height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfb; color: var(--ink); font-size: 13px; transition: .18s ease; }.field input:focus, .field select:focus, .search-box input:focus, .add-silo input:focus, .invite-strip input:focus, .invite-strip select:focus, .inline-number input:focus, .role-select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,140,40,.11); background: #fff; }.form-error { display: flex; align-items: center; gap: 8px; color: var(--red); background: #fff1ef; border: 1px solid #f4d5d0; padding: 10px 12px; border-radius: 8px; font-size: 12px; }.form-success { display: flex; align-items: flex-start; gap: 8px; color: #11695b; background: #e8f6f3; border: 1px solid #bee3db; padding: 11px 13px; border-radius: 8px; font-size: 12px; line-height: 1.6; }.auth-note { border-top: 1px solid var(--line); display: flex; gap: 9px; margin-top: 22px; padding-top: 15px; color: #8a999f; font-size: 10px; line-height: 1.65; }.auth-note svg { flex: 0 0 auto; color: var(--teal); }.auth-mobile-logo { display: none; position: absolute; top: 27px; right: 25px; color: var(--navy); }.auth-footer { position: absolute; bottom: 20px; color: #b0babd; font-size: 9px; letter-spacing: .1em; direction: ltr; }
 
 /* App frame */
-.app-shell { min-height: 100vh; display: flex; background: var(--paper); }.sidebar { width: 236px; flex: 0 0 236px; background: #fff; border-left: 1px solid var(--line); padding: 25px 15px 16px; display: flex; flex-direction: column; min-height: 100vh; }.sidebar-top { padding: 0 10px 34px; color: var(--navy); }.sidebar-top .brand-mark small { color: var(--muted); }.mobile-close { display: none; }.side-section-label { color: #9eaaae; font-size: 10px; font-weight: 800; padding: 0 14px 10px; letter-spacing: .06em; }nav { display: flex; flex-direction: column; gap: 4px; }nav button { display: flex; align-items: center; gap: 11px; color: #71808b; background: transparent; min-height: 44px; border-radius: 9px; padding: 0 13px; text-align: right; font-size: 12px; font-weight: 700; transition: .18s ease; }nav button:hover { color: var(--navy); background: #f6f8f6; }nav button.active { background: #fdf0e3; color: var(--orange-dark); }nav button b { margin-right: auto; min-width: 21px; height: 20px; border-radius: 99px; background: #edf1ef; color: #849096; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 6px; }nav button b.alert-badge { background: var(--orange); color: #fff; }.side-bottom { margin-top: auto; }.side-tip { background: var(--navy); border-radius: 12px; padding: 14px; color: #fff; margin: 0 2px 17px; }.side-tip svg { color: var(--orange); margin-bottom: 9px; }.side-tip strong { font-size: 11px; display: block; }.side-tip p { color: #9db0b8; font-size: 10px; line-height: 1.7; margin: 5px 0 0; }.profile-mini { border-top: 1px solid var(--line); padding: 16px 2px 0; display: flex; align-items: center; gap: 9px; }.profile-mini > div:nth-child(2) { min-width: 0; flex: 1; }.profile-mini strong, .profile-mini small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.profile-mini strong { color: var(--navy); font-size: 11px; }.profile-mini small { color: #9ca7aa; font-size: 9px; margin-top: 3px; }.avatar { width: 32px; height: 32px; background: #fbe8d1; color: var(--orange-dark); display: inline-flex; justify-content: center; align-items: center; border-radius: 9px; font-weight: 900; font-size: 13px; flex: 0 0 auto; }.avatar.tiny { width: 25px; height: 25px; border-radius: 50%; font-size: 10px; }.main-area { flex: 1; min-width: 0; }.topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; border-bottom: 1px solid rgba(216,224,223,.7); background: rgba(246,248,246,.72); }.breadcrumb { display: flex; align-items: center; gap: 8px; color: #9aa6a9; font-size: 11px; }.breadcrumb strong { color: var(--navy); font-size: 12px; }.top-actions { display: flex; align-items: center; gap: 12px; }.live-status { display: flex; align-items: center; gap: 7px; color: #7b8b8f; font-size: 10px; }.live-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); animation: pulse 2s infinite; }.notification-dot { position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; background: var(--orange); border-radius: 50%; }.mobile-menu { display: none; }.content { max-width: 1360px; padding: 38px 42px 24px; margin: 0 auto; }.content h1, .content h2, .content h3, .content p { margin-top: 0; }.welcome-bar, .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 27px; }.welcome-bar h1, .page-heading h1 { font-size: clamp(25px, 3vw, 34px); color: var(--navy); letter-spacing: -.06em; margin: 9px 0 5px; }.welcome-bar p, .page-heading p { margin: 0; color: var(--muted); font-size: 12px; }.wave { color: var(--orange); font-size: 25px; vertical-align: 3px; }.heading-mark { width: 49px; height: 49px; border-radius: 13px; background: #e8f3f1; color: var(--teal); display: flex; align-items: center; justify-content: center; }.page-wrap { animation: rise .35s ease both; }
+.app-shell { min-height: 100vh; display: flex; background: var(--paper); }.sidebar { width: 236px; flex: 0 0 236px; background: #fff; border-left: 1px solid var(--line); padding: 25px 15px 16px; display: flex; flex-direction: column; min-height: 100vh; }.sidebar-top { padding: 0 10px 34px; color: var(--navy); }.sidebar-top .brand-mark small { color: var(--muted); }.mobile-close { display: none; }.side-section-label { color: #9eaaae; font-size: 10px; font-weight: 800; padding: 0 14px 10px; letter-spacing: .06em; }nav { display: flex; flex-direction: column; gap: 4px; }nav button { display: flex; align-items: center; gap: 11px; color: #71808b; background: transparent; min-height: 44px; border-radius: 9px; padding: 0 13px; text-align: right; font-size: 12px; font-weight: 700; transition: .18s ease; }nav button:hover { color: var(--navy); background: #f6f8f6; }nav button.active { background: #fdf0e3; color: var(--orange-dark); }nav button b { margin-right: auto; min-width: 21px; height: 20px; border-radius: 99px; background: #edf1ef; color: #849096; font-size: 10px; display: flex; align-items: center; justify-content: center; padding: 0 6px; }nav button b.alert-badge { background: var(--orange); color: #fff; }.side-bottom { margin-top: auto; }.side-tip { background: var(--navy); border-radius: 12px; padding: 14px; color: #fff; margin: 0 2px 17px; }.side-tip svg { color: var(--orange); margin-bottom: 9px; }.side-tip strong { font-size: 11px; display: block; }.side-tip p { color: #9db0b8; font-size: 10px; line-height: 1.7; margin: 5px 0 0; }.profile-mini { border-top: 1px solid var(--line); padding: 16px 2px 0; display: flex; align-items: center; gap: 9px; }.profile-mini > div:nth-child(2) { min-width: 0; flex: 1; }.profile-mini strong, .profile-mini small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.profile-mini strong { color: var(--navy); font-size: 11px; }.profile-mini small { color: #9ca7aa; font-size: 9px; margin-top: 3px; }.avatar { width: 32px; height: 32px; background: #fbe8d1; color: var(--orange-dark); display: inline-flex; justify-content: center; align-items: center; border-radius: 9px; font-weight: 900; font-size: 13px; flex: 0 0 auto; }.avatar.tiny { width: 25px; height: 25px; border-radius: 50%; font-size: 10px; }.main-area { flex: 1; min-width: 0; }.topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; border-bottom: 1px solid rgba(216,224,223,.7); background: rgba(246,248,246,.72); }.breadcrumb { display: flex; align-items: center; gap: 8px; color: #9aa6a9; font-size: 11px; }.breadcrumb strong { color: var(--navy); font-size: 12px; }.top-actions { display: flex; align-items: center; gap: 12px; }.live-status { display: flex; align-items: center; gap: 7px; color: #7b8b8f; font-size: 10px; }.live-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); animation: pulse 2s infinite; }.notification-dot { position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; background: var(--orange); border-radius: 50%; }.mobile-menu { display: none; }.content { max-width: 1420px; padding: 34px 36px 24px; margin: 0 auto; }.content h1, .content h2, .content h3, .content p { margin-top: 0; }.welcome-bar, .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 24px; }.welcome-bar h1, .page-heading h1 { font-size: clamp(25px, 3vw, 34px); color: var(--navy); letter-spacing: -.06em; margin: 9px 0 5px; }.welcome-bar p, .page-heading p { margin: 0; color: var(--muted); font-size: 12px; }.wave { color: var(--orange); font-size: 25px; vertical-align: 3px; }.heading-mark { width: 49px; height: 49px; border-radius: 13px; background: #e8f3f1; color: var(--teal); display: flex; align-items: center; justify-content: center; }.page-wrap { animation: rise .35s ease both; }
 
 /* Dashboard */
 .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
 .stats-grid.three { grid-template-columns: repeat(3, 1fr); }
-.stat-card { min-height: 158px; border-radius: 14px; padding: 21px 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }.stat-card:after { content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%; left: -35px; bottom: -47px; border: 1px solid currentColor; opacity: .1; box-shadow: 0 0 0 14px currentColor; }.stat-card.orange { color: #fff; background: var(--orange); }.stat-card.navy { color: #fff; background: var(--navy); }.stat-card.teal { color: #fff; background: var(--teal); }.stat-card.cream { color: var(--navy); background: var(--cream); }.stat-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }.stat-top > span { font-size: 13px; opacity: .92; font-weight: 800; }.stat-icon { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }.cream .stat-icon { background: rgba(255,255,255,.65); color: var(--orange-dark); }.stat-value { position: relative; z-index: 1; direction: ltr; text-align: right; font-weight: 800; font-size: 34px; letter-spacing: -.055em; margin-top: 16px; }.stat-value small { font-size: 13px; letter-spacing: 0; font-weight: 700; }.stat-trend { position: relative; z-index: 1; font-size: 12px; opacity: .9; margin-top: 8px; font-weight: 700; }.recent-panel { min-height: 320px; padding: 22px; }.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; }.panel-head.compact { padding-bottom: 15px; }.panel-head h2 { color: var(--navy); font-size: 19px; letter-spacing: -.045em; margin: 6px 0 3px; }.panel-head p { color: var(--muted); font-size: 11px; margin: 0; }.archive-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid #edf1ef; min-width: 0; }.row-date { width: 40px; height: 44px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--orange-dark); flex: 0 0 auto; }.row-date span { font-size: 17px; font-weight: 800; line-height: 1; }.row-date small { font-size: 9px; margin-top: 3px; color: var(--muted); }.row-main { min-width: 0; flex: 1; }.row-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }.row-title strong { color: var(--navy); font-size: 16px; direction: ltr; }.row-title strong small { font-size: 9px; color: var(--muted); font-weight: 500; }.status-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--teal); background: var(--teal-soft); border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 700; }.diff-chip { display: inline-flex; gap: 4px; align-items: center; color: var(--orange-dark); background: #fff1e3; border-radius: 99px; padding: 4px 8px; font-size: 10px; font-weight: 800; direction: ltr; }.diff-chip.neg { color: var(--red); background: #fff0ef; border: 1px solid #f4d5d0; }.dispatch-chip { display: inline-flex; gap: 4px; align-items: center; color: #0f766e; background: #e6f6f3; border: 1px solid #bfe6de; border-radius: 99px; padding: 3px 8px; font-size: 10px; font-weight: 800; }.row-meta { display: flex; gap: 13px; color: #9aa5a8; font-size: 10px; margin-top: 7px; flex-wrap: wrap; }.row-meta span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }.row-metric { width: 145px; flex: 0 0 auto; border-right: 1px solid var(--line); padding-right: 15px; }.row-metric span, .row-metric small, .row-views small { display: block; color: #9aa5a8; font-size: 9px; }.row-metric strong { display: block; color: var(--orange-dark); font-size: 13px; margin: 3px 0; direction: ltr; text-align: right; }.row-metric strong.neg-text { color: var(--red); }.row-views { width: 47px; text-align: center; flex: 0 0 auto; color: #9ba9ac; }.row-views svg { vertical-align: -3px; }.row-views strong { font-size: 12px; display: inline-block; color: var(--navy); margin-right: 4px; }.row-actions { display: flex; gap: 1px; margin-right: auto; }
+.stat-card { min-height: 150px; border-radius: 14px; padding: 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }.stat-card:after { content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%; left: -35px; bottom: -47px; border: 1px solid currentColor; opacity: .1; box-shadow: 0 0 0 14px currentColor; }.stat-card.orange { color: #fff; background: var(--orange); }.stat-card.navy { color: #fff; background: var(--navy); }.stat-card.teal { color: #fff; background: var(--teal); }.stat-card.cream { color: var(--navy); background: var(--cream); }.stat-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }.stat-top > span { font-size: 13px; opacity: .92; font-weight: 800; }.stat-icon { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }.cream .stat-icon { background: rgba(255,255,255,.65); color: var(--orange-dark); }.stat-value { position: relative; z-index: 1; direction: ltr; text-align: right; font-weight: 800; font-size: 32px; letter-spacing: -.055em; margin-top: 14px; }.stat-value small { font-size: 13px; letter-spacing: 0; font-weight: 700; }.stat-trend { position: relative; z-index: 1; font-size: 12px; opacity: .9; margin-top: 8px; font-weight: 700; }.recent-panel { min-height: 280px; padding: 22px; }.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 16px; }.panel-head.compact { padding-bottom: 14px; }.panel-head h2 { color: var(--navy); font-size: 19px; letter-spacing: -.045em; margin: 6px 0 3px; }.panel-head p { color: var(--muted); font-size: 11px; margin: 0; }
 
-/* Archive Date Filter Bar */
-.archive-date-filter { background: #f7f9f8; border: 1px solid #e4ecea; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
-.date-filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.date-filter-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--navy); min-width: 64px; }
-.date-pill-list { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
-.date-pill { height: 31px; padding: 0 11px; border-radius: 99px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; transition: .15s ease; }
-.date-pill:hover { border-color: var(--orange); color: var(--orange-dark); }
-.date-pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-.date-pill.month-pill.active { background: var(--orange); border-color: var(--orange); color: #fff; }
-.date-pill span.count-tag { background: rgba(0,0,0,.07); border-radius: 99px; padding: 1px 6px; font-size: 10px; }
-.date-pill.active span.count-tag { background: rgba(255,255,255,.22); color: #fff; }
-.date-select-compact { height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font-size: 12px; font-weight: 700; background: #fff; color: var(--navy); }
+/* ================= DAILY MATRIX ARCHIVE STYLES ================= */
+.archive-panel { padding: 20px; }
+.archive-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #f5f8f7;
+  border: 1px solid #e3ece9;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.date-navigator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-arrow-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: .15s ease;
+}
+.nav-arrow-btn:hover {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+  background: #fff9f3;
+}
+.period-select {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.period-select:focus {
+  border-color: var(--orange);
+}
+.month-pills-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  scrollbar-width: thin;
+}
+.month-pill {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: #f3f6f5;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  transition: .15s ease;
+}
+.month-pill:hover {
+  background: #e9efed;
+  color: var(--navy);
+}
+.month-pill.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.month-pill .pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.month-pill.active .pill-dot {
+  background: var(--orange);
+}
+
+.month-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fdf9f3;
+  border: 1px solid #f4e2c8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 11px;
+}
+.month-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+.month-summary-item strong {
+  color: var(--navy);
+  font-size: 13px;
+  direction: ltr;
+}
+
+.matrix-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: right;
+}
+.matrix-table th {
+  background: var(--navy);
+  color: #fff;
+  font-size: clamp(8.5px, 2.2vw, 11px);
+  font-weight: 800;
+  padding: 7px 3px;
+  border-left: 1px solid rgba(255,255,255,.1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.matrix-table th:last-child {
+  border-left: 0;
+}
+.matrix-table th small {
+  display: block;
+  font-size: clamp(7px, 1.8vw, 9px);
+  font-weight: 500;
+  color: #a9bdc6;
+  margin-top: 1px;
+}
+.matrix-table td {
+  padding: 4px 2.5px;
+  border-bottom: 1px solid #edf2f1;
+  border-left: 1px solid #f0f4f3;
+  vertical-align: middle;
+  overflow: hidden;
+}
+.matrix-table td:last-child {
+  border-left: 0;
+}
+.matrix-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.matrix-table tbody tr:hover td {
+  background: #fafcfb;
+}
+.matrix-table tbody tr.today-row td {
+  background: #fffdf8;
+}
+
+/* Column proportions so all 6 columns fit 100% on phone and desktop */
+.matrix-table th:nth-child(1), .matrix-table td:nth-child(1) { width: 14%; }
+.matrix-table th:nth-child(2), .matrix-table td:nth-child(2) { width: 18.5%; }
+.matrix-table th:nth-child(3), .matrix-table td:nth-child(3) { width: 18.5%; }
+.matrix-table th:nth-child(4), .matrix-table td:nth-child(4) { width: 18.5%; }
+.matrix-table th:nth-child(5), .matrix-table td:nth-child(5) { width: 15.5%; }
+.matrix-table th:nth-child(6), .matrix-table td:nth-child(6) { width: 15%; }
+
+/* Day Date Cell */
+.matrix-day-cell {
+  width: auto;
+}
+.day-badge-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.day-num-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #fdf0e3;
+  color: var(--orange-dark);
+  font-weight: 900;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.today-row .day-num-circle {
+  background: var(--orange);
+  color: #fff;
+}
+.day-text-info {
+  min-width: 0;
+}
+.day-text-info strong {
+  display: block;
+  color: var(--navy);
+  font-size: clamp(8.5px, 2.2vw, 11px);
+  line-height: 1.2;
+}
+.day-text-info small {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(7px, 1.8vw, 9px);
+  margin-top: 1px;
+}
+
+/* Shift Cell (Morning / Noon / Night) */
+.shift-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.shift-chip-btn {
+  width: 100%;
+  text-align: right;
+  background: #f6faf9;
+  border: 1px solid #d5ebe5;
+  border-radius: 6px;
+  padding: 4px 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: .16s ease;
+  position: relative;
+}
+.shift-chip-btn:hover {
+  background: #e6f6f2;
+  border-color: var(--teal);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(32, 163, 146, .12);
+}
+.shift-chip-btn.morning {
+  background: #fffaf3;
+  border-color: #f4dec0;
+}
+.shift-chip-btn.morning:hover {
+  background: #fff2e0;
+  border-color: var(--orange);
+}
+.shift-chip-btn.noon {
+  background: #f3faf8;
+  border-color: #cce8e0;
+}
+.shift-chip-btn.night {
+  background: #f4f6fa;
+  border-color: #d7dfec;
+}
+.shift-chip-btn.night:hover {
+  background: #eaf0f8;
+  border-color: #4f6d9a;
+}
+
+.shift-chip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.shift-total-val {
+  font-size: clamp(9.5px, 2.5vw, 13px);
+  font-weight: 900;
+  color: var(--navy);
+  direction: ltr;
+  line-height: 1.1;
+}
+.shift-time-pill {
+  font-size: clamp(7px, 1.8vw, 9px);
+  font-weight: 700;
+  color: var(--muted);
+  background: rgba(255,255,255,.85);
+  padding: 0 3px;
+  border-radius: 4px;
+  direction: ltr;
+}
+.shift-chip-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  flex-wrap: wrap;
+  font-size: clamp(7.5px, 2vw, 9.5px);
+}
+.shift-milled-tag {
+  color: var(--orange-dark);
+  font-weight: 800;
+  direction: ltr;
+}
+.shift-rate-tag {
+  color: var(--teal);
+  font-weight: 700;
+  direction: ltr;
+}
+.shift-dispatch-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 7.5px;
+  font-weight: 800;
+  color: #0f766e;
+  background: #dff4ef;
+  padding: 1px 4px;
+  border-radius: 99px;
+  width: fit-content;
+}
+.shift-empty-slot {
+  height: 28px;
+  border: 1px dashed #e3e9e8;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b7c2c4;
+  font-size: 9px;
+}
+
+/* Daily Total & Yesterday Comparison Cells */
+.day-summary-cell {
+  background: #fcfdfd;
+  min-width: 0;
+}
+.day-total-box strong {
+  display: block;
+  font-size: clamp(9.5px, 2.5vw, 13px);
+  font-weight: 900;
+  color: var(--navy);
+  direction: ltr;
+  text-align: right;
+  line-height: 1.15;
+}
+.day-total-box small {
+  display: block;
+  font-size: clamp(7.5px, 1.9vw, 9.5px);
+  color: var(--muted);
+  margin-top: 1px;
+  line-height: 1.2;
+}
+.diff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  font-size: clamp(8.5px, 2.2vw, 11px);
+  font-weight: 900;
+  direction: ltr;
+  max-width: 100%;
+}
+.diff-badge.plus {
+  background: #e7f7f2;
+  color: #0f826a;
+  border: 1px solid #bfe6da;
+}
+.diff-badge.minus {
+  background: #fff0ef;
+  color: #c94641;
+  border: 1px solid #f4cfcd;
+}
+.diff-badge.zero {
+  background: #f2f5f5;
+  color: var(--muted);
+  border: 1px solid #e2e8e8;
+}
+.diff-sub-label {
+  display: block;
+  font-size: clamp(7px, 1.8vw, 9px);
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.2;
+}
 
 /* Form & Dispatch Box */
-.form-panel { padding: 28px; }.measurement-form { max-width: 940px; margin: 0 auto; }.form-section-heading { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 13px; margin-bottom: 18px; color: var(--orange-dark); }.form-section-heading > div:first-child { display: flex; align-items: flex-start; gap: 11px; }.form-section-heading h3 { color: var(--navy); font-size: 15px; margin: 0 0 4px; }.form-section-heading p { color: var(--muted); font-size: 10px; margin: 0; }.step-no { width: 27px; height: 27px; border-radius: 7px; background: #fff1e3; color: var(--orange-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; direction: ltr; }.form-grid { display: grid; gap: 17px; }.form-grid.two { grid-template-columns: repeat(2, 1fr); }.silos-heading { margin-top: 29px; }.silo-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }.input-with-unit { position: relative; display: flex; align-items: center; }.input-with-unit input { width: 100%; padding-left: 48px !important; }.input-with-unit > span:last-child { position: absolute; left: 11px; color: #97a3a6; font-size: 10px; pointer-events: none; }.silo-input { position: relative; }.silo-input input { padding-right: 39px !important; padding-left: 36px !important; direction: ltr; text-align: right; }.silo-input > span:last-child { right: 11px; left: auto; }.silo-index { position: absolute; left: 11px; color: var(--orange); font-size: 10px; font-weight: 900; direction: ltr; }.hours-row { align-items: end; }.duration-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.formula-note { min-height: 44px; background: #f5f8f6; border: 1px dashed #cfdbd8; display: flex; align-items: center; gap: 9px; padding: 10px 13px; color: #7d9291; border-radius: 8px; font-size: 10px; line-height: 1.5; }.formula-note svg { color: var(--teal); flex: 0 0 auto; }.live-result { background: var(--navy); color: #fff; border-radius: 13px; padding: 17px 20px 18px; margin-top: 27px; }.live-result-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }.live-result-title span { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 11px; }.live-result-title span svg { color: #67d5c0; }.live-result-title small { color: #8199a1; font-size: 9px; }.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }.result-grid > div { position: relative; border-left: 1px solid rgba(255,255,255,.13); padding-left: 15px; }.result-grid > div:last-child { border: 0; }.result-grid span { display: block; color: #93a8ae; font-size: 10px; margin-bottom: 7px; }.result-grid strong { direction: ltr; display: block; font-size: 23px; letter-spacing: -.04em; }.result-grid strong small { color: #9caeb3; font-size: 9px; font-weight: 600; letter-spacing: 0; }.result-grid .positive strong { color: #68d7bd; }.result-grid .negative strong { color: #ff827c; }.result-grid > div > svg { position: absolute; left: 15px; top: 28px; color: #66d3bd; }.result-grid .negative > svg { color: #ff827c; }.form-actions { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 23px; }
+.form-panel { padding: 28px; }.measurement-form { max-width: 940px; margin: 0 auto; }.form-section-heading { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 13px; margin-bottom: 18px; color: var(--orange-dark); }.form-section-heading > div:first-child { display: flex; align-items: flex-start; gap: 11px; }.form-section-heading h3 { color: var(--navy); font-size: 15px; margin: 0 0 4px; }.form-section-heading p { color: var(--muted); font-size: 10px; margin: 0; }.step-no { width: 27px; height: 27px; border-radius: 7px; background: #fff1e3; color: var(--orange-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; direction: ltr; }.form-grid { display: grid; gap: 17px; }.form-grid.two { grid-template-columns: repeat(2, 1fr); }.silos-heading { margin-top: 29px; }.silo-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }.input-with-unit { position: relative; display: flex; align-items: center; }.input-with-unit input { width: 100%; padding-left: 48px !important; }.input-with-unit > span:last-child { position: absolute; left: 11px; color: #97a3a6; font-size: 10px; pointer-events: none; }.silo-input { position: relative; }.silo-input input { padding-right: 39px !important; padding-left: 36px !important; direction: ltr; text-align: right; }.silo-input > span:last-child { right: 11px; left: auto; }.silo-index { position: absolute; left: 11px; color: var(--orange); font-size: 10px; font-weight: 900; direction: ltr; }.hours-row { align-items: end; }.duration-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.formula-note { min-height: 44px; background: #f5f8f6; border: 1px dashed #cfdbd8; display: flex; align-items: center; gap: 9px; padding: 10px 13px; color: #7d9291; border-radius: 8px; font-size: 10px; line-height: 1.5; }.formula-note svg { color: var(--teal); flex: 0 0 auto; }.live-result { background: var(--navy); color: #fff; border-radius: 13px; padding: 17px 20px 18px; margin-top: 27px; }.live-result-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }.live-result-title span { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 11px; }.live-result-title span svg { color: #67d5c0; }.live-result-title small { color: #8199a1; font-size: 9px; }.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }.result-grid > div { position: relative; border-left: 1px solid rgba(255,255,255,.13); padding-left: 15px; }.result-grid > div:last-child { border: 0; }.result-grid span { display: block; color: #93a8ae; font-size: 10px; margin-bottom: 7px; }.result-grid strong { direction: ltr; display: block; font-size: 23px; letter-spacing: -.04em; }.result-grid strong small { color: #9caeb3; font-size: 9px; font-weight: 600; letter-spacing: 0; }.result-grid .positive strong { color: #68d7bd; }.result-grid .negative strong { color: #ff827c; }.result-grid > div > svg { position: absolute; left: 15px; top: 28px; color: #66d3bd; }.form-actions { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 23px; }
 
 /* Dispatch Section inside Form */
 .dispatch-card { background: #f3faf8; border: 1px solid #cce8e1; border-radius: 12px; padding: 16px; margin-top: 24px; }
@@ -133,8 +506,8 @@ input, select { outline: none; }
 .btn-mini-outline { height: 36px; padding: 0 12px; border-radius: 8px; background: #fff; color: var(--navy); border: 1px solid #cde4de; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
 .btn-mini-outline:hover { border-color: var(--teal); color: var(--teal); }
 
-/* Archive and admin */
-.archive-panel { padding: 22px; }.search-box { width: min(280px, 45%); height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: #9aa7aa; background: #fbfcfb; }.search-box input { height: 36px; padding: 0; border: 0; background: transparent; width: 100%; }.search-box input:focus { box-shadow: none; }.archive-list .archive-row:first-child { border-top: 0; }.archive-list .archive-row { padding: 15px 0; }.empty-state { text-align: center; padding: 48px 15px; }.empty-icon { width: 49px; height: 49px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: auto; background: #edf5f2; color: var(--teal); }.empty-state h3 { color: var(--navy); font-size: 16px; margin: 15px 0 5px; }.empty-state p { color: var(--muted); font-size: 11px; margin: 0 auto 17px; }.admin-panel { padding: 24px; }.admin-badge { display: inline-flex; align-items: center; gap: 6px; background: #e8f6f3; color: var(--teal); border-radius: 99px; padding: 8px 11px; font-size: 11px; font-weight: 800; }.invite-strip { display: flex; align-items: center; gap: 10px; background: #f7f9f8; padding: 12px; border-radius: 10px; margin-bottom: 17px; flex-wrap: wrap; }.invite-strip > svg { color: var(--orange); }.invite-strip div { display: flex; flex-direction: column; flex: 1; min-width: 170px; }.invite-strip strong { color: var(--navy); font-size: 11px; }.invite-strip small { color: var(--muted); font-size: 9px; margin-top: 2px; }.invite-strip input { width: 145px; height: 37px; background: #fff; font-size: 12px; }.invite-strip select { height: 37px; background: #fff; font-size: 11px; padding: 0 10px; }.invite-strip .secondary-btn { min-height: 37px; padding: 0 13px; font-size: 11px; }.success-note { display: flex; align-items: center; gap: 7px; color: var(--teal); font-size: 11px; margin: -5px 0 15px; }
+/* Search & Admin */
+.search-box { width: min(260px, 100%); height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: #9aa7aa; background: #fff; }.search-box input { height: 34px; padding: 0; border: 0; background: transparent; width: 100%; font-size: 12px; }.search-box input:focus { box-shadow: none; }.empty-state { text-align: center; padding: 48px 15px; }.empty-icon { width: 49px; height: 49px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: auto; background: #edf5f2; color: var(--teal); }.empty-state h3 { color: var(--navy); font-size: 16px; margin: 15px 0 5px; }.empty-state p { color: var(--muted); font-size: 11px; margin: 0 auto 17px; }.admin-panel { padding: 24px; }.admin-badge { display: inline-flex; align-items: center; gap: 6px; background: #e8f6f3; color: var(--teal); border-radius: 99px; padding: 8px 11px; font-size: 11px; font-weight: 800; }.invite-strip { display: flex; align-items: center; gap: 10px; background: #f7f9f8; padding: 12px; border-radius: 10px; margin-bottom: 17px; flex-wrap: wrap; }.invite-strip > svg { color: var(--orange); }.invite-strip div { display: flex; flex-direction: column; flex: 1; min-width: 170px; }.invite-strip strong { color: var(--navy); font-size: 11px; }.invite-strip small { color: var(--muted); font-size: 9px; margin-top: 2px; }.invite-strip input { width: 145px; height: 37px; background: #fff; font-size: 12px; }.invite-strip select { height: 37px; background: #fff; font-size: 11px; padding: 0 10px; }.invite-strip .secondary-btn { min-height: 37px; padding: 0 13px; font-size: 11px; }.success-note { display: flex; align-items: center; gap: 7px; color: var(--teal); font-size: 11px; margin: -5px 0 15px; }
 
 /* Pending requests box */
 .requests-box { background: #fffaf3; border: 1px solid #f7dec0; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
@@ -231,11 +604,22 @@ input, select { outline: none; }
 .dispatch-table tr:hover td { background: #fafcfb; }
 
 /* Modal/footer */
-.modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(18,35,50,.53); display: flex; align-items: center; justify-content: center; padding: 20px; }.detail-modal { width: min(100%, 640px); max-height: min(90vh, 800px); overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 22px 70px rgba(11,25,35,.24); padding: 25px; animation: rise .22s ease both; }.modal-head { display: flex; align-items: flex-start; justify-content: space-between; }.modal-head h2 { color: var(--navy); font-size: 19px; margin: 7px 0 0; letter-spacing: -.04em; }.viewer-note { display: flex; align-items: center; gap: 7px; padding: 10px 12px; margin: 17px 0; border-radius: 8px; color: #66827e; background: #edf8f4; font-size: 10px; }.viewer-note svg { color: var(--teal); }.viewer-note strong { color: var(--navy); }.viewer-note small { margin-right: auto; color: #91a3a3; }.detail-summary { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 11px; background: var(--navy); color: #fff; padding: 18px 15px; gap: 7px; }.detail-summary > div { border-left: 1px solid rgba(255,255,255,.13); padding-left: 11px; }.detail-summary > div:last-child { border: 0; }.detail-summary span { display: block; color: #95a9ae; font-size: 9px; margin-bottom: 6px; }.detail-summary strong { font-size: 21px; direction: ltr; display: block; letter-spacing: -.04em; }.detail-summary small { color: #9cb0b2; font-size: 9px; letter-spacing: 0; }.orange-text { color: var(--orange); }.red-text { color: #ff827c; }.detail-section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }.detail-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }.detail-title span { color: var(--navy); font-size: 12px; font-weight: 800; }.detail-title small { color: #9aa6a9; font-size: 9px; }.detail-line { display: grid; grid-template-columns: 105px 88px 1fr; align-items: center; gap: 10px; min-height: 34px; font-size: 10px; }.detail-line > span { color: #7d8d91; }.detail-line strong { color: var(--navy); direction: ltr; }.detail-line.muted { border-top: 1px dashed #e6ebea; margin-top: 2px; padding-top: 5px; }.detail-line.muted strong { color: #75858a; font-weight: 600; }.line-bar { height: 5px; background: #edf2f1; border-radius: 99px; overflow: hidden; direction: ltr; }.line-bar i { height: 100%; display: block; background: var(--orange); border-radius: inherit; }.viewer-line { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #edf1ef; font-size: 10px; }.viewer-line > span { color: var(--navy); font-weight: 700; }.viewer-line small { color: #9aa6a9; margin-right: auto; font-size: 9px; }.muted-copy { color: #9aa6a9; font-size: 10px; }.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }.modal-actions button { min-height: 38px; font-size: 11px; }.app-footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 42px 22px; color: #a5afb1; font-size: 9px; direction: ltr; }.app-footer span:first-child { direction: ltr; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(18,35,50,.53); display: flex; align-items: center; justify-content: center; padding: 20px; }.detail-modal { width: min(100%, 640px); max-height: min(90vh, 800px); overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 22px 70px rgba(11,25,35,.24); padding: 25px; animation: rise .22s ease both; }.modal-head { display: flex; align-items: flex-start; justify-content: space-between; }.modal-head h2 { color: var(--navy); font-size: 19px; margin: 7px 0 0; letter-spacing: -.04em; }.viewer-note { display: flex; align-items: center; gap: 7px; padding: 10px 12px; margin: 17px 0; border-radius: 8px; color: #66827e; background: #edf8f4; font-size: 10px; }.viewer-note svg { color: var(--teal); }.viewer-note strong { color: var(--navy); }.viewer-note small { margin-right: auto; color: #91a3a3; }.detail-summary { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 11px; background: var(--navy); color: #fff; padding: 18px 15px; gap: 7px; }.detail-summary > div { border-left: 1px solid rgba(255,255,255,.13); padding-left: 11px; }.detail-summary > div:last-child { border: 0; }.detail-summary span { display: block; color: #95a9ae; font-size: 9px; margin-bottom: 6px; }.detail-summary strong { font-size: 21px; direction: ltr; display: block; letter-spacing: -.04em; }.detail-summary small { color: #9cb0b2; font-size: 9px; letter-spacing: 0; }.orange-text { color: var(--orange); }.detail-section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }.detail-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }.detail-title span { color: var(--navy); font-size: 12px; font-weight: 800; }.detail-title small { color: #9aa6a9; font-size: 9px; }.detail-line { display: grid; grid-template-columns: 105px 88px 1fr; align-items: center; gap: 10px; min-height: 34px; font-size: 10px; }.detail-line > span { color: #7d8d91; }.detail-line strong { color: var(--navy); direction: ltr; }.detail-line.muted { border-top: 1px dashed #e6ebea; margin-top: 2px; padding-top: 5px; }.detail-line.muted strong { color: #75858a; font-weight: 600; }.line-bar { height: 5px; background: #edf2f1; border-radius: 99px; overflow: hidden; direction: ltr; }.line-bar i { height: 100%; display: block; background: var(--orange); border-radius: inherit; }.viewer-line { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #edf1ef; font-size: 10px; }.viewer-line > span { color: var(--navy); font-weight: 700; }.viewer-line small { color: #9aa6a9; margin-right: auto; font-size: 9px; }.muted-copy { color: #9aa6a9; font-size: 10px; }.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }.modal-actions button { min-height: 38px; font-size: 11px; }.app-footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 42px 22px; color: #a5afb1; font-size: 9px; direction: ltr; }.app-footer span:first-child { direction: ltr; }
 
-@media (max-width: 1050px) { .content, .topbar { padding-right: 25px; padding-left: 25px; }.silo-inputs { grid-template-columns: repeat(2, 1fr); } .stats-grid.three { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { .auth-shell { display: block; }.auth-visual { display: none; }.auth-panel { min-height: 100vh; padding: 82px 23px 50px; align-items: flex-start; }.auth-mobile-logo { display: block; }.auth-footer { bottom: 17px; }.sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 30; transform: translateX(110%); transition: .24s ease; box-shadow: -12px 0 35px rgba(18,35,50,.12); }.sidebar.open { transform: translateX(0); }.mobile-close { display: inline-flex; float: left; }.mobile-menu { display: inline-flex; }.topbar { padding: 0 17px; gap: 10px; }.breadcrumb { flex: 1; }.live-status { display: none; }.content { padding: 26px 16px 14px; }.welcome-bar, .page-heading { align-items: flex-start; flex-direction: column; }.welcome-bar .primary-btn, .page-heading .primary-btn { align-self: stretch; }.stats-grid { gap: 10px; grid-template-columns: 1fr; }.stat-card { min-height: 132px; padding: 16px; }.stat-value { font-size: 28px; margin-top: 12px; }.recent-panel, .archive-panel, .form-panel, .admin-panel { padding: 16px; }.row-meta { display: block; }.row-meta span { margin-top: 4px; }.row-metric { display: none; }.row-views { display: none; }.panel-head { flex-direction: column; }.search-box { width: 100%; }.form-grid.two, .result-grid { grid-template-columns: 1fr; }.result-grid > div { border-left: 0; border-bottom: 1px solid rgba(255,255,255,.13); padding: 10px 0; }.result-grid > div:last-child { padding-bottom: 0; }.result-grid > div > svg { left: 0; top: 19px; }.formula-note { margin-top: -3px; }.invite-strip input, .invite-strip select { flex: 1; width: auto; }.table-head { display: none; }.user-row { grid-template-columns: 1fr auto; gap: 9px; padding: 13px 10px; }.user-row > div:nth-child(3), .user-row > div:nth-child(4) { grid-column: 1 / -1; }.user-row > div:nth-child(5) { text-align: left; }.add-silo { flex-wrap: wrap; }.add-silo > input { min-width: 100%; }.add-silo .input-with-unit { flex: 1; width: auto; }.add-silo .secondary-btn { flex: 1; }.detail-summary strong { font-size: 17px; }.detail-line { grid-template-columns: 78px 75px 1fr; }.app-footer { padding: 17px; } .dispatch-item-row { grid-template-columns: 1fr; } }
+@media (max-width: 1050px) { .content, .topbar { padding-right: 20px; padding-left: 20px; }.silo-inputs { grid-template-columns: repeat(2, 1fr); } .stats-grid.three { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .auth-shell { display: block; }.auth-visual { display: none; }.auth-panel { min-height: 100vh; padding: 82px 23px 50px; align-items: flex-start; }.auth-mobile-logo { display: block; }.auth-footer { bottom: 17px; }.sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 30; transform: translateX(110%); transition: .24s ease; box-shadow: -12px 0 35px rgba(18,35,50,.12); }.sidebar.open { transform: translateX(0); }.mobile-close { display: inline-flex; float: left; }.mobile-menu { display: inline-flex; }.topbar { padding: 0 17px; gap: 10px; }.breadcrumb { flex: 1; }.live-status { display: none; }.content { padding: 12px 5px 12px; }.welcome-bar, .page-heading { align-items: flex-start; flex-direction: column; }.welcome-bar .primary-btn, .page-heading .primary-btn { align-self: stretch; }.stats-grid { gap: 10px; grid-template-columns: 1fr; }.stat-card { min-height: 126px; padding: 16px; }.stat-value { font-size: 28px; margin-top: 12px; }.recent-panel, .form-panel, .admin-panel { padding: 14px; } .archive-panel { padding: 8px 4px; }.panel-head { flex-direction: column; }.search-box { width: 100%; }.form-grid.two, .result-grid { grid-template-columns: 1fr; }.result-grid > div { border-left: 0; border-bottom: 1px solid rgba(255,255,255,.13); padding: 10px 0; }.result-grid > div:last-child { padding-bottom: 0; }.result-grid > div > svg { left: 0; top: 19px; }.formula-note { margin-top: -3px; }.invite-strip input, .invite-strip select { flex: 1; width: auto; }.table-head { display: none; }.user-row { grid-template-columns: 1fr auto; gap: 9px; padding: 13px 10px; }.user-row > div:nth-child(3), .user-row > div:nth-child(4) { grid-column: 1 / -1; }.user-row > div:nth-child(5) { text-align: left; }.add-silo { flex-wrap: wrap; }.add-silo > input { min-width: 100%; }.add-silo .input-with-unit { flex: 1; width: auto; }.add-silo .secondary-btn { flex: 1; }.detail-summary strong { font-size: 17px; }.detail-line { grid-template-columns: 78px 75px 1fr; }.app-footer { padding: 17px; } .dispatch-item-row { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .silo-inputs { grid-template-columns: 1fr; }.modal-actions { flex-direction: column; }.modal-actions button { width: 100%; } }
+
+@media (max-width: 640px) {
+  .day-badge-box { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .day-num-circle { width: 20px; height: 20px; font-size: 10px; border-radius: 5px; }
+  .day-text-info small { display: none; }
+  .matrix-table th small { display: none; }
+  .matrix-table th svg { display: none; }
+  .shift-chip-btn { padding: 3px 2px; }
+  .diff-sub-label { display: none; }
+  .day-total-box strong span { display: none; }
+}
   </style>
 </head>
 <body>
@@ -295,19 +679,18 @@ input, select { outline: none; }
     const Activity = (p) => <Icon name="Activity" {...p} />;
     const Archive = (p) => <Icon name="Archive" {...p} />;
     const ArrowUpRight = (p) => <Icon name="ArrowUpRight" {...p} />;
-    const ArrowDownRight = (p) => <Icon name="ArrowDownRight" {...p} />;
     const Building2 = (p) => <Icon name="Building2" {...p} />;
     const Calendar = (p) => <Icon name="Calendar" {...p} />;
     const Check = (p) => <Icon name="Check" {...p} />;
     const CheckCircle2 = (p) => <Icon name="CheckCircle2" {...p} />;
     const ChevronLeft = (p) => <Icon name="ChevronLeft" {...p} />;
+    const ChevronRight = (p) => <Icon name="ChevronRight" {...p} />;
     const ClipboardCopy = (p) => <Icon name="ClipboardCopy" {...p} />;
     const ClipboardPlus = (p) => <Icon name="ClipboardPlus" {...p} />;
     const Clock3 = (p) => <Icon name="Clock3" {...p} />;
     const Copy = (p) => <Icon name="Copy" {...p} />;
     const Eye = (p) => <Icon name="Eye" {...p} />;
     const FileBarChart2 = (p) => <Icon name="FileBarChart2" {...p} />;
-    const Filter = (p) => <Icon name="Filter" {...p} />;
     const Gauge = (p) => <Icon name="Gauge" {...p} />;
     const History = (p) => <Icon name="History" {...p} />;
     const Layers = (p) => <Icon name="Layers" {...p} />;
@@ -315,7 +698,7 @@ input, select { outline: none; }
     const Lock = (p) => <Icon name="Lock" {...p} />;
     const LogOut = (p) => <Icon name="LogOut" {...p} />;
     const Menu = (p) => <Icon name="Menu" {...p} />;
-    const MinusCircle = (p) => <Icon name="MinusCircle" {...p} />;
+    const Moon = (p) => <Icon name="Moon" {...p} />;
     const PackagePlus = (p) => <Icon name="PackagePlus" {...p} />;
     const Pencil = (p) => <Icon name="Pencil" {...p} />;
     const Plus = (p) => <Icon name="Plus" {...p} />;
@@ -325,7 +708,11 @@ input, select { outline: none; }
     const ShieldCheck = (p) => <Icon name="ShieldCheck" {...p} />;
     const SlidersHorizontal = (p) => <Icon name="SlidersHorizontal" {...p} />;
     const Sparkles = (p) => <Icon name="Sparkles" {...p} />;
+    const Sun = (p) => <Icon name="Sun" {...p} />;
+    const Sunset = (p) => <Icon name="Sunset" {...p} />;
     const Trash2 = (p) => <Icon name="Trash2" {...p} />;
+    const TrendingDown = (p) => <Icon name="TrendingDown" {...p} />;
+    const TrendingUp = (p) => <Icon name="TrendingUp" {...p} />;
     const Truck = (p) => <Icon name="Truck" {...p} />;
     const UserCheck = (p) => <Icon name="UserCheck" {...p} />;
     const UserPlus = (p) => <Icon name="UserPlus" {...p} />;
@@ -400,8 +787,25 @@ input, select { outline: none; }
 
     const starterMeasurements = [
       {
+        id: "seed-3",
+        measuredAt: isoAt(0, 14, 15),
+        previousTotal: 278.51,
+        hours: 7.5,
+        durationHours: 7,
+        durationMinutes: 30,
+        values: { s1: 52.10, s2: 80.20, s3: 81.40, s4: 79.80 },
+        total: 293.50,
+        dispatchedTotal: 0,
+        dispatches: [],
+        milled: 14.99,
+        perHour: 1.999,
+        authorId: "system",
+        authorName: "وردية التشغيل",
+        viewers: [],
+      },
+      {
         id: "seed-2",
-        measuredAt: isoAt(1, 6, 35),
+        measuredAt: isoAt(1, 7, 35),
         previousTotal: 264.42,
         hours: 7.63,
         durationHours: 7,
@@ -442,7 +846,6 @@ input, select { outline: none; }
         silos: starterSilos,
         companies: starterCompanies,
         dispatchEnabled: true,
-        allowNegativeDiff: true,
         measurements: starterMeasurements,
         currentUserId: null,
       };
@@ -501,7 +904,6 @@ input, select { outline: none; }
         silos: rawSilos.length ? rawSilos : starterSilos,
         companies: rawCompanies.length ? rawCompanies : starterCompanies,
         dispatchEnabled: safe.dispatchEnabled !== false,
-        allowNegativeDiff: safe.allowNegativeDiff !== false,
         measurements: rawMeasurements.map(m => {
           const dispatches = Array.isArray(m.dispatches)
             ? m.dispatches
@@ -578,7 +980,6 @@ input, select { outline: none; }
           silos: normalized.silos,
           companies: normalized.companies,
           dispatchEnabled: normalized.dispatchEnabled,
-          allowNegativeDiff: normalized.allowNegativeDiff,
           measurements: normalized.measurements,
           updatedAt: new Date().toISOString(),
         };
@@ -802,15 +1203,17 @@ input, select { outline: none; }
     }
 
     function formatTon(value) {
+      return Number(value || 0).toFixed(3);
+    }
+
+    function formatSignedTon(value) {
       const num = Number(value || 0);
-      if (Object.is(num, -0)) return "0.000";
-      return num.toFixed(3);
+      if (Math.abs(num) < 0.0005) return "0.000";
+      return `${num > 0 ? "+" : ""}${num.toFixed(3)}`;
     }
 
     function formatKg(value) {
-      const num = Number(value || 0);
-      if (Object.is(num, -0)) return "0.00";
-      return num.toFixed(2);
+      return Number(value || 0).toFixed(2);
     }
 
     function formatDurationLabel(measurement) {
@@ -831,6 +1234,12 @@ input, select { outline: none; }
         dateStyle: "medium",
         ...(withTime ? { timeStyle: "short" } : {}),
       }).format(new Date(value));
+    }
+
+    function formatTimeOnly(value) {
+      if (!value) return "—";
+      const d = new Date(value);
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     }
 
     function formatRelativeTime(value) {
@@ -878,31 +1287,83 @@ input, select { outline: none; }
       return Boolean(user.canViewDispatchReport);
     }
 
-    // حساب الفرق الفعلي مع دعم إظهار الناقص عند تفعيل الميزة من الأدمن
-    function getEffectiveDiff(item, allowNegative = true) {
-      const raw = (Number(item.total) || 0) - (Number(item.previousTotal) || 0) + (Number(item.dispatchedTotal) || 0);
-      if (raw < 0) {
-        return allowNegative ? Number(raw.toFixed(6)) : 0;
+    /* ================= OPERATIONAL DAY (06:00 AM -> 06:00 AM NEXT DAY) ================= */
+    const MONTHS_AR = [
+      { val: "01", label: "يناير (01)", short: "يناير" },
+      { val: "02", label: "فبراير (02)", short: "فبراير" },
+      { val: "03", label: "مارس (03)", short: "مارس" },
+      { val: "04", label: "أبريل (04)", short: "أبريل" },
+      { val: "05", label: "مايو (05)", short: "مايو" },
+      { val: "06", label: "يونيو (06)", short: "يونيو" },
+      { val: "07", label: "يوليو (07)", short: "يوليو" },
+      { val: "08", label: "أغسطس (08)", short: "أغسطس" },
+      { val: "09", label: "سبتمبر (09)", short: "سبتمبر" },
+      { val: "10", label: "أكتوبر (10)", short: "أكتوبر" },
+      { val: "11", label: "نوفمبر (11)", short: "نوفمبر" },
+      { val: "12", label: "ديسمبر (12)", short: "ديسمبر" },
+    ];
+
+    /**
+     * يحسب اليوم التشغيلي للقياس:
+     * اليوم يبدأ من الساعة 06:00 صباحاً وينتهي الساعة 05:59 صباح اليوم الموالي.
+     * - فترة الصباح: 06:00 -> 13:59
+     * - فترة الظهر: 14:00 -> 21:59
+     * - فترة الليل: 22:00 -> 05:59 (تُنسب لليوم التشغيلي الذي بدأ 06:00 صباحاً)
+     */
+    function getOperationalInfo(isoString) {
+      const dt = new Date(isoString);
+      const hour = dt.getHours();
+      const opDate = new Date(dt);
+      if (hour < 6) {
+        opDate.setDate(opDate.getDate() - 1);
       }
-      return typeof item.milled === "number" ? item.milled : Number(raw.toFixed(6));
+      const pad = (n) => String(n).padStart(2, "0");
+      const year = String(opDate.getFullYear());
+      const month = pad(opDate.getMonth() + 1);
+      const day = pad(opDate.getDate());
+      const dateKey = `${year}-${month}-${day}`;
+      const monthKey = `${year}-${month}`;
+
+      let period = "night"; // 22:00 - 05:59
+      if (hour >= 6 && hour < 14) {
+        period = "morning"; // 06:00 - 13:59
+      } else if (hour >= 14 && hour < 22) {
+        period = "noon"; // 14:00 - 21:59
+      }
+
+      return {
+        dateKey,
+        monthKey,
+        year,
+        month,
+        day,
+        opDateObj: new Date(opDate.getFullYear(), opDate.getMonth(), opDate.getDate()),
+        period,
+      };
     }
 
-    // سرعة الطحن تكون 0 تلقائياً إذا كان الفرق ناقصاً أو صفراً
-    function getEffectiveRate(item) {
-      const raw = (Number(item.total) || 0) - (Number(item.previousTotal) || 0) + (Number(item.dispatchedTotal) || 0);
-      if (raw <= 0) return 0;
-      return Number(item.perHour) || 0;
+    function getPreviousDateKey(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() - 1);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
     }
 
-    function makeShareText(measurement, silos, showDispatch = true, allowNegative = true) {
-      const effectiveMilled = getEffectiveDiff(measurement, allowNegative);
-      const effectiveRate = getEffectiveRate(measurement);
-      const kgPerMin = effectiveRate > 0 ? (effectiveRate * 1000) / 60 : 0;
+    function getShiftLabel(period) {
+      if (period === "morning") return "فترة الصباح";
+      if (period === "noon") return "فترة الظهر";
+      return "فترة الليل";
+    }
+
+    function makeShareText(measurement, silos, showDispatch = true) {
+      const kgPerMin = measurement.perHour ? (measurement.perHour * 1000) / 60 : 0;
       const dispatches = Array.isArray(measurement.dispatches) ? measurement.dispatches : [];
       const dispatchedTotal = Number(measurement.dispatchedTotal || 0);
+      const op = getOperationalInfo(measurement.measuredAt);
 
       const lines = [
-        `تقرير جمع السيلونات — ${formatDate(measurement.measuredAt)}`,
+        `تقرير جمع السيلونات — ${formatDate(measurement.measuredAt)} (${getShiftLabel(op.period)})`,
         "",
         ...silos
           .filter(silo => measurement.values && measurement.values[silo.id] !== undefined)
@@ -920,18 +1381,16 @@ input, select { outline: none; }
       }
 
       lines.push(
-        `المطحون الفعلي (الفرق) = ${formatTon(effectiveMilled)} طن`,
+        `المطحون الفعلي (الفرق) = ${formatTon(measurement.milled)} طن`,
         `مدة الطحن = ${formatDurationLabel(measurement)}`,
-        `سرعة الطحن = ${formatTon(effectiveRate)} طن/ساعة (${formatKg(kgPerMin)} كجم/دقيقة)`,
+        `سرعة الطحن = ${formatTon(measurement.perHour)} طن/ساعة (${formatKg(kgPerMin)} كجم/دقيقة)`,
         "",
         `أدخلها: ${measurement.authorName}`
       );
       return lines.join("\n");
     }
 
-    function makeCompactText(measurement, silos, showDispatch = true, allowNegative = true) {
-      const effectiveMilled = getEffectiveDiff(measurement, allowNegative);
-      const effectiveRate = getEffectiveRate(measurement);
+    function makeCompactText(measurement, silos, showDispatch = true) {
       const activeList = silos.filter(silo => measurement.values && measurement.values[silo.id] !== undefined);
       const dispatches = Array.isArray(measurement.dispatches) ? measurement.dispatches : [];
       const dispatchedTotal = Number(measurement.dispatchedTotal || 0);
@@ -949,8 +1408,8 @@ input, select { outline: none; }
 
       lines.push(
         "",
-        `${formatTon(effectiveMilled)} T`,
-        `${formatTon(effectiveRate)} T/h`
+        `${formatTon(measurement.milled)} T`,
+        `${formatTon(measurement.perHour)} T/h`
       );
       return lines.join("\n");
     }
@@ -1034,32 +1493,11 @@ input, select { outline: none; }
       saveStore(store);
     }
 
-    function toggleNegativeDiffFeature(store, enabled, userId) {
-      store.allowNegativeDiff = Boolean(enabled);
-      if (userId) recordUserActivity(store, userId, enabled ? "تفعيل احتساب ونسخ الفرق السالب (-)" : "إيقاف احتساب الفرق السالب (-)");
-      saveStore(store);
-    }
-
     function roleLabel(role) {
       if (role === "admin") return "مدير (Admin)";
       if (role === "viewer") return "شاهد فقط";
       return "مدخل بيانات";
     }
-
-    const MONTHS_AR_MAP = {
-      "01": "يناير",
-      "02": "فبراير",
-      "03": "مارس",
-      "04": "أبريل",
-      "05": "مايو",
-      "06": "يونيو",
-      "07": "يوليو",
-      "08": "أغسطس",
-      "09": "سبتمبر",
-      "10": "أكتوبر",
-      "11": "نوفمبر",
-      "12": "ديسمبر",
-    };
 
     /* ================= UI COMPONENTS ================= */
     const nowInput = () => toInputDateTime(new Date().toISOString());
@@ -1273,21 +1711,13 @@ input, select { outline: none; }
       );
     }
 
-    function EmptyState({ onNew, canCreate, hasFilters, onResetFilters }) {
+    function EmptyState({ onNew, canCreate }) {
       return (
         <div className="empty-state">
           <div className="empty-icon"><Archive size={25} /></div>
-          <h3>{hasFilters ? "لا توجد نتائج مطابقة للفلتر المحدد" : "لا توجد نتائج بعد"}</h3>
-          <p>
-            {hasFilters
-              ? "جرّب تغيير الشهر أو السنة أو مسح نص البحث لعرض بقية السجلات."
-              : canCreate
-                ? "ابدأ أول جمع للسيلونات، وسيظهر هنا سجل التشغيل بالكامل."
-                : "لم يتم تسجيل أي قراءات في الأرشيف بعد."}
-          </p>
-          {hasFilters ? (
-            <button className="secondary-btn" onClick={onResetFilters}>عرض جميع السجلات</button>
-          ) : canCreate && (
+          <h3>لا توجد نتائج في هذا الشهر</h3>
+          <p>{canCreate ? "ابدأ تسجيل جمع للسيلونات أو اختر شهراً آخر من الشريط أعلاه." : "لم يتم تسجيل أي قراءات في هذه الفترة."}</p>
+          {canCreate && (
             <button className="primary-btn" onClick={onNew}><Plus size={17} /> إضافة جمع جديد</button>
           )}
         </div>
@@ -1300,7 +1730,6 @@ input, select { outline: none; }
 
       const autoPrevious = editItem ? editItem.previousTotal : latestTotal(store);
       const allowDispatch = canUserRecordDispatch(store, user);
-      const allowNegative = store.allowNegativeDiff !== false;
       const activeCompanies = (store.companies || []).filter(c => c.active);
 
       const initialHrs = editItem
@@ -1398,10 +1827,9 @@ input, select { outline: none; }
         ? dispatches.reduce((sum, d) => sum + Math.max(0, Number(d.tons) || 0), 0)
         : 0;
 
-      // المعادلة: (الجديد - السابق) + الكمية المفرغة للشاحنات
-      const rawDiff = Number(((total - previousNumber) + dispatchedTotal).toFixed(6));
+      const rawDiff = (total - previousNumber) + dispatchedTotal;
       const isNegativeDiff = rawDiff < 0;
-      const milled = isNegativeDiff ? (allowNegative ? rawDiff : 0) : rawDiff;
+      const milled = isNegativeDiff ? 0 : rawDiff;
 
       const hasHoursInput = durHours.trim() !== "";
       const hasMinutesInput = durMinutes.trim() !== "";
@@ -1409,8 +1837,7 @@ input, select { outline: none; }
       const mNum = Math.max(0, Math.min(59, Math.floor(Number(durMinutes) || 0)));
       const totalHours = hNum + mNum / 60;
 
-      // إذا كان الفرق ناقصاً أو صفراً تكون سرعة الطحن صفر دائماً
-      const perHour = (!isNegativeDiff && totalHours > 0) ? milled / totalHours : 0;
+      const perHour = !isNegativeDiff && totalHours > 0 ? milled / totalHours : 0;
       const kgPerMin = perHour > 0 ? (perHour * 1000) / 60 : 0;
 
       const submit = (event) => {
@@ -1481,6 +1908,8 @@ input, select { outline: none; }
         onSaved();
       };
 
+      const detectedShift = measuredAt ? getShiftLabel(getOperationalInfo(new Date(measuredAt).toISOString()).period) : "";
+
       return (
         <form className="measurement-form" onSubmit={submit}>
           <div className="form-section-heading">
@@ -1488,13 +1917,13 @@ input, select { outline: none; }
               <span className="step-no">01</span>
               <div>
                 <h3>بيانات الجمع والمرجع السابق</h3>
-                <p>يتم جلب آخر مجموع محفوظ تلقائياً لحساب الفرق بدقة.</p>
+                <p>يُصنّف الجمع تلقائياً ضمن فترة الصباح (06:00–13:59) أو الظهر (14:00–21:59) أو الليل (22:00–05:59).</p>
               </div>
             </div>
             <History size={19} />
           </div>
           <div className="form-grid two">
-            <Field label="التاريخ والوقت">
+            <Field label="التاريخ والوقت" hint={detectedShift ? `التصنيف التلقائي في المصفوفة: ${detectedShift}` : ""}>
               <input type="datetime-local" value={measuredAt} onChange={e => setMeasuredAt(e.target.value)} />
             </Field>
             <Field label="مجموع الجمع السابق (آخر مجموع مسجّل)" hint="يُطرح تلقائياً من المجموع الجديد">
@@ -1674,12 +2103,10 @@ input, select { outline: none; }
             <div className="formula-note">
               <Activity size={18} />
               <span>
-                {isNegativeDiff
-                  ? allowNegative
-                    ? `المجموع الجديد أقل من السابق: الفرق = ${formatTon(milled)} طن | سرعة الطحن = 0.000 T/h`
-                    : "المجموع الجديد أقل من السابق (ميزة الناقص موقفة): الفرق = 0 | السرعة = 0."
-                  : dispatchedTotal > 0
-                    ? `المطحون = (الجديد − السابق) + التفريغ (${formatTon(dispatchedTotal)} طن) | السرعة = المطحون ÷ المدة`
+                {dispatchedTotal > 0
+                  ? `المطحون = (الجديد − السابق) + التفريغ (${formatTon(dispatchedTotal)} طن) | السرعة = المطحون ÷ المدة`
+                  : isNegativeDiff
+                    ? "المجموع الجديد أقل من السابق بدون تفريغ: سيتم تسجيل الفرق = 0 والسرعة = 0."
                     : "الفرق = الجديد − السابق | السرعة = الفرق ÷ (الساعات + الدقائق/60)"}
               </span>
             </div>
@@ -1700,10 +2127,10 @@ input, select { outline: none; }
                   </span>
                 )}
               </div>
-              <div className={isNegativeDiff && allowNegative ? "negative" : "positive"}>
+              <div className="positive">
                 <span>صافي الطحن (الفرق الفعلي)</span>
                 <strong>{formatTon(milled)} <small>طن</small></strong>
-                {isNegativeDiff && allowNegative ? <ArrowDownRight size={16} /> : <ArrowUpRight size={16} />}
+                <ArrowUpRight size={16} />
               </div>
               <div>
                 <span>سرعة الطحن</span>
@@ -1722,257 +2149,405 @@ input, select { outline: none; }
       );
     }
 
-    function ArchiveTable({ store, user, onView, onEdit, onDelete, onNew }) {
+    /* ================= DAILY MATRIX COMPONENT (FOR ARCHIVE & DASHBOARD) ================= */
+    function DailyMatrixArchive({
+      store,
+      user,
+      onView,
+      onEdit,
+      onDelete,
+      onNew,
+      compactMode = false,
+      onGoFullArchive,
+    }) {
+      const nowOp = getOperationalInfo(new Date().toISOString());
+      const [selectedYear, setSelectedYear] = useState(nowOp.year);
+      const [selectedMonth, setSelectedMonth] = useState(nowOp.month);
       const [query, setQuery] = useState("");
-      const [selectedYear, setSelectedYear] = useState("all");
-      const [selectedMonth, setSelectedMonth] = useState("all");
 
       const canCreate = user.role === "admin" || user.role === "editor";
       const showDispatch = canUserViewDispatchReport(store, user);
-      const allowNegative = store.allowNegativeDiff !== false;
 
-      const sortedAll = useMemo(() => getSortedMeasurements(store.measurements), [store.measurements]);
+      // تجميع جميع القراءات حسب اليوم التشغيلي (06:00 صباحاً -> 06:00 صباحاً الموالي)
+      const { allDaysMap, yearsList, monthsWithDataSet } = useMemo(() => {
+        const map = new Map();
+        const ySet = new Set([nowOp.year]);
+        const mSet = new Set();
 
-      // استخراج السنوات المتوفرة في الأرشيف فقط
-      const availableYears = useMemo(() => {
-        const counts = {};
-        sortedAll.forEach(item => {
-          const dt = new Date(item.measuredAt);
-          if (!isNaN(dt.getTime())) {
-            const y = String(dt.getFullYear());
-            counts[y] = (counts[y] || 0) + 1;
+        const sortedAsc = [...store.measurements].sort(
+          (a, b) => new Date(a.measuredAt) - new Date(b.measuredAt)
+        );
+
+        sortedAsc.forEach(item => {
+          const info = getOperationalInfo(item.measuredAt);
+          ySet.add(info.year);
+          mSet.add(info.monthKey);
+
+          if (!map.has(info.dateKey)) {
+            map.set(info.dateKey, {
+              dateKey: info.dateKey,
+              monthKey: info.monthKey,
+              year: info.year,
+              month: info.month,
+              day: info.day,
+              opDateObj: info.opDateObj,
+              morning: [],
+              noon: [],
+              night: [],
+              allItems: [],
+            });
+          }
+
+          const row = map.get(info.dateKey);
+          row[info.period].push(item);
+          row.allItems.push(item);
+        });
+
+        // حساب مجموع اليوم (مجموع المطحون في اليوم + آخر قراءة في السيلونات + مجموع التفريغ)
+        map.forEach(row => {
+          row.dayMilledTotal = row.allItems.reduce((s, m) => s + (Number(m.milled) || 0), 0);
+          row.dayDispatchedTotal = row.allItems.reduce((s, m) => s + (Number(m.dispatchedTotal) || 0), 0);
+          const lastItem = row.allItems[row.allItems.length - 1];
+          row.endOfDaySiloTotal = lastItem ? Number(lastItem.total || 0) : 0;
+        });
+
+        // حساب الفارق مقارنة بالأمس (مجموع اليوم - مجموع الأمس)
+        map.forEach(row => {
+          const prevKey = getPreviousDateKey(row.dateKey);
+          const yesterdayRow = map.get(prevKey);
+          if (yesterdayRow) {
+            row.hasYesterday = true;
+            row.yesterdayMilledTotal = yesterdayRow.dayMilledTotal;
+            row.diffFromYesterday = row.dayMilledTotal - yesterdayRow.dayMilledTotal;
+          } else {
+            row.hasYesterday = false;
+            row.yesterdayMilledTotal = null;
+            row.diffFromYesterday = null;
           }
         });
-        return Object.keys(counts)
-          .sort((a, b) => Number(b) - Number(a))
-          .map(year => ({ year, count: counts[year] }));
-      }, [sortedAll]);
 
-      // استخراج الشهور المتوفرة في الأرشيف فقط (مرتبطة بالسنة المختارة أو كل السنوات)
-      const availableMonths = useMemo(() => {
-        const counts = {};
-        sortedAll.forEach(item => {
-          const dt = new Date(item.measuredAt);
-          if (isNaN(dt.getTime())) return;
-          const y = String(dt.getFullYear());
-          if (selectedYear !== "all" && y !== selectedYear) return;
-          const m = String(dt.getMonth() + 1).padStart(2, "0");
-          counts[m] = (counts[m] || 0) + 1;
-        });
-        return Object.keys(counts)
-          .sort((a, b) => Number(b) - Number(a))
-          .map(month => ({
-            month,
-            label: MONTHS_AR_MAP[month] || month,
-            count: counts[month],
-          }));
-      }, [sortedAll, selectedYear]);
+        const yearsArr = Array.from(ySet).sort((a, b) => Number(b) - Number(a));
+        return { allDaysMap: map, yearsList: yearsArr, monthsWithDataSet: mSet };
+      }, [store.measurements, nowOp.year]);
 
-      // إعادة ضبط الشهر تلقائياً إذا لم يعد موجوداً في السنة المختارة
-      useEffect(() => {
-        if (selectedMonth !== "all" && !availableMonths.some(m => m.month === selectedMonth)) {
-          setSelectedMonth("all");
+      // تصفية الأيام حسب الشهر والسنة والبحث
+      const visibleDays = useMemo(() => {
+        const targetMonthKey = `${selectedYear}-${selectedMonth}`;
+        let rows = Array.from(allDaysMap.values()).filter(r => r.monthKey === targetMonthKey);
+
+        if (query.trim()) {
+          const q = query.trim().toLowerCase();
+          rows = rows.filter(r => {
+            const dayLabel = `${r.day} ${r.dateKey} ${r.opDateObj.toLocaleDateString("ar-MA", { weekday: "long" })}`;
+            const itemsText = r.allItems
+              .map(m => `${m.authorName} ${(m.dispatches || []).map(d => d.companyName).join(" ")}`)
+              .join(" ");
+            return `${dayLabel} ${itemsText}`.toLowerCase().includes(q);
+          });
         }
-      }, [selectedYear, availableMonths, selectedMonth]);
 
-      const measurements = useMemo(() => {
-        return sortedAll.filter(item => {
-          const dt = new Date(item.measuredAt);
-          if (!isNaN(dt.getTime())) {
-            const y = String(dt.getFullYear());
-            const m = String(dt.getMonth() + 1).padStart(2, "0");
-            if (selectedYear !== "all" && y !== selectedYear) return false;
-            if (selectedMonth !== "all" && m !== selectedMonth) return false;
-          }
-          if (query.trim()) {
-            const hay = `${item.authorName} ${formatDate(item.measuredAt)} ${(item.dispatches || []).map(d => d.companyName).join(" ")}`.toLowerCase();
-            if (!hay.includes(query.toLowerCase())) return false;
-          }
-          return true;
-        });
-      }, [sortedAll, selectedYear, selectedMonth, query]);
+        // ترتيب تنازلي من الأحدث إلى الأقدم داخل الشهر
+        rows.sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+        return compactMode ? rows.slice(0, 5) : rows;
+      }, [allDaysMap, selectedYear, selectedMonth, query, compactMode]);
 
-      const hasFilters = selectedYear !== "all" || selectedMonth !== "all" || query.trim() !== "";
+      // إحصائيات الشهر المحدد
+      const monthTotals = useMemo(() => {
+        const targetMonthKey = `${selectedYear}-${selectedMonth}`;
+        const rows = Array.from(allDaysMap.values()).filter(r => r.monthKey === targetMonthKey);
+        return {
+          daysCount: rows.length,
+          readingsCount: rows.reduce((s, r) => s + r.allItems.length, 0),
+          milledSum: rows.reduce((s, r) => s + r.dayMilledTotal, 0),
+          dispatchedSum: rows.reduce((s, r) => s + r.dayDispatchedTotal, 0),
+        };
+      }, [allDaysMap, selectedYear, selectedMonth]);
+
+      const stepMonth = (delta) => {
+        const y = Number(selectedYear);
+        const m = Number(selectedMonth) - 1 + delta;
+        const nextDt = new Date(y, m, 1);
+        setSelectedYear(String(nextDt.getFullYear()));
+        setSelectedMonth(String(nextDt.getMonth() + 1).padStart(2, "0"));
+      };
+
+      const renderShiftCell = (items, periodClass) => {
+        if (!items || items.length === 0) {
+          return <div className="shift-empty-slot">—</div>;
+        }
+        return (
+          <div className="shift-cell-stack">
+            {items.map(item => {
+              const dispatched = Number(item.dispatchedTotal || 0);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`shift-chip-btn ${periodClass}`}
+                  onClick={() => onView(item)}
+                  title="اضغط لعرض التفاصيل الكاملة للسيلونات والتفريغ والتعديل"
+                >
+                  <div className="shift-chip-top">
+                    <span className="shift-total-val">{formatTon(item.total)} T</span>
+                    <span className="shift-time-pill">{formatTimeOnly(item.measuredAt)}</span>
+                  </div>
+                  <div className="shift-chip-sub">
+                    <span className="shift-milled-tag">+{formatTon(item.milled)} طن</span>
+                    <span className="shift-rate-tag">{formatTon(item.perHour)} T/h</span>
+                  </div>
+                  {showDispatch && dispatched > 0 && (
+                    <span className="shift-dispatch-mini">
+                      <Truck size={10} /> تفريغ: {formatTon(dispatched)} T
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        );
+      };
+
+      const currentMonthObj = MONTHS_AR.find(m => m.val === selectedMonth);
 
       return (
         <div className="archive-panel panel">
-          <div className="panel-head">
+          <div className="panel-head compact">
             <div>
-              <span className="eyebrow">السجل الكامل</span>
-              <h2>أرشيف القياسات</h2>
-              <p>{measurements.length} نتيجة معروضة من أصل {sortedAll.length} · يعرض المجموع والفرق وسرعة الطحن</p>
+              <span className="eyebrow">المصفوفة اليومية (06:00 ص ← 06:00 ص)</span>
+              <h2>{compactMode ? "مصفوفة الأيام الأخيرة" : `أرشيف ${currentMonthObj?.short || ""} ${selectedYear}`}</h2>
+              <p>اضغط على أي نتيجة في الصباح أو الظهر أو الليل لعرض تفاصيل السيلونات كاملة والتعديل أو النسخ.</p>
             </div>
-            <div className="search-box">
-              <Search size={17} />
-              <input value={query} onChange={e => setQuery(e.target.value)} placeholder="بحث بالتاريخ، الاسم، أو الشركة..." />
-            </div>
-          </div>
-
-          {/* قائمة السنوات والشهور المتوفرة في الأرشيف فقط */}
-          {sortedAll.length > 0 && (
-            <div className="archive-date-filter">
-              <div className="date-filter-row">
-                <span className="date-filter-label"><Calendar size={14} /> السنة:</span>
-                <div className="date-pill-list">
-                  <button
-                    type="button"
-                    className={`date-pill ${selectedYear === "all" ? "active" : ""}`}
-                    onClick={() => setSelectedYear("all")}
-                  >
-                    كل السنوات <span className="count-tag">{sortedAll.length}</span>
-                  </button>
-                  {availableYears.map(({ year, count }) => (
-                    <button
-                      type="button"
-                      key={year}
-                      className={`date-pill ${selectedYear === year ? "active" : ""}`}
-                      onClick={() => setSelectedYear(year)}
-                    >
-                      {year} <span className="count-tag">{count}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="date-filter-row">
-                <span className="date-filter-label"><Filter size={14} /> الشهر:</span>
-                <div className="date-pill-list">
-                  <button
-                    type="button"
-                    className={`date-pill month-pill ${selectedMonth === "all" ? "active" : ""}`}
-                    onClick={() => setSelectedMonth("all")}
-                  >
-                    كل الشهور المتوفرة
-                  </button>
-                  {availableMonths.map(({ month, label, count }) => (
-                    <button
-                      type="button"
-                      key={month}
-                      className={`date-pill month-pill ${selectedMonth === month ? "active" : ""}`}
-                      onClick={() => setSelectedMonth(month)}
-                    >
-                      {label} ({month}) <span className="count-tag">{count}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div className="archive-list">
-            {measurements.length === 0 ? (
-              <EmptyState
-                onNew={onNew}
-                canCreate={canCreate}
-                hasFilters={hasFilters}
-                onResetFilters={() => {
-                  setSelectedYear("all");
-                  setSelectedMonth("all");
-                  setQuery("");
-                }}
-              />
-            ) : (
-              measurements.map(item => (
-                <ArchiveRow
-                  key={item.id}
-                  item={item}
-                  silos={store.silos}
-                  user={user}
-                  showDispatch={showDispatch}
-                  allowNegative={allowNegative}
-                  onView={onView}
-                  onEdit={onEdit}
-                  onDelete={onDelete}
-                />
-              ))
+            {compactMode && onGoFullArchive && (
+              <button className="text-btn" onClick={onGoFullArchive}>
+                فتح الأرشيف الشهري الكامل <ChevronLeft size={15} />
+              </button>
             )}
           </div>
-        </div>
-      );
-    }
 
-    function ArchiveRow({ item, silos, user, showDispatch = true, allowNegative = true, onView, onEdit, onDelete }) {
-      const [quickCopied, setQuickCopied] = useState(false);
-      const canManage = user.role === "admin" || (user.role === "editor" && user.id === item.authorId);
-      const effectiveMilled = getEffectiveDiff(item, allowNegative);
-      const effectiveRate = getEffectiveRate(item);
-      const isNegative = effectiveMilled < 0;
-      const kgPerMin = effectiveRate > 0 ? (effectiveRate * 1000) / 60 : 0;
-      const viewersCount = Array.isArray(item.viewers) ? item.viewers.length : 0;
-      const dispatchedTotal = Number(item.dispatchedTotal || 0);
-      const dispatches = Array.isArray(item.dispatches) ? item.dispatches : [];
+          {/* شريط التنقل السريع بين الأشهر والسنوات */}
+          <div className="archive-toolbar">
+            <div className="date-navigator">
+              <button
+                type="button"
+                className="nav-arrow-btn"
+                title="الشهر السابق"
+                onClick={() => stepMonth(-1)}
+              >
+                <ChevronRight size={17} />
+              </button>
 
-      const handleQuickCopy = async (e) => {
-        e.stopPropagation();
-        await navigator.clipboard?.writeText(makeCompactText(item, silos, showDispatch, allowNegative));
-        setQuickCopied(true);
-        setTimeout(() => setQuickCopied(false), 1600);
-      };
+              <select
+                className="period-select"
+                value={selectedMonth}
+                onChange={e => setSelectedMonth(e.target.value)}
+                aria-label="اختر الشهر"
+              >
+                {MONTHS_AR.map(m => (
+                  <option key={m.val} value={m.val}>{m.label}</option>
+                ))}
+              </select>
 
-      return (
-        <div className="archive-row">
-          <div className="row-date">
-            <span>{new Date(item.measuredAt).toLocaleDateString("ar-MA", { day: "2-digit" })}</span>
-            <small>{new Date(item.measuredAt).toLocaleDateString("ar-MA", { month: "short" })}</small>
-          </div>
-          <div className="row-main">
-            <div className="row-title">
-              <strong>{formatTon(item.total)} <small>طن إجمالي</small></strong>
-              <span className={`diff-chip ${isNegative ? "neg" : ""}`} title="صافي الطحن (الفرق)">
-                المطحون: {formatTon(effectiveMilled)} طن
-              </span>
-              {showDispatch && dispatchedTotal > 0 && (
-                <span className="dispatch-chip" title="كمية التفريغ للشركات">
-                  <Truck size={12} /> تفريغ: +{formatTon(dispatchedTotal)} طن ({dispatches.map(d => d.companyName).join("، ")})
-                </span>
+              <select
+                className="period-select"
+                value={selectedYear}
+                onChange={e => setSelectedYear(e.target.value)}
+                aria-label="اختر السنة"
+              >
+                {yearsList.map(y => (
+                  <option key={y} value={y}>{y}</option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                className="nav-arrow-btn"
+                title="الشهر الموالي"
+                onClick={() => stepMonth(1)}
+              >
+                <ChevronLeft size={17} />
+              </button>
+
+              {(selectedYear !== nowOp.year || selectedMonth !== nowOp.month) && (
+                <button
+                  type="button"
+                  className="btn-mini-outline"
+                  onClick={() => {
+                    setSelectedYear(nowOp.year);
+                    setSelectedMonth(nowOp.month);
+                  }}
+                >
+                  الشهر الحالي
+                </button>
               )}
             </div>
-            <div className="row-meta">
-              <span><Clock3 size={13} /> {formatDate(item.measuredAt)}</span>
-              <span>المدة: {formatDurationLabel(item)}</span>
-              <span>السابق: {formatTon(item.previousTotal)} طن</span>
-              <span><UsersRound size={13} /> {item.authorName}</span>
-            </div>
-          </div>
-          <div className="row-metric">
-            <span>المطحون / السرعة</span>
-            <strong className={isNegative ? "neg-text" : ""}>{formatTon(effectiveMilled)} طن</strong>
-            <small>{formatTon(effectiveRate)} T/h ({formatKg(kgPerMin)} كجم/د)</small>
-          </div>
-          <div className="row-views">
-            <Eye size={15} />
-            <strong>{viewersCount}</strong>
-            <small>مشاهدة</small>
-          </div>
-          <div className="row-actions">
-            <button className="icon-btn" onClick={handleQuickCopy} title="نسخ مختصر (T / T/h)">
-              {quickCopied ? <Check size={16} /> : <ClipboardCopy size={16} />}
-            </button>
-            <button className="icon-btn" onClick={() => onView(item)} title="مشاهدة التفاصيل"><Eye size={17} /></button>
-            {canManage && (
-              <>
-                <button className="icon-btn" onClick={() => onEdit(item)} title="تعديل"><Pencil size={16} /></button>
-                <button className="icon-btn danger" onClick={() => onDelete(item)} title="حذف"><Trash2 size={16} /></button>
-              </>
+
+            {!compactMode && (
+              <div className="search-box">
+                <Search size={16} />
+                <input
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  placeholder="بحث برقم اليوم، المدخل، أو الشركة..."
+                />
+              </div>
             )}
           </div>
+
+          {/* أزرار مختصرة لكل أشهر السنة للوصول بضغطة واحدة */}
+          <div className="month-pills-strip">
+            {MONTHS_AR.map(m => {
+              const key = `${selectedYear}-${m.val}`;
+              const hasData = monthsWithDataSet.has(key);
+              const isActive = selectedMonth === m.val;
+              return (
+                <button
+                  key={m.val}
+                  type="button"
+                  className={`month-pill ${isActive ? "active" : ""}`}
+                  onClick={() => setSelectedMonth(m.val)}
+                >
+                  {hasData && <i className="pill-dot" />}
+                  <span>{m.short}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* ملخص سريع للشهر المختار */}
+          <div className="month-summary-bar">
+            <div className="month-summary-item">
+              <span>أيام العمل:</span>
+              <strong>{monthTotals.daysCount} يوم</strong>
+            </div>
+            <div className="month-summary-item">
+              <span>عدد الجمعات:</span>
+              <strong>{monthTotals.readingsCount}</strong>
+            </div>
+            <div className="month-summary-item">
+              <span>إجمالي المطحون في الشهر:</span>
+              <strong style={{ color: "var(--orange-dark)" }}>{formatTon(monthTotals.milledSum)} طن</strong>
+            </div>
+            {showDispatch && monthTotals.dispatchedSum > 0 && (
+              <div className="month-summary-item">
+                <span>تفريغ الشركات:</span>
+                <strong style={{ color: "var(--teal)" }}>{formatTon(monthTotals.dispatchedSum)} طن</strong>
+              </div>
+            )}
+          </div>
+
+          {/* جدول المصفوفة اليومية */}
+          {visibleDays.length === 0 ? (
+            <EmptyState onNew={onNew} canCreate={canCreate} />
+          ) : (
+            <div className="matrix-table-wrap">
+              <table className="matrix-table">
+                <thead>
+                  <tr>
+                    <th>اليوم التشغيلي<small>06:00 ص ← 06:00 ص</small></th>
+                    <th>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                        <Sun size={13} style={{ color: "#ffc57e" }} /> فترة الصباح
+                      </span>
+                      <small>06:00 — 13:59</small>
+                    </th>
+                    <th>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                        <Sunset size={13} style={{ color: "#67d5c0" }} /> فترة الظهر
+                      </span>
+                      <small>14:00 — 21:59</small>
+                    </th>
+                    <th>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                        <Moon size={13} style={{ color: "#a5c4f3" }} /> فترة الليل
+                      </span>
+                      <small>22:00 — 05:59</small>
+                    </th>
+                    <th>مجموع اليوم<small>إجمالي المطحون / الرصيد</small></th>
+                    <th>مقارنة بالأمس<small>الفارق (+/- طن)</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleDays.map(row => {
+                    const isToday = row.dateKey === nowOp.dateKey;
+                    const weekdayName = row.opDateObj.toLocaleDateString("ar-MA", { weekday: "long" });
+
+                    let diffClass = "zero";
+                    let diffText = "—";
+                    let diffNote = "لا توجد بيانات للأمس";
+
+                    if (row.hasYesterday && row.diffFromYesterday !== null) {
+                      if (row.diffFromYesterday > 0.0005) {
+                        diffClass = "plus";
+                        diffText = `${formatSignedTon(row.diffFromYesterday)} طن`;
+                        diffNote = `أكثر من أمس (${formatTon(row.yesterdayMilledTotal)} طن)`;
+                      } else if (row.diffFromYesterday < -0.0005) {
+                        diffClass = "minus";
+                        diffText = `${formatSignedTon(row.diffFromYesterday)} طن`;
+                        diffNote = `أقل من أمس (${formatTon(row.yesterdayMilledTotal)} طن)`;
+                      } else {
+                        diffClass = "zero";
+                        diffText = "0.000 طن";
+                        diffNote = "مطابق لمجموع الأمس";
+                      }
+                    }
+
+                    return (
+                      <tr key={row.dateKey} className={isToday ? "today-row" : ""}>
+                        <td className="matrix-day-cell">
+                          <div className="day-badge-box">
+                            <div className="day-num-circle">{row.day}</div>
+                            <div className="day-text-info">
+                              <strong>{weekdayName} {isToday ? "• اليوم" : ""}</strong>
+                              <small style={{ direction: "ltr", textAlign: "right" }}>{row.dateKey}</small>
+                            </div>
+                          </div>
+                        </td>
+                        <td>{renderShiftCell(row.morning, "morning")}</td>
+                        <td>{renderShiftCell(row.noon, "noon")}</td>
+                        <td>{renderShiftCell(row.night, "night")}</td>
+                        <td className="day-summary-cell">
+                          <div className="day-total-box">
+                            <strong style={{ color: "var(--orange-dark)" }}>
+                              {formatTon(row.dayMilledTotal)} <span style={{ fontSize: 10 }}>طن مطحون</span>
+                            </strong>
+                            <small>آخر رصيد: {formatTon(row.endOfDaySiloTotal)} طن</small>
+                            {showDispatch && row.dayDispatchedTotal > 0 && (
+                              <small style={{ color: "var(--teal)", fontWeight: 700 }}>
+                                تفريغ: {formatTon(row.dayDispatchedTotal)} طن
+                              </small>
+                            )}
+                          </div>
+                        </td>
+                        <td className="day-summary-cell">
+                          <span className={`diff-badge ${diffClass}`}>
+                            {diffClass === "plus" && <TrendingUp size={13} />}
+                            {diffClass === "minus" && <TrendingDown size={13} />}
+                            {diffText}
+                          </span>
+                          <span className="diff-sub-label">{diffNote}</span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       );
     }
 
-    function DetailModal({ item, store, user, onClose }) {
+    function DetailModal({ item, store, user, onClose, onEdit, onDelete }) {
       const showDispatch = canUserViewDispatchReport(store, user);
-      const allowNegative = store.allowNegativeDiff !== false;
-      const effectiveMilled = getEffectiveDiff(item, allowNegative);
-      const effectiveRate = getEffectiveRate(item);
-      const isNegative = effectiveMilled < 0;
-      const fullText = makeShareText(item, store.silos, showDispatch, allowNegative);
-      const compactText = makeCompactText(item, store.silos, showDispatch, allowNegative);
+      const canManage = user.role === "admin" || (user.role === "editor" && user.id === item.authorId);
+      const fullText = makeShareText(item, store.silos, showDispatch);
+      const compactText = makeCompactText(item, store.silos, showDispatch);
       const [copiedMode, setCopiedMode] = useState(null);
-      const kgPerMin = effectiveRate > 0 ? (effectiveRate * 1000) / 60 : 0;
+      const kgPerMin = item.perHour ? (item.perHour * 1000) / 60 : 0;
       const viewers = Array.isArray(item.viewers) ? item.viewers : [];
       const dispatches = Array.isArray(item.dispatches) ? item.dispatches : [];
       const dispatchedTotal = Number(item.dispatchedTotal || 0);
+      const op = getOperationalInfo(item.measuredAt);
 
       const copyFull = async () => {
         await navigator.clipboard?.writeText(fullText);
@@ -1995,15 +2570,15 @@ input, select { outline: none; }
           <div className="detail-modal">
             <div className="modal-head">
               <div>
-                <span className="eyebrow">تفاصيل التقرير</span>
+                <span className="eyebrow">تفاصيل التقرير الكاملة · {getShiftLabel(op.period)}</span>
                 <h2>جمع {formatDate(item.measuredAt)}</h2>
               </div>
               <button className="icon-btn" onClick={onClose}><X size={19} /></button>
             </div>
             <div className="viewer-note">
               <Eye size={16} />
-              <span>شاهد هذا التقرير: <strong>{user.displayName}</strong></span>
-              <small>{viewers.length} مشاهدة إجمالاً</small>
+              <span>أدخلها: <strong>{item.authorName}</strong> · شاهدها: <strong>{user.displayName}</strong></span>
+              <small>{viewers.length} مشاهدة</small>
             </div>
             <div className="detail-summary">
               <div>
@@ -2011,12 +2586,12 @@ input, select { outline: none; }
                 <strong>{formatTon(item.total)} <small>طن</small></strong>
               </div>
               <div>
-                <span>المطحون الفعلي (الفرق)</span>
-                <strong className={isNegative ? "red-text" : "orange-text"}>{formatTon(effectiveMilled)} <small>طن</small></strong>
+                <span>المطحون الفعلي</span>
+                <strong className="orange-text">{formatTon(item.milled)} <small>طن</small></strong>
               </div>
               <div>
                 <span>سرعة الطحن</span>
-                <strong>{formatTon(effectiveRate)} <small>T/h</small></strong>
+                <strong>{formatTon(item.perHour)} <small>T/h</small></strong>
                 <span style={{ color: "#68d7bd", marginTop: 4 }}>{formatKg(kgPerMin)} كجم/دقيقة</span>
               </div>
             </div>
@@ -2040,7 +2615,7 @@ input, select { outline: none; }
 
             <div className="detail-section">
               <div className="detail-title">
-                <span>تفاصيل السيلونات</span>
+                <span>تفاصيل أوزان السيلونات</span>
                 <small>قراءات الجمع الحالي</small>
               </div>
               {store.silos.filter(silo => item.values && item.values[silo.id] !== undefined).map(silo => (
@@ -2086,8 +2661,18 @@ input, select { outline: none; }
                 {copiedMode === "full" ? "تم النسخ" : "نسخ مفصّل"}
               </button>
               <button className="whatsapp-btn" onClick={share}>
-                <Share2 size={16} /> مشاركة WhatsApp
+                <Share2 size={16} /> WhatsApp
               </button>
+              {canManage && onEdit && (
+                <button className="ghost-btn" onClick={() => { onClose(); onEdit(item); }}>
+                  <Pencil size={15} /> تعديل
+                </button>
+              )}
+              {canManage && onDelete && (
+                <button className="danger-btn" onClick={() => { onClose(); onDelete(item); }}>
+                  <Trash2 size={15} /> حذف
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -2165,21 +2750,6 @@ input, select { outline: none; }
 
       const periodTotalTons = filteredEntries.reduce((s, e) => s + e.tons, 0);
       const grandTotalTons = allDispatchEntries.reduce((s, e) => s + e.tons, 0);
-
-      const monthsArabic = [
-        { val: "01", label: "يناير (01)" },
-        { val: "02", label: "فبراير (02)" },
-        { val: "03", label: "مارس (03)" },
-        { val: "04", label: "أبريل (04)" },
-        { val: "05", label: "مايو (05)" },
-        { val: "06", label: "يونيو (06)" },
-        { val: "07", label: "يوليو (07)" },
-        { val: "08", label: "أغسطس (08)" },
-        { val: "09", label: "سبتمبر (09)" },
-        { val: "10", label: "أكتوبر (10)" },
-        { val: "11", label: "نوفمبر (11)" },
-        { val: "12", label: "ديسمبر (12)" },
-      ];
 
       const buildReportSummaryText = () => {
         const periodLabel = `${selectedYear === "all" ? "كل السنوات" : selectedYear}${selectedMonth !== "all" ? ` / شهر ${selectedMonth}` : ""}`;
@@ -2277,7 +2847,7 @@ input, select { outline: none; }
 
               <select value={selectedMonth} onChange={e => setSelectedMonth(e.target.value)}>
                 <option value="all">كل الشهور (تقرير سنوي)</option>
-                {monthsArabic.map(m => (
+                {MONTHS_AR.map(m => (
                   <option key={m.val} value={m.val}>{m.label}</option>
                 ))}
               </select>
@@ -2355,19 +2925,18 @@ input, select { outline: none; }
       );
     }
 
-    function Dashboard({ store, user, go, onView }) {
+    function Dashboard({ store, user, go, onView, onEdit, onDelete }) {
       const canCreate = user.role === "admin" || user.role === "editor";
       const showDispatch = canUserViewDispatchReport(store, user);
-      const allowNegative = store.allowNegativeDiff !== false;
       const sorted = getSortedMeasurements(store.measurements);
       const latestReading = sorted[0] || null;
-      const latestWithRate = sorted.find(m => getEffectiveRate(m) > 0) || latestReading;
+      const latestWithRate = sorted.find(m => m.perHour > 0) || latestReading;
 
-      const tonPerHour = latestWithRate ? getEffectiveRate(latestWithRate) : 0;
+      const tonPerHour = latestWithRate?.perHour ? Number(latestWithRate.perHour) : 0;
       const kgPerMinute = tonPerHour > 0 ? (tonPerHour * 1000) / 60 : 0;
 
       const lastTotalTons = latestReading ? Number(latestReading.total || 0) : 0;
-      const lastDiffTons = latestReading ? getEffectiveDiff(latestReading, allowNegative) : 0;
+      const lastDiffTons = latestReading ? Number(latestReading.milled || 0) : 0;
       const lastReadingTime = latestReading ? formatDate(latestReading.measuredAt) : "لا توجد قراءات مسجلة";
 
       const now = new Date();
@@ -2378,8 +2947,6 @@ input, select { outline: none; }
         })
         .reduce((sum, m) => sum + (Number(m.dispatchedTotal) || 0), 0);
 
-      const recent = sorted.slice(0, 4);
-
       return (
         <div className="dashboard-view">
           <div className="welcome-bar">
@@ -2388,7 +2955,7 @@ input, select { outline: none; }
                 {new Date().toLocaleDateString("ar-MA", { weekday: "long", day: "numeric", month: "long" })}
               </span>
               <h1>مرحباً، {user.displayName.split(" ")[0]} <span className="wave">✦</span></h1>
-              <p>مراقبة سرعة الطحن في الساعة ومجموع الطن الحالي لآخر قراءة.</p>
+              <p>مراقبة سرعة الطحن ومجموع الطن ومصفوفة الأيام والفترات.</p>
             </div>
             {canCreate && (
               <button className="primary-btn" onClick={() => go("new")}>
@@ -2419,41 +2986,23 @@ input, select { outline: none; }
                 label="تفريغ الشركات (هذا الشهر)"
                 value={formatTon(monthDispatchedTons)}
                 unit="طن"
-                subValue="اضغط لعرض تقارير الشركات المفصلة"
+                subValue="اضغط على تقارير الشركات للتفاصيل"
                 icon={<Truck size={20} />}
                 tone="teal"
               />
             )}
           </div>
 
-          <div className="panel recent-panel">
-            <div className="panel-head compact">
-              <div>
-                <span className="eyebrow">آخر العمليات</span>
-                <h2>الأرشيف الأخير</h2>
-              </div>
-              <button className="text-btn" onClick={() => go("archive")}>
-                عرض الكل <ChevronLeft size={15} />
-              </button>
-            </div>
-            {recent.length ? (
-              recent.map(item => (
-                <ArchiveRow
-                  key={item.id}
-                  item={item}
-                  silos={store.silos}
-                  user={user}
-                  showDispatch={showDispatch}
-                  allowNegative={allowNegative}
-                  onView={onView}
-                  onEdit={() => go("archive")}
-                  onDelete={() => go("archive")}
-                />
-              ))
-            ) : (
-              <EmptyState onNew={() => go("new")} canCreate={canCreate} />
-            )}
-          </div>
+          <DailyMatrixArchive
+            store={store}
+            user={user}
+            onView={onView}
+            onEdit={onEdit}
+            onDelete={onDelete}
+            onNew={() => go("new")}
+            compactMode={true}
+            onGoFullArchive={() => go("archive")}
+          />
         </div>
       );
     }
@@ -2754,8 +3303,6 @@ input, select { outline: none; }
       const [newCompany, setNewCompany] = useState("");
       const [companyError, setCompanyError] = useState("");
 
-      const allowNegative = store.allowNegativeDiff !== false;
-
       const add = () => {
         if (!newSilo.trim() || Number(maxWeight) <= 0) return;
         addSilo(store, newSilo, Number(maxWeight), user.id);
@@ -2777,44 +3324,6 @@ input, select { outline: none; }
 
       return (
         <div className="settings-stack">
-          {/* تفعيل أو إيقاف احتساب وإظهار الفرق السالب (-) */}
-          <div className="panel admin-panel">
-            <div className="panel-head">
-              <div>
-                <span className="eyebrow">معادلات الحساب والنسخ</span>
-                <h2>احتساب وإظهار الفرق السالب (-)</h2>
-                <p>التحكم في إظهار علامة الناقص في الفرق عند انخفاض مجموع السيلونات عن القراءة السابقة.</p>
-              </div>
-              <MinusCircle size={20} />
-            </div>
-
-            <div className={`feature-banner ${!allowNegative ? "off" : ""}`} style={{ marginBottom: 0 }}>
-              <div>
-                <strong>
-                  {allowNegative
-                    ? "ميزة احتساب الفرق السالب (-) مفعّلة حالياً"
-                    : "ميزة احتساب الفرق السالب (-) متوقفة (يُعرض 0.000)"}
-                </strong>
-                <small>
-                  {allowNegative
-                    ? "عندما يكون المجموع الحالي أقل من السابق (مثلاً السابق 100 والحالي 50)، يظهر الفرق -50.000 طن في الحساب والنسخ، وتكون سرعة الطحن 0.000 T/h."
-                    : "عند انخفاض المجموع الحالي عن السابق، يتم عرض الفرق كـ 0.000 طن وسرعة الطحن 0.000 T/h."}
-                </small>
-              </div>
-              <button
-                type="button"
-                className={`toggle ${allowNegative ? "on" : ""}`}
-                onClick={() => {
-                  toggleNegativeDiffFeature(store, !allowNegative, user.id);
-                  refresh();
-                }}
-              >
-                <i />
-              </button>
-            </div>
-          </div>
-
-          {/* التحكم في ميزة تفريغ الشركات */}
           <div className="panel admin-panel">
             <div className="panel-head">
               <div>
@@ -2937,10 +3446,10 @@ input, select { outline: none; }
           <div className="panel settings-info">
             <div className="info-icon"><ShieldCheck size={20} /></div>
             <div>
-              <h3>نموذج الصلاحيات ومعادلة التفريغ</h3>
+              <h3>نموذج اليوم التشغيلي والمصفوفة</h3>
               <p>
-                <strong>معادلة الطحن عند التفريغ:</strong> صافي الطحن = (المجموع الجديد − المجموع السابق) + الكمية المفرّغة للشاحنات.<br />
-                <strong>التحكم بالفرق السالب:</strong> إذا كان الناتج سالباً، يظهر مع علامة الناقص (-) في السجلات والنسخ وتكون سرعة الطحن 0.
+                <strong>توقيت اليوم التشغيلي:</strong> يبدأ اليوم من 06:00 صباحاً وينتهي 05:59 صباح اليوم الموالي (الصباح: 06:00–13:59 · الظهر: 14:00–21:59 · الليل: 22:00–05:59).<br />
+                <strong>معادلة الطحن:</strong> صافي الطحن = (المجموع الجديد − المجموع السابق) + الكمية المفرّغة للشاحنات.
               </p>
             </div>
           </div>
@@ -3024,8 +3533,8 @@ input, select { outline: none; }
             <div className="side-bottom">
               <div className="side-tip">
                 <Sparkles size={17} />
-                <strong>حساب الفرق والتفريغ</strong>
-                <p>يُحسب صافي الطحن تلقائياً: (الجديد − السابق) + شحنات التفريغ للشركات.</p>
+                <strong>نظام اليوم 06:00 ص</strong>
+                <p>كل صف يجمع الصباح والظهر والليل مع مجموع اليوم ومقارنة الأمس.</p>
               </div>
               <div className="profile-mini">
                 <div className="avatar">{user.displayName.slice(0, 1)}</div>
@@ -3063,7 +3572,14 @@ input, select { outline: none; }
 
             <main className="content">
               {screen === "dashboard" && (
-                <Dashboard store={store} user={user} go={go} onView={onView} />
+                <Dashboard
+                  store={store}
+                  user={user}
+                  go={go}
+                  onView={onView}
+                  onEdit={item => { setEditing(item); setScreen("new"); }}
+                  onDelete={onDelete}
+                />
               )}
 
               {screen === "new" && canCreate && (
@@ -3094,21 +3610,22 @@ input, select { outline: none; }
                 <div className="page-wrap">
                   <div className="page-heading">
                     <div>
-                      <span className="eyebrow">تاريخ التشغيل</span>
+                      <span className="eyebrow">سجل التشغيل الشهري</span>
                       <h1>الأرشيف</h1>
-                      <p>جميع نتائج الجمع محفوظة مع الفرق وشحنات التفريغ وسجل المشاهدة.</p>
+                      <p>مصفوفة يومية من 06:00 صباحاً إلى 06:00 صباحاً الموالي مع الصباح والظهر والليل ومقارنة الأمس.</p>
                     </div>
                     {canCreate && (
                       <button className="primary-btn" onClick={() => go("new")}><Plus size={18} /> جمع جديد</button>
                     )}
                   </div>
-                  <ArchiveTable
+                  <DailyMatrixArchive
                     store={store}
                     user={user}
                     onView={onView}
                     onEdit={item => { setEditing(item); setScreen("new"); }}
                     onDelete={onDelete}
                     onNew={() => go("new")}
+                    compactMode={false}
                   />
                 </div>
               )}
@@ -3141,7 +3658,7 @@ input, select { outline: none; }
                     <div>
                       <span className="eyebrow">إعدادات النظام</span>
                       <h1>تهيئة القياس والشركات</h1>
-                      <p>تفعيل ميزة التفريغ، التحكم في الفرق السالب، وتحديد حدود السيلونات.</p>
+                      <p>تفعيل ميزة التفريغ، إدارة الشركات، وتحديد حدود السيلونات.</p>
                     </div>
                     <div className="heading-mark"><Settings2 size={24} /></div>
                   </div>
@@ -3157,7 +3674,14 @@ input, select { outline: none; }
           </div>
 
           {viewing && (
-            <DetailModal item={viewing} store={store} user={user} onClose={() => setViewing(null)} />
+            <DetailModal
+              item={viewing}
+              store={store}
+              user={user}
+              onClose={() => setViewing(null)}
+              onEdit={item => { setEditing(item); setScreen("new"); }}
+              onDelete={onDelete}
+            />
           )}
         </div>
       );
@@ -3213,4 +3737,4 @@ input, select { outline: none; }
     }
   </script>
 </body>
-</html>
+  </html>
